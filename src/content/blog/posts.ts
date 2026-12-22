@@ -75,6 +75,35 @@ export const blogPosts: BlogPost[] = [
       "youtube-video-downloader",
     ],
   },
+  {
+    slug: "how-to-optimize-images-and-pdfs-for-web-and-email",
+    title: "How to Optimize Images and PDFs for Fast Web Loading and Email",
+    excerpt:
+      "Practical steps to compress PDFs without losing text clarity, remove photo backgrounds cleanly, and convert HEIC or WebP images.",
+    publishedAt: "2026-12-20",
+    updatedAt: "2026-12-22",
+    readTime: "4 min read",
+    sections: [
+      {
+        heading: "Keep text-based PDFs crisp while shrinking file size",
+        paragraphs: [
+          "Text-only PDFs are often already compact; rasterizing them into JPEG pages can accidentally make small files larger. Use lossless object-stream optimization first, and reserve image downsampling for scanned or photo-heavy documents.",
+        ],
+      },
+      {
+        heading: "Browser-side AI background removal and format conversion",
+        paragraphs: [
+          "Modern WebAssembly and ONNX segmentation models run directly inside your browser, letting you isolate subjects, export transparent PNGs, or convert iPhone HEIC photos to universal JPG without uploading private images to third-party servers.",
+        ],
+      },
+    ],
+    relatedToolSlugs: [
+      "image-background-remover",
+      "compress-pdf",
+      "heic-to-jpg",
+      "image-compressor",
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

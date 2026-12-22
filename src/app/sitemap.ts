@@ -64,14 +64,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Only active categories with published tools
+  // Only active categories with published tools, using the latest tool update date
   const categoryPages: MetadataRoute.Sitemap = getActiveCategoryGroups().map(
-    ({ category }) => ({
-      url: `${baseUrl}/tools/${category.slug}`,
-      lastModified: new Date("2026-12-22"),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    })
+    ({ category, tools }) => {
+      const latestToolDate = tools.reduce(
+        (latest, t) => (t.updatedAt > latest ? t.updatedAt : latest),
+        "2026-12-01"
+      );
+      return {
+        url: `${baseUrl}/tools/${category.slug}`,
+        lastModified: new Date(latestToolDate),
+        changeFrequency: "weekly",
+        priority: 0.8,
+      };
+    }
   );
 
   // Only published tools
