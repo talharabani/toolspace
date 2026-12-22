@@ -37,8 +37,32 @@ export default function UnlockPdfModule() {
     try {
       const pdfjs = await loadPdfJs();
       const buffer = await file.arrayBuffer();
+
+      // First probe without a password to detect unprotected PDFs
+      let requiresPassword = false;
+      try {
+        await pdfjs.getDocument({ data: buffer.slice(0) }).promise;
+      } catch (probeErr) {
+        const errName =
+          probeErr && typeof probeErr === "object" && "name" in probeErr
+            ? String((probeErr as { name?: string }).name)
+            : "";
+        if (errName === "PasswordException") {
+          requiresPassword = true;
+        } else {
+          throw probeErr;
+        }
+      }
+
+      if (!requiresPassword) {
+        setError(
+          "This PDF is not password-protected. No password is needed to open it."
+        );
+        return;
+      }
+
       const srcPdf = await pdfjs.getDocument({
-        data: buffer,
+        data: buffer.slice(0),
         password,
       }).promise;
 

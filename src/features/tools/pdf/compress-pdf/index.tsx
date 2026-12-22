@@ -21,6 +21,7 @@ export default function CompressPdfModule() {
     original: number;
     compressed: number;
     blob: Blob;
+    alreadyOptimal?: boolean;
   } | null>(null);
 
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -41,16 +42,16 @@ export default function CompressPdfModule() {
     try {
       const buffer = await file.arrayBuffer();
 
-      if (mode === "lossless") {
-        const doc = await PDFDocument.load(buffer);
-        const bytes = await doc.save({ useObjectStreams: true });
-        const blob = new Blob([new Uint8Array(bytes)], {
-          type: "application/pdf",
-        });
-        setStats({ original: file.size, compressed: blob.size, blob });
-      } else {
+      // Always compute lossless structure pass as baseline
+      const doc = await PDFDocument.load(buffer.slice(0));
+      const losslessBytes = await doc.save({ useObjectStreams: true });
+      let bestBlob: Blob = new Blob([new Uint8Array(losslessBytes)], {
+        type: "application/pdf",
+      });
+
+      if (mode !== "lossless") {
         const pdfjs = await loadPdfJs();
-        const srcPdf = await pdfjs.getDocument({ data: buffer }).promise;
+        const srcPdf = await pdfjs.getDocument({ data: buffer.slice(0) }).promise;
         const outPdf = await PDFDocument.create();
 
         const renderScale = mode === "balanced" ? 1.3 : 1.0;
@@ -87,10 +88,29 @@ export default function CompressPdfModule() {
         }
 
         const outBytes = await outPdf.save({ useObjectStreams: true });
-        const blob = new Blob([new Uint8Array(outBytes)], {
+        const rasterBlob = new Blob([new Uint8Array(outBytes)], {
           type: "application/pdf",
         });
-        setStats({ original: file.size, compressed: blob.size, blob });
+        if (rasterBlob.size < bestBlob.size) {
+          bestBlob = rasterBlob;
+        }
+      }
+
+      // Never return a file larger than the original
+      if (bestBlob.size >= file.size) {
+        setStats({
+          original: file.size,
+          compressed: file.size,
+          blob: file,
+          alreadyOptimal: true,
+        });
+      } else {
+        setStats({
+          original: file.size,
+          compressed: bestBlob.size,
+          blob: bestBlob,
+          alreadyOptimal: false,
+        });
       }
     } catch {
       setError("Failed to compress this PDF. Ensure it is not password-protected.");
@@ -168,9 +188,9 @@ export default function CompressPdfModule() {
               Compressed: <strong>{formatBytes(stats.compressed)}</strong>
             </span>
             <span className="font-semibold text-[var(--accent-primary)]">
-              {savingsPct >= 0
-                ? `${savingsPct}% smaller`
-                : "Already optimized"}
+              {stats.alreadyOptimal
+                ? "Already optimal (kept original)"
+                : `${savingsPct}% smaller`}
             </span>
           </div>
           <Button
