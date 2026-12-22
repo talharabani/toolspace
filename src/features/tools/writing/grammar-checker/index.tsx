@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy, Wand2 } from "lucide-react";
+import { Check, Copy, Loader2, Wand2 } from "lucide-react";
 import { Alert, Button } from "@/components/ui/Primitives";
 
 interface GrammarIssue {
@@ -9,12 +9,83 @@ interface GrammarIssue {
   title: string;
   original: string;
   suggestion: string;
-  apply: (text: string) => string;
+  explanation?: string;
+  apply?: (text: string) => string;
 }
 
-function findGrammarIssues(text: string): GrammarIssue[] {
+const CONTRACTION_FIXES: [RegExp, string, string, string][] = [
+  [/\bdont\b/gi, "don't", "dont", "don't"],
+  [/\bdoesnt\b/gi, "doesn't", "doesnt", "doesn't"],
+  [/\bdidnt\b/gi, "didn't", "didnt", "didn't"],
+  [/\bcant\b/gi, "can't", "cant", "can't"],
+  [/\bwont\b/gi, "won't", "wont", "won't"],
+  [/\bisnt\b/gi, "isn't", "isnt", "isn't"],
+  [/\barent\b/gi, "aren't", "arent", "aren't"],
+  [/\bwasnt\b/gi, "wasn't", "wasnt", "wasn't"],
+  [/\bwerent\b/gi, "weren't", "werent", "weren't"],
+  [/\bhavent\b/gi, "haven't", "havent", "haven't"],
+  [/\bhasnt\b/gi, "hasn't", "hasnt", "hasn't"],
+  [/\bim\b/gi, "I'm", "im", "I'm"],
+  [/\bive\b/gi, "I've", "ive", "I've"],
+];
+
+function findLocalGrammarIssues(text: string): GrammarIssue[] {
   const issues: GrammarIssue[] = [];
   if (!text.trim()) return issues;
+
+  if (/\bI\s+has\b/g.test(text)) {
+    issues.push({
+      id: "i-has",
+      title: "Subject-verb agreement ('I' takes 'have')",
+      original: "I has",
+      suggestion: "I have",
+      apply: (t) => t.replace(/\bI\s+has\b/g, "I have"),
+    });
+  }
+
+  if (/\b(he|she|it)\s+don'?t\b/i.test(text)) {
+    const m = text.match(/\b(he|she|it)\s+don'?t\b/i);
+    if (m) {
+      issues.push({
+        id: "third-person-dont",
+        title: "Subject-verb agreement (use 'doesn't' with he/she/it)",
+        original: m[0],
+        suggestion: `${m[1]} doesn't`,
+        apply: (t) => t.replace(/\b(he|she|it)\s+don'?t\b/gi, "$1 doesn't"),
+      });
+    }
+  }
+
+  if (/\b(they|we|you)\s+(is|was|has)\b/i.test(text)) {
+    const m = text.match(/\b(they|we|you)\s+(is|was|has)\b/i);
+    if (m) {
+      const fixMap: Record<string, string> = { is: "are", was: "were", has: "have" };
+      const fixedVerb = fixMap[m[2].toLowerCase()] || m[2];
+      issues.push({
+        id: "plural-agreement",
+        title: "Subject-verb agreement",
+        original: m[0],
+        suggestion: `${m[1]} ${fixedVerb}`,
+        apply: (t) =>
+          t.replace(/\b(they|we|you)\s+(is|was|has)\b/gi, (_, subj: string, verb: string) => {
+            const rep = fixMap[verb.toLowerCase()] || verb;
+            return `${subj} ${rep}`;
+          }),
+      });
+    }
+  }
+
+  for (const [pattern, replacement, orig, sugg] of CONTRACTION_FIXES) {
+    if (pattern.test(text)) {
+      issues.push({
+        id: `contraction-${orig}`,
+        title: `Missing apostrophe in '${orig}'`,
+        original: orig,
+        suggestion: sugg,
+        apply: (t) => t.replace(pattern, replacement),
+      });
+    }
+  }
 
   if (/[ ]{2,}/.test(text)) {
     issues.push({
@@ -109,14 +180,71 @@ function findGrammarIssues(text: string): GrammarIssue[] {
 
 export default function GrammarCheckerModule() {
   const [text, setText] = useState("");
+  const [aiIssues, setAiIssues] = useState<GrammarIssue[] | null>(null);
+  const [aiCorrectedText, setAiCorrectedText] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const issues = useMemo(() => findGrammarIssues(text), [text]);
+  const localIssues = useMemo(() => findLocalGrammarIssues(text), [text]);
+  const issues = aiIssues ?? localIssues;
+
+  async function handleDeepCheck() {
+    if (!text.trim()) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/tools/groq-writing", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "grammar",
+          text,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          correctedText?: string;
+          issues?: Array<{
+            title?: string;
+            original?: string;
+            suggestion?: string;
+            explanation?: string;
+          }>;
+        };
+        if (Array.isArray(data.issues)) {
+          setAiIssues(
+            data.issues.map((item, idx) => ({
+              id: `ai-${idx}`,
+              title: item.title || "Grammar issue",
+              original: item.original || "",
+              suggestion: item.suggestion || "",
+              explanation: item.explanation,
+            }))
+          );
+          setAiCorrectedText(data.correctedText || null);
+          return;
+        }
+      }
+      setAiIssues(null);
+      setAiCorrectedText(null);
+    } catch {
+      setError("AI deep check unavailable; showing local grammar scan.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   function handleFixAll() {
+    if (aiCorrectedText) {
+      setText(aiCorrectedText);
+      setAiIssues([]);
+      setAiCorrectedText(null);
+      return;
+    }
     let updated = text;
-    for (const issue of issues) {
-      updated = issue.apply(updated);
+    for (const issue of localIssues) {
+      if (issue.apply) updated = issue.apply(updated);
     }
     setText(updated);
   }
@@ -133,11 +261,17 @@ export default function GrammarCheckerModule() {
       <textarea
         rows={7}
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => {
+          setText(e.target.value);
+          setAiIssues(null);
+          setAiCorrectedText(null);
+        }}
         placeholder="Paste or type your text to check grammar and punctuation..."
         aria-label="Text to check grammar"
         className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] p-3.5 text-sm leading-relaxed text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
       />
+
+      {error && <Alert variant="warning">{error}</Alert>}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-xs font-medium text-[var(--text-secondary)]">
@@ -145,51 +279,70 @@ export default function GrammarCheckerModule() {
             ? `${issues.length} issue(s) detected`
             : "Enter text above to scan"}
         </span>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            onClick={handleDeepCheck}
+            disabled={!text.trim() || loading}
+          >
+            {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
+            {loading ? "Checking..." : "Check Grammar (AI)"}
+          </Button>
           {issues.length > 0 && (
             <Button type="button" size="sm" onClick={handleFixAll}>
               <Wand2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Fix All ({issues.length})
+              Fix All Issues
             </Button>
           )}
-          <Button type="button" variant="secondary" size="sm" onClick={handleCopy} disabled={!text}>
+          <Button type="button" size="sm" variant="secondary" onClick={handleCopy} disabled={!text}>
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            {copied ? "Copied" : "Copy"}
+            {copied ? "Copied" : "Copy Text"}
           </Button>
         </div>
       </div>
 
       {text.trim() && issues.length === 0 && (
-        <Alert variant="success">No common grammar or spacing issues detected.</Alert>
+        <Alert variant="success">
+          No grammar or punctuation issues detected.
+        </Alert>
       )}
 
       {issues.length > 0 && (
-        <ul className="space-y-2">
+        <div className="space-y-2.5">
           {issues.map((issue) => (
-            <li
+            <div
               key={issue.id}
               className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-3 text-sm"
             >
               <div>
                 <p className="font-medium text-[var(--text-primary)]">{issue.title}</p>
                 <p className="text-xs text-[var(--text-secondary)]">
-                  Found: <code>{issue.original}</code> → Suggested:{" "}
-                  <strong className="text-[var(--accent-primary)]">
-                    {issue.suggestion}
-                  </strong>
+                  {issue.original ? (
+                    <>
+                      <span className="line-through text-red-700">{issue.original}</span>{" "}
+                      → <span className="font-medium text-emerald-700">{issue.suggestion}</span>
+                    </>
+                  ) : (
+                    issue.suggestion
+                  )}
+                  {issue.explanation ? ` — ${issue.explanation}` : ""}
                 </p>
               </div>
-              <Button
-                type="button"
-                size="sm"
-                variant="secondary"
-                onClick={() => setText((t) => issue.apply(t))}
-              >
-                Fix
-              </Button>
-            </li>
+              {issue.apply && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => setText((prev) => issue.apply!(prev))}
+                >
+                  Apply Fix
+                </Button>
+              )}
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

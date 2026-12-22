@@ -1,23 +1,55 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, RotateCcw } from "lucide-react";
-import { Button } from "@/components/ui/Primitives";
+import { Check, Copy, Loader2, RotateCcw } from "lucide-react";
+import { Alert, Button } from "@/components/ui/Primitives";
 import { paraphraseText, type ParaphraseMode } from "@/lib/utilities/text-rewriter";
 
 export default function SentenceRewriterModule() {
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<ParaphraseMode>("fluency");
   const [rewrittenSentences, setRewrittenSentences] = useState<string[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  function handleRewrite() {
-    const sentences = input
-      .trim()
-      .split(/(?<=[.!?])\s+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-    setRewrittenSentences(sentences.map((s) => paraphraseText(s, mode)));
+  async function handleRewrite() {
+    const trimmed = input.trim();
+    if (!trimmed) return;
+    setLoading(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/tools/groq-writing", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "rewrite",
+          text: trimmed,
+          mode,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { sentences?: string[] };
+        if (Array.isArray(data.sentences) && data.sentences.length > 0) {
+          setRewrittenSentences(data.sentences.map((s) => String(s).trim()).filter(Boolean));
+          return;
+        }
+      }
+      const sentences = trimmed
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => paraphraseText(s.trim(), mode))
+        .filter(Boolean);
+      if (sentences.join(" ") === trimmed) {
+        setError("Could not reach the AI rewriting service. Please try again.");
+      } else {
+        setRewrittenSentences(sentences);
+      }
+    } catch {
+      setError("Network error while rewriting sentences. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   const combined = rewrittenSentences.join(" ");
@@ -56,6 +88,8 @@ export default function SentenceRewriterModule() {
         ))}
       </div>
 
+      {error && <Alert variant="error">{error}</Alert>}
+
       <textarea
         rows={5}
         value={input}
@@ -67,8 +101,9 @@ export default function SentenceRewriterModule() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-2">
-          <Button type="button" onClick={handleRewrite} disabled={!input.trim()}>
-            Rewrite Sentences
+          <Button type="button" onClick={handleRewrite} disabled={!input.trim() || loading}>
+            {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            {loading ? "Rewriting..." : "Rewrite Sentences"}
           </Button>
           <Button
             type="button"
@@ -76,6 +111,7 @@ export default function SentenceRewriterModule() {
             onClick={() => {
               setInput("");
               setRewrittenSentences([]);
+              setError(null);
             }}
             disabled={!input}
           >

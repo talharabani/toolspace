@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, RotateCcw } from "lucide-react";
-import { Button } from "@/components/ui/Primitives";
+import { Check, Copy, Loader2, RotateCcw } from "lucide-react";
+import { Alert, Button } from "@/components/ui/Primitives";
 import {
   paraphraseText,
   type ParaphraseMode,
@@ -12,18 +12,55 @@ export default function ParaphrasingToolModule() {
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<ParaphraseMode>("standard");
   const [output, setOutput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  function handleRun() {
-    setOutput(paraphraseText(input, mode));
+  async function handleRun() {
+    if (!input.trim()) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/tools/groq-writing", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "paraphrase",
+          text: input,
+          mode,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { result?: string };
+        if (data.result?.trim()) {
+          setOutput(data.result.trim());
+          return;
+        }
+      }
+      const fallback = paraphraseText(input, mode);
+      if (fallback.trim() === input.trim()) {
+        setError("Could not reach the AI paraphrasing service. Please try again.");
+      } else {
+        setOutput(fallback);
+      }
+    } catch {
+      const fallback = paraphraseText(input, mode);
+      if (fallback.trim() === input.trim()) {
+        setError("Network error while paraphrasing. Please try again.");
+      } else {
+        setOutput(fallback);
+      }
+    } finally {
+      setLoading(false);
+    }
   }
 
   const changedWordsCount =
     output && input
-      ? input
+      ? output
           .trim()
           .split(/\s+/)
-          .filter((w, i) => w !== output.trim().split(/\s+/)[i]).length
+          .filter((w, i) => w !== input.trim().split(/\s+/)[i]).length
       : 0;
 
   async function handleCopy() {
@@ -59,6 +96,8 @@ export default function ParaphrasingToolModule() {
           </button>
         ))}
       </div>
+
+      {error && <Alert variant="error">{error}</Alert>}
 
       <div className="grid gap-4 md:grid-cols-2">
         <div>
@@ -98,8 +137,9 @@ export default function ParaphrasingToolModule() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-2">
-          <Button type="button" onClick={handleRun} disabled={!input.trim()}>
-            Paraphrase Text
+          <Button type="button" onClick={handleRun} disabled={!input.trim() || loading}>
+            {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            {loading ? "Paraphrasing..." : "Paraphrase Text"}
           </Button>
           <Button
             type="button"
@@ -107,6 +147,7 @@ export default function ParaphrasingToolModule() {
             onClick={() => {
               setInput("");
               setOutput("");
+              setError(null);
             }}
             disabled={!input && !output}
           >
@@ -127,7 +168,7 @@ export default function ParaphrasingToolModule() {
             onClick={handleCopy}
             disabled={!output}
           >
-          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             {copied ? "Copied" : "Copy Output"}
           </Button>
         </div>
