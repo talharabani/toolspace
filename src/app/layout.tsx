@@ -25,6 +25,31 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  keywords: [
+    "free online tools",
+    "ai background remover",
+    "pdf tools online",
+    "image compressor",
+    "invoice generator",
+    "css generator",
+    "unit converter",
+    "seo tools",
+    "developer utilities",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,

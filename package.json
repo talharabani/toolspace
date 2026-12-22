@@ -10,6 +10,7 @@
     "test": "tsx --test tests/core.test.ts"
   },
   "dependencies": {
+    "@imgly/background-removal": "^1.7.0",
     "docx": "^9.19.0",
     "heic2any": "^0.0.4",
     "jspdf": "^4.2.1",
