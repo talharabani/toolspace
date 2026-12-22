@@ -68,6 +68,34 @@ async function readTextWithLimit(response: Response, maxBytes = 2 * 1024 * 1024)
   return new TextDecoder("utf-8").decode(combined);
 }
 
+async function fetchPinterestOembed(url: URL): Promise<{
+  title?: string;
+  author?: string;
+  thumbnailUrl?: string;
+} | null> {
+  try {
+    const oembedUrl = new URL("https://www.pinterest.com/oembed.json");
+    oembedUrl.searchParams.set("url", url.toString());
+    const res = await fetch(oembedUrl.toString(), {
+      signal: AbortSignal.timeout(6000),
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      title?: string;
+      author_name?: string;
+      thumbnail_url?: string;
+    };
+    return {
+      title: data.title,
+      author: data.author_name,
+      thumbnailUrl: data.thumbnail_url,
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function inspectPinterest(url: URL): Promise<DownloaderInspectionResult> {
   try {
     const response = await safeFetchWithRedirects(url, ["pinterest.com", "pin.it"], {
@@ -75,6 +103,28 @@ async function inspectPinterest(url: URL): Promise<DownloaderInspectionResult> {
     });
 
     if (!response.ok) {
+      const oembed = await fetchPinterestOembed(url);
+      if (oembed) {
+        return {
+          status: "restricted",
+          platform: "pinterest",
+          title: oembed.title || "Pinterest Pin",
+          author: oembed.author,
+          thumbnailUrl: oembed.thumbnailUrl,
+          sourceUrl: url.toString(),
+          formats: [],
+          message:
+            "Pin metadata verified via Pinterest oEmbed, but direct MP4 stream inspection was blocked by Pinterest on this request. Use Pinterest directly to save or download your own pins.",
+          authorizedAlternatives: [
+            {
+              title: "Open on Pinterest",
+              description: "View or save this pin directly on Pinterest.",
+              url: url.toString(),
+            },
+          ],
+        };
+      }
+
       return {
         status: "error",
         platform: "pinterest",
@@ -91,9 +141,9 @@ async function inspectPinterest(url: URL): Promise<DownloaderInspectionResult> {
       extractMetaContent(html, "og:video:secure_url") ||
       extractMetaContent(html, "og:video");
 
-    // Also look for public mp4 URLs in embedded JSON-LD or pin metadata
+    // Look for public mp4 URLs on pinimg.com CDN
     const mp4Matches = Array.from(
-      html.matchAll(/https:\/\/v1\.pinimg\.com\/videos\/[^"'\s\\]+\.mp4/gi)
+      html.matchAll(/https:\/\/v\d*\.pinimg\.com\/videos\/[^"'\s\\]+\.mp4/gi)
     ).map((m) => m[0]);
 
     const candidateUrls = new Set<string>();

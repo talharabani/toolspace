@@ -6,10 +6,10 @@ export default function YouTubeDownloaderModule() {
   return (
     <VideoDownloaderClient
       platform="youtube"
-      toolName="YouTube Video Downloader"
+      toolName="YouTube Metadata Inspector & Export Guide"
       placeholderUrl="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-      supportedFormatsLabel="Official oEmbed & YouTube Studio options"
-      helperText="Enter a YouTube watch, Shorts, or youtu.be URL to inspect verified metadata and access YouTube-authorized saving workflows."
+      supportedFormatsLabel="Official oEmbed Metadata & YouTube Studio / Takeout Guide"
+      helperText="Verify public YouTube video details via YouTube's official oEmbed API and access authorized MP4 export options for your own uploads."
     />
   );
 }

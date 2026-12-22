@@ -6,10 +6,10 @@ export default function InstagramDownloaderModule() {
   return (
     <VideoDownloaderClient
       platform="instagram"
-      toolName="Instagram Video Downloader"
-      placeholderUrl="https://www.instagram.com/reel/CxExample123/"
-      supportedFormatsLabel="Link check & Meta-authorized export"
-      helperText="Enter an Instagram Reel or video post URL to validate the link and view Meta-authorized export steps for your own videos."
+      toolName="Instagram Link Inspector & Export Guide"
+      placeholderUrl="https://www.instagram.com/reel/example/"
+      supportedFormatsLabel="Authorized Account Export (No Unauthenticated Scraping)"
+      helperText="Instagram blocks unauthenticated third-party downloads. Paste a link to verify its format and access official Meta export options for your own Reels and posts."
     />
   );
 }
