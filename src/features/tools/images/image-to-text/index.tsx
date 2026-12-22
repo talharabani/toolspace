@@ -9,6 +9,7 @@ export default function ImageToTextModule() {
   const [fileName, setFileName] = useState<string | null>(null);
   const [progress, setProgress] = useState<string | null>(null);
   const [text, setText] = useState("");
+  const [hasCompleted, setHasCompleted] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -19,6 +20,7 @@ export default function ImageToTextModule() {
     e.target.value = "";
     setError(null);
     setText("");
+    setHasCompleted(false);
     setFileName(f.name);
     setIsProcessing(true);
     setProgress("Loading OCR engine...");
@@ -35,8 +37,14 @@ export default function ImageToTextModule() {
       });
       try {
         const res = await worker.recognize(url);
-        setText(res.data.text.trim());
-        setProgress("Extraction complete");
+        const extracted = res.data.text.trim();
+        setText(extracted);
+        setHasCompleted(true);
+        setProgress(
+          extracted
+            ? "Extraction complete"
+            : "Extraction complete — no readable text found"
+        );
       } finally {
         await worker.terminate();
       }
@@ -77,23 +85,36 @@ export default function ImageToTextModule() {
 
       {error && <Alert variant="error">{error}</Alert>}
 
-      {text && (
+      {hasCompleted && (
         <div className="space-y-3">
+          {!text && (
+            <Alert variant="warning">
+              No readable text was detected in this image. Try a sharper, higher-contrast image.
+            </Alert>
+          )}
           <textarea
             rows={9}
             value={text}
             onChange={(e) => setText(e.target.value)}
+            placeholder="Extracted text will appear here..."
             aria-label="Extracted text"
             className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] p-3.5 text-sm leading-relaxed"
           />
           <div className="flex flex-wrap justify-end gap-2">
-            <Button type="button" size="sm" variant="secondary" onClick={handleCopy}>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={handleCopy}
+              disabled={!text}
+            >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               {copied ? "Copied" : "Copy Text"}
             </Button>
             <Button
               type="button"
               size="sm"
+              disabled={!text}
               onClick={() =>
                 triggerBlobDownload(
                   new Blob([text], { type: "text/plain;charset=utf-8" }),
