@@ -24,7 +24,7 @@ const securityHeaders = [
       "media-src 'self' data: blob: https:",
       "font-src 'self' data:",
       "connect-src 'self' blob: data: https://cdn.jsdelivr.net https://unpkg.com https://tessdata.projectnaptha.com https://staticimgly.com",
-      "worker-src 'self' blob:",
+      "worker-src 'self' blob: https://staticimgly.com https://cdn.jsdelivr.net https://unpkg.com",
       "frame-ancestors 'none'",
       "object-src 'none'",
       "base-uri 'self'",

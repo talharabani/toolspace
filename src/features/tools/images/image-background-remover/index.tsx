@@ -33,7 +33,7 @@ export default function ImageBackgroundRemoverModule() {
   const [bgFill, setBgFill] = useState<BgFill>("transparent");
   const [customColor, setCustomColor] = useState("#52664D");
   const [qualityModel, setQualityModel] = useState<"isnet_fp16" | "isnet_quint8">(
-    "isnet_fp16"
+    "isnet_quint8"
   );
   const [error, setError] = useState<string | null>(null);
 
@@ -56,20 +56,33 @@ export default function ImageBackgroundRemoverModule() {
       setProgressLabel("Loading AI segmentation model...");
       try {
         const { removeBackground } = await import("@imgly/background-removal");
-        const resultBlob = await removeBackground(sourceFile, {
-          model: modelChoice,
-          output: { format: "image/png", quality: 1 },
-          progress: (key: string, current: number, total: number) => {
-            if (total > 0) {
-              const pct = Math.min(100, Math.round((current / total) * 100));
-              if (key.includes("fetch")) {
-                setProgressLabel(`Downloading AI model (${pct}%)...`);
-              } else {
-                setProgressLabel(`Removing background (${pct}%)...`);
+        const runWithModel = (model: "isnet_fp16" | "isnet_quint8") =>
+          removeBackground(sourceFile, {
+            model,
+            output: { format: "image/png", quality: 1 },
+            progress: (key: string, current: number, total: number) => {
+              if (total > 0) {
+                const pct = Math.min(100, Math.round((current / total) * 100));
+                if (key.includes("fetch")) {
+                  setProgressLabel(`Downloading AI model (${pct}%)...`);
+                } else {
+                  setProgressLabel(`Removing background (${pct}%)...`);
+                }
               }
-            }
-          },
-        });
+            },
+          });
+
+        let resultBlob: Blob;
+        try {
+          resultBlob = await runWithModel(modelChoice);
+        } catch (firstErr) {
+          if (modelChoice === "isnet_fp16") {
+            setProgressLabel("Retrying with fast AI model...");
+            resultBlob = await runWithModel("isnet_quint8");
+          } else {
+            throw firstErr;
+          }
+        }
 
         const nextUrl = URL.createObjectURL(resultBlob);
         setAiBlobUrl((prev) => {
@@ -229,8 +242,8 @@ export default function ImageBackgroundRemoverModule() {
             }
             className="h-9 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)]"
           >
-            <option value="isnet_fp16">High Accuracy AI (Recommended)</option>
-            <option value="isnet_quint8">Fast AI (Smaller Model)</option>
+            <option value="isnet_quint8">Fast AI (Recommended)</option>
+            <option value="isnet_fp16">High Accuracy AI (Larger Download)</option>
           </select>
         </div>
       </div>
