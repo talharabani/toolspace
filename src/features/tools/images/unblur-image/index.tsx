@@ -47,10 +47,6 @@ function separableBlurChannel(
   return out;
 }
 
-/**
- * Multi-scale luminance sharpening (fine 2px + medium 5px + wide 9px)
- * with outer-border tapering so edges sharpen strongly without border halo rings.
- */
 function autoClearImageData(source: ImageData): ImageData {
   const { width: w, height: h, data: src } = source;
   const total = w * h;
@@ -84,7 +80,6 @@ function autoClearImageData(source: ImageData): ImageData {
       const rawBoost = (dFine * 2.5 + dMed * 1.45 + dWide * 0.65) * borderFade;
       const clampedBoost = Math.max(-75, Math.min(75, rawBoost));
       const contrastDelta = (lum[i] - 128) * 0.1;
-
       const totalDelta = clampedBoost + contrastDelta;
 
       for (let c = 0; c < 3; c++) {
@@ -105,6 +100,7 @@ export default function UnblurImageModule() {
   const [file, setFile] = useState<File | null>(null);
   const [hasResult, setHasResult] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [statusNotice, setStatusNotice] = useState<string | null>(null);
   const [sliderPos, setSliderPos] = useState(50);
   const [dragging, setDragging] = useState(false);
   const [format, setFormat] = useState<"image/png" | "image/jpeg">("image/png");
@@ -115,6 +111,7 @@ export default function UnblurImageModule() {
     if (!f) return;
     e.target.value = "";
     setError(null);
+    setStatusNotice(null);
     setIsProcessing(true);
 
     try {
@@ -140,10 +137,41 @@ export default function UnblurImageModule() {
       if (!bCtx || !aCtx) return;
 
       bCtx.drawImage(img, 0, 0, targetW, targetH);
-      const origData = bCtx.getImageData(0, 0, targetW, targetH);
 
-      const cleared = autoClearImageData(origData);
-      aCtx.putImageData(cleared, 0, 0);
+      // Try server-side AI restoration first if configured (REPLICATE_API_TOKEN / HF_TOKEN)
+      const jpgPayload = beforeCanvas.toDataURL("image/jpeg", 0.92);
+      let usedAi = false;
+      try {
+        const aiRes = await fetch("/api/tools/ai-unblur", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ imageDataUrl: jpgPayload }),
+        });
+        if (aiRes.ok) {
+          const aiJson = (await aiRes.json()) as {
+            mode?: string;
+            imageDataUrl?: string;
+          };
+          if (aiJson.mode === "ai-restored" && aiJson.imageDataUrl) {
+            const restoredImg = await loadImageElement(aiJson.imageDataUrl);
+            afterCanvas.width = restoredImg.naturalWidth;
+            afterCanvas.height = restoredImg.naturalHeight;
+            aCtx.drawImage(restoredImg, 0, 0);
+            usedAi = true;
+          }
+        }
+      } catch {
+        // Fall back to local multi-scale sharpening
+      }
+
+      if (!usedAi) {
+        const origData = bCtx.getImageData(0, 0, targetW, targetH);
+        const cleared = autoClearImageData(origData);
+        aCtx.putImageData(cleared, 0, 0);
+        setStatusNotice(
+          "Local browser sharpening applied. For severe portrait/face blur, deep-learning face restoration requires REPLICATE_API_TOKEN or HF_TOKEN configured on the server."
+        );
+      }
 
       setFile(f);
       setHasResult(true);
@@ -210,6 +238,7 @@ export default function UnblurImageModule() {
       )}
 
       {error && <Alert variant="error">{error}</Alert>}
+      {statusNotice && <Alert variant="info">{statusNotice}</Alert>}
 
       <div className={hasResult ? "space-y-4" : "hidden"}>
         <div className="flex items-center justify-between gap-2 text-xs">
