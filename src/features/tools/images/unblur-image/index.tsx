@@ -10,61 +10,6 @@ import {
   triggerBlobDownload,
 } from "@/lib/utilities/file-helpers";
 
-/**
- * Edge-preserving bilateral filter on RGB channels to smooth JPEG blotches
- * and blur artifacts while keeping strong edges intact.
- */
-function bilateralSmoothRgb(
-  src: Uint8ClampedArray,
-  w: number,
-  h: number,
-  radius: number,
-  rangeSigma: number
-): Float32Array {
-  const out = new Float32Array(w * h * 3);
-  const invTwoSigmaR2 = 1 / (2 * rangeSigma * rangeSigma);
-
-  for (let y = 0; y < h; y++) {
-    const y0 = Math.max(0, y - radius);
-    const y1 = Math.min(h - 1, y + radius);
-    for (let x = 0; x < w; x++) {
-      const cIdx = (y * w + x) * 4;
-      const cr = src[cIdx];
-      const cg = src[cIdx + 1];
-      const cb = src[cIdx + 2];
-
-      let wSum = 0;
-      let rSum = 0;
-      let gSum = 0;
-      let bSum = 0;
-
-      const x0 = Math.max(0, x - radius);
-      const x1 = Math.min(w - 1, x + radius);
-
-      for (let ky = y0; ky <= y1; ky++) {
-        for (let kx = x0; kx <= x1; kx++) {
-          const p = (ky * w + kx) * 4;
-          const dr = src[p] - cr;
-          const dg = src[p + 1] - cg;
-          const db = src[p + 2] - cb;
-          const dist2 = 0.299 * dr * dr + 0.587 * dg * dg + 0.114 * db * db;
-          const weight = Math.exp(-dist2 * invTwoSigmaR2);
-          wSum += weight;
-          rSum += weight * src[p];
-          gSum += weight * src[p + 1];
-          bSum += weight * src[p + 2];
-        }
-      }
-
-      const oIdx = (y * w + x) * 3;
-      out[oIdx] = rSum / wSum;
-      out[oIdx + 1] = gSum / wSum;
-      out[oIdx + 2] = bSum / wSum;
-    }
-  }
-  return out;
-}
-
 function separableBlurChannel(
   src: Float32Array,
   w: number,
@@ -88,12 +33,11 @@ function separableBlurChannel(
     }
   }
   for (let y = 0; y < h; y++) {
-    let sum = 0;
     const y0 = Math.max(0, y - radius);
     const y1 = Math.min(h - 1, y + radius);
     const count = y1 - y0 + 1;
     for (let x = 0; x < w; x++) {
-      sum = 0;
+      let sum = 0;
       for (let ky = y0; ky <= y1; ky++) {
         sum += temp[ky * w + x];
       }
@@ -104,10 +48,8 @@ function separableBlurChannel(
 }
 
 /**
- * Zero-ringing smooth image clarifier:
- * 1. Bilateral smoothing removes JPEG/blur blotches
- * 2. Multi-scale clamped luminance sharpening boosts edges without white/black border halos
- * 3. Gentle S-curve contrast lift makes details pop naturally
+ * Multi-scale luminance sharpening (fine 2px + medium 5px + wide 9px)
+ * with outer-border tapering so edges sharpen strongly without border halo rings.
  */
 function autoClearImageData(source: ImageData): ImageData {
   const { width: w, height: h, data: src } = source;
@@ -115,40 +57,40 @@ function autoClearImageData(source: ImageData): ImageData {
   const out = new ImageData(new Uint8ClampedArray(src), w, h);
   const dst = out.data;
 
-  // Step 1: Smooth noisy/blurry patches while preserving edges
-  const smoothRgb = bilateralSmoothRgb(src, w, h, 2, 18);
-
-  // Extract luminance from smoothed image
   const lum = new Float32Array(total);
   for (let i = 0; i < total; i++) {
-    const o = i * 3;
-    lum[i] = 0.299 * smoothRgb[o] + 0.587 * smoothRgb[o + 1] + 0.114 * smoothRgb[o + 2];
+    const p = i * 4;
+    lum[i] = 0.299 * src[p] + 0.587 * src[p + 1] + 0.114 * src[p + 2];
   }
 
-  // Step 2: Multi-scale detail extraction (fine 2px + medium 5px)
   const blurFine = separableBlurChannel(lum, w, h, 2);
   const blurMed = separableBlurChannel(lum, w, h, 5);
+  const blurWide = separableBlurChannel(lum, w, h, 9);
 
-  for (let i = 0; i < total; i++) {
-    const o = i * 3;
-    const p = i * 4;
+  const edgeMargin = 8;
 
-    const dFine = lum[i] - blurFine[i];
-    const dMed = lum[i] - blurMed[i];
+  for (let y = 0; y < h; y++) {
+    const yFade = Math.min(1, Math.min(y, h - 1 - y) / edgeMargin);
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const p = i * 4;
+      const xFade = Math.min(1, Math.min(x, w - 1 - x) / edgeMargin);
+      const borderFade = Math.min(xFade, yFade);
 
-    // Clamp overshoot so borders and high-contrast edges never show halo rings
-    const rawBoost = dFine * 1.65 + dMed * 0.95;
-    const clampedBoost = Math.max(-28, Math.min(28, rawBoost));
+      const dFine = lum[i] - blurFine[i];
+      const dMed = lum[i] - blurMed[i];
+      const dWide = lum[i] - blurWide[i];
 
-    // Gentle midtone contrast lift
-    const baseY = lum[i];
-    const contrastDelta = ((baseY - 128) * 0.08);
+      const rawBoost = (dFine * 2.5 + dMed * 1.45 + dWide * 0.65) * borderFade;
+      const clampedBoost = Math.max(-75, Math.min(75, rawBoost));
+      const contrastDelta = (lum[i] - 128) * 0.1;
 
-    const totalDelta = clampedBoost + contrastDelta;
+      const totalDelta = clampedBoost + contrastDelta;
 
-    for (let c = 0; c < 3; c++) {
-      const val = smoothRgb[o + c] + totalDelta;
-      dst[p + c] = val < 0 ? 0 : val > 255 ? 255 : Math.round(val);
+      for (let c = 0; c < 3; c++) {
+        const val = src[p + c] + totalDelta;
+        dst[p + c] = val < 0 ? 0 : val > 255 ? 255 : Math.round(val);
+      }
     }
   }
 
@@ -200,7 +142,6 @@ export default function UnblurImageModule() {
       bCtx.drawImage(img, 0, 0, targetW, targetH);
       const origData = bCtx.getImageData(0, 0, targetW, targetH);
 
-      // Run automatic smooth clarification
       const cleared = autoClearImageData(origData);
       aCtx.putImageData(cleared, 0, 0);
 
@@ -247,7 +188,7 @@ export default function UnblurImageModule() {
         <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
           {file
             ? `${file.name} (${formatBytes(file.size)})`
-            : "Upload your blurry photo — it will be smoothed & clarified automatically"}
+            : "Upload your blurry photo — it will be sharpened & clarified automatically"}
         </p>
         <label className="mt-3 inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
           <span>{isProcessing ? "Clearing..." : file ? "Upload Another Image" : "Choose Image"}</span>
@@ -264,7 +205,7 @@ export default function UnblurImageModule() {
       {isProcessing && (
         <div className="flex items-center gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-3 text-sm text-[var(--text-primary)]">
           <Loader2 className="h-4 w-4 animate-spin text-[var(--accent-primary)]" aria-hidden="true" />
-          <span>Smoothing and enhancing image details...</span>
+          <span>Sharpening and clarifying image details...</span>
         </div>
       )}
 
