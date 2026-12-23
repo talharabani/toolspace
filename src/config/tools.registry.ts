@@ -4759,6 +4759,44 @@ export const toolsRegistry: ToolDefinition[] = [
     publishedAt: "2026-12-22",
     updatedAt: "2026-12-22",
   },
+  {
+    id: "unblur-image",
+    name: "Unblur & Sharpen Image",
+    slug: "unblur-image",
+    category: "images",
+    shortDescription:
+      "Clarify soft or blurry photos in your browser using unsharp masking, edge radius, and local contrast boost.",
+    detailedDescription:
+      "Sharpen soft, slightly out-of-focus, or compressed photos locally in your browser with adjustable sharpness strength, edge radius, noise threshold, and local clarity.",
+    icon: "image",
+    searchKeywords: [
+      "unblur image",
+      "sharpen image online",
+      "clear blurry photo",
+      "fix blurry picture",
+    ],
+    searchAliases: ["deblur image", "image sharpener", "make photo clear"],
+    seo: {
+      title: "Unblur & Sharpen Image Online Free — Clarify Blurry Photos",
+      description:
+        "Sharpen soft or blurry photos in your browser using unsharp masking and local clarity controls with instant PNG/JPG download.",
+      canonicalPath: "/unblur-image",
+      ogTitle: "Unblur & Sharpen Image | Toolspace",
+      ogDescription: "Clarify and sharpen blurry images directly in your browser.",
+      primaryKeyword: "Unblur Image",
+      secondaryKeywords: ["sharpen image online", "clear blurry photo"],
+      searchIntent: "Transactional utility — unblur and sharpen an image",
+    },
+    status: "published",
+    featured: true,
+    popularityRank: 143,
+    relatedToolIds: ["blur-image", "image-upscaler", "image-compressor"],
+    componentKey: "unblur-image",
+    backendRequirements: { requiresServerApi: false, supportsClientFallback: true },
+    contentKey: "unblur-image",
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+  },
 ];
 
 export function validateToolRegistry(tools: ToolDefinition[] = toolsRegistry): void {

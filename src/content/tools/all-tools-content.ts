@@ -1442,6 +1442,26 @@ const additionalToolContent: Record<string, ToolContentData> = {
     complianceNotice: "Runs locally in your browser.",
     faqs: [{ question: "How do I reference these variables?", answer: "Use var(--your-token-name) anywhere in your CSS." }],
   },
+  "unblur-image": {
+    howToUse: [
+      "Upload a soft or blurry JPG, PNG, or WebP image.",
+      "Adjust Sharpness Strength, Edge Radius, Noise Threshold, and Local Clarity sliders.",
+      "Use Compare Original to verify details, then download your sharpened PNG or JPG.",
+    ],
+    features: [
+      { title: "Unsharp Mask & Clarity", description: "Enhances edge definition and micro-contrast while respecting a noise threshold." },
+    ],
+    useCases: [
+      "Improving soft product photos, text screenshots, and slightly out-of-focus portraits",
+    ],
+    limitations: [
+      "Optical sharpening recovers soft edges and micro-contrast, but cannot reconstruct details lost to extreme motion blur.",
+    ],
+    complianceNotice: "Images are processed 100% locally in your browser and never uploaded.",
+    faqs: [
+      { question: "How do I avoid grain when sharpening?", answer: "Increase the Noise Threshold slider slightly so flat areas stay smooth while edges sharpen." },
+    ],
+  },
 };
 
 export function getToolContent(contentKey: string): ToolContentData {

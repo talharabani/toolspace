@@ -578,6 +578,10 @@ const COMPONENT_MAP: Record<ToolComponentKey, React.ComponentType> = {
     () => import("@/features/tools/developer/css-generators/css-variable-generator"),
     { loading: () => TOOL_LOADING }
   ),
+  "unblur-image": dynamic(
+    () => import("@/features/tools/images/unblur-image"),
+    { loading: () => TOOL_LOADING }
+  ),
 };
 
 export function ToolModuleLoader({

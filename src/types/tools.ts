@@ -217,7 +217,8 @@ export type ToolComponentKey =
   | "css-transform-generator"
   | "css-variable-generator"
   | "ai-text-humanizer"
-  | "paraphrasing-tool";
+  | "paraphrasing-tool"
+  | "unblur-image";
 
 export interface CategoryDefinition {
   id: CategoryId;
