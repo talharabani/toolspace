@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { MoveHorizontal } from "lucide-react";
 
 interface ImageBeforeAfterSliderProps {
@@ -20,7 +20,8 @@ function getDemoConfig(slug: string): DemoConfig {
     return {
       beforeLabel: "Original Background",
       afterLabel: "Transparent Cutout",
-      caption: "Drag or swipe to compare the original studio backdrop with an isolated transparent PNG.",
+      caption:
+        "Drag or swipe to compare the original photo with the isolated transparent cutout.",
       mode: "cutout",
     };
   }
@@ -28,7 +29,8 @@ function getDemoConfig(slug: string): DemoConfig {
     return {
       beforeLabel: "Soft / Blurry",
       afterLabel: "Crisp & Clear",
-      caption: "Drag or swipe to see how edge sharpening and clarity enhance soft details.",
+      caption:
+        "Drag or swipe to see how edge sharpening and clarity restore soft details.",
       mode: "sharpen",
     };
   }
@@ -36,213 +38,112 @@ function getDemoConfig(slug: string): DemoConfig {
     return {
       beforeLabel: "Original Sharp",
       afterLabel: "Blurred Output",
-      caption: "Drag or swipe to preview smooth Gaussian blur applied for privacy or depth.",
+      caption:
+        "Drag or swipe to preview smooth Gaussian blur applied to the image.",
       mode: "blur",
     };
   }
   if (slug === "image-to-text") {
     return {
-      beforeLabel: "Scanned Card",
+      beforeLabel: "Source Image",
       afterLabel: "Extracted Text",
-      caption: "Drag or swipe to compare a document photo with extracted editable text.",
+      caption:
+        "Drag or swipe to compare the source photo with extracted OCR text output.",
       mode: "ocr",
     };
   }
   if (slug === "image-color-picker") {
     return {
-      beforeLabel: "Source Artwork",
-      afterLabel: "Color Palette",
-      caption: "Drag or swipe to preview sampled HEX and RGB color swatches.",
+      beforeLabel: "Source Photo",
+      afterLabel: "Sampled Palette",
+      caption:
+        "Drag or swipe to preview sampled HEX color swatches from the image.",
       mode: "palette",
     };
   }
   return {
     beforeLabel: "Original (2.4 MB)",
     afterLabel: "Optimized (340 KB)",
-    caption: "Drag or swipe to compare visual quality before and after browser-side optimization.",
+    caption:
+      "Drag or swipe to compare image quality before and after browser-side optimization.",
     mode: "compress",
   };
 }
 
-function DemoArtwork({
+function DemoLayer({
   variant,
   mode,
 }: {
   variant: "before" | "after";
   mode: DemoConfig["mode"];
 }) {
-  const filterId = useId();
   const isBefore = variant === "before";
-
-  const showBlur =
+  const isCutoutAfter = mode === "cutout" && !isBefore;
+  const isBlurred =
     (mode === "sharpen" && isBefore) || (mode === "blur" && !isBefore);
 
-  const isCutoutAfter = mode === "cutout" && !isBefore;
-
   return (
-    <svg
-      viewBox="0 0 800 440"
-      className="h-full w-full select-none"
-      role="img"
-      aria-label={`${variant} preview`}
+    <div
+      className="relative h-full w-full overflow-hidden"
+      style={
+        isCutoutAfter
+          ? {
+              backgroundImage:
+                "linear-gradient(45deg, #eceee9 25%, transparent 25%), linear-gradient(-45deg, #eceee9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #eceee9 75%), linear-gradient(-45deg, transparent 75%, #eceee9 75%)",
+              backgroundSize: "20px 20px",
+              backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0px",
+              backgroundColor: "#ffffff",
+            }
+          : { backgroundColor: "#141414" }
+      }
     >
-      <defs>
-        <linearGradient id={`${filterId}-sky`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#EEF2EC" />
-          <stop offset="55%" stopColor="#DCE4D7" />
-          <stop offset="100%" stopColor="#C4D0BC" />
-        </linearGradient>
-        <linearGradient id={`${filterId}-hill`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#52664D" />
-          <stop offset="100%" stopColor="#354431" />
-        </linearGradient>
-        <pattern
-          id={`${filterId}-checker`}
-          width="24"
-          height="24"
-          patternUnits="userSpaceOnUse"
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={isCutoutAfter ? "/samples/demo-cutout.png" : "/samples/demo-before.jpg"}
+        alt={`${variant} sample preview`}
+        draggable={false}
+        className={`h-full w-full object-cover object-center select-none transition-none ${
+          isBlurred ? "blur-[4px] scale-[1.02]" : ""
+        } ${mode === "sharpen" && !isBefore ? "contrast-105 saturate-105" : ""}`}
+      />
+
+      {mode === "ocr" && !isBefore && (
+        <div className="absolute bottom-3 left-3 max-w-[230px] rounded-lg border border-[#52664D] bg-white/95 p-3 text-left shadow-sm">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#52664D]">
+            Extracted Text
+          </p>
+          <p className="mt-1 font-mono text-xs text-[#242823]">
+            Character Duo — Studio Portrait Ready
+          </p>
+        </div>
+      )}
+
+      {mode === "palette" && !isBefore && (
+        <div className="absolute bottom-3 left-3 flex gap-1.5 rounded-lg border border-[#E0E2DC] bg-white/95 p-2 shadow-sm">
+          {["#3B4C59", "#9A6238", "#D9A88F", "#141414"].map((hex) => (
+            <div key={hex} className="text-center">
+              <div
+                className="h-6 w-8 rounded border border-[#E0E2DC]"
+                style={{ backgroundColor: hex }}
+              />
+              <span className="mt-0.5 block font-mono text-[9px] text-[#242823]">
+                {hex}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {mode === "compress" && (
+        <span
+          className={`absolute bottom-3 left-3 rounded-md px-2.5 py-1 text-[11px] font-semibold text-white ${
+            isBefore ? "bg-[#242823]/85" : "bg-[#52664D]/95"
+          }`}
         >
-          <rect width="24" height="24" fill="#FFFFFF" />
-          <rect width="12" height="12" fill="#ECEEE9" />
-          <rect x="12" y="12" width="12" height="12" fill="#ECEEE9" />
-        </pattern>
-        <filter id={`${filterId}-softblur`}>
-          <feGaussianBlur stdDeviation={mode === "blur" ? "7" : "4.2"} />
-        </filter>
-      </defs>
-
-      <g filter={showBlur ? `url(#${filterId}-softblur)` : undefined}>
-        {/* Background Layer */}
-        {isCutoutAfter ? (
-          <rect width="800" height="440" fill={`url(#${filterId}-checker)`} />
-        ) : (
-          <>
-            <rect width="800" height="440" fill={`url(#${filterId}-sky)`} />
-            <circle cx="620" cy="110" r="56" fill="#FAF6EA" opacity="0.9" />
-            <path
-              d="M0 320 Q 190 230 390 300 T 800 275 L 800 440 L 0 440 Z"
-              fill="#B3C2AB"
-              opacity="0.7"
-            />
-            <path
-              d="M0 355 Q 240 285 480 340 T 800 320 L 800 440 L 0 440 Z"
-              fill={`url(#${filterId}-hill)`}
-              opacity="0.35"
-            />
-          </>
-        )}
-
-        {/* Foreground Subject: Stylized Ceramic & Botanical Studio Vase */}
-        <g transform="translate(275, 82)">
-          {/* Shadow on ground when not cutout */}
-          {!isCutoutAfter && (
-            <ellipse cx="125" cy="296" rx="84" ry="14" fill="#242823" opacity="0.16" />
-          )}
-
-          {/* Botanical Leaves */}
-          <path
-            d="M125 142 C 85 95, 58 60, 74 28 C 102 44, 122 86, 125 142 Z"
-            fill="#52664D"
-          />
-          <path
-            d="M125 142 C 165 92, 198 58, 178 24 C 148 44, 130 86, 125 142 Z"
-            fill="#667D60"
-          />
-          <path
-            d="M125 142 C 118 78, 114 34, 128 8 C 142 36, 136 80, 125 142 Z"
-            fill="#42533E"
-          />
-
-          {/* Vase Body */}
-          <path
-            d="M92 140 L158 140 L176 238 C180 268, 158 292, 125 292 C92 292, 70 268, 74 238 Z"
-            fill="#FFFFFF"
-            stroke="#242823"
-            strokeWidth="3"
-          />
-          {/* Accent Band */}
-          <path
-            d="M81 206 L169 206 L173 228 L77 228 Z"
-            fill="#52664D"
-            opacity="0.9"
-          />
-          {/* Crisp Studio Highlights */}
-          <path
-            d="M96 154 L88 242"
-            stroke="#E0E2DC"
-            strokeWidth="5"
-            strokeLinecap="round"
-          />
-        </g>
-
-        {/* Tool-specific overlays on After */}
-        {mode === "ocr" && !isBefore && (
-          <g transform="translate(46, 260)">
-            <rect
-              width="250"
-              height="128"
-              rx="10"
-              fill="#FFFFFF"
-              stroke="#52664D"
-              strokeWidth="2"
-            />
-            <text x="18" y="32" fontSize="13" fontWeight="700" fill="#52664D" fontFamily="monospace">
-              EXTRACTED TEXT
-            </text>
-            <text x="18" y="58" fontSize="13" fill="#242823" fontFamily="monospace">
-              Studio Botanical Vase
-            </text>
-            <text x="18" y="80" fontSize="12" fill="#62675F" fontFamily="monospace">
-              Edition: 2026 Sage
-            </text>
-            <text x="18" y="102" fontSize="12" fill="#62675F" fontFamily="monospace">
-              Status: Ready to copy
-            </text>
-          </g>
-        )}
-
-        {mode === "palette" && !isBefore && (
-          <g transform="translate(46, 286)">
-            <rect width="265" height="96" rx="10" fill="#FFFFFF" stroke="#E0E2DC" strokeWidth="2" />
-            {[
-              { color: "#52664D", label: "#52664D", x: 16 },
-              { color: "#FAFAF7", label: "#FAFAF7", x: 78 },
-              { color: "#242823", label: "#242823", x: 140 },
-              { color: "#C4D0BC", label: "#C4D0BC", x: 202 },
-            ].map((sw) => (
-              <g key={sw.label} transform={`translate(${sw.x}, 16)`}>
-                <rect
-                  width="48"
-                  height="42"
-                  rx="6"
-                  fill={sw.color}
-                  stroke="#E0E2DC"
-                  strokeWidth="1.5"
-                />
-                <text x="24" y="72" textAnchor="middle" fontSize="10" fill="#242823" fontFamily="monospace">
-                  {sw.label}
-                </text>
-              </g>
-            ))}
-          </g>
-        )}
-
-        {mode === "compress" && (
-          <g transform="translate(24, 376)">
-            <rect
-              width={isBefore ? "188" : "196"}
-              height="38"
-              rx="8"
-              fill={isBefore ? "#242823" : "#52664D"}
-              opacity="0.92"
-            />
-            <text x="14" y="24" fontSize="13" fontWeight="600" fill="#FFFFFF" fontFamily="sans-serif">
-              {isBefore ? "Original: 2.4 MB PNG" : "Optimized: 340 KB (-85%)"}
-            </text>
-          </g>
-        )}
-      </g>
-    </svg>
+          {isBefore ? "Original: 2.4 MB PNG" : "Optimized: 340 KB (-85%)"}
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -326,11 +227,11 @@ export function ImageBeforeAfterSlider({
         }}
         onPointerUp={() => setDragging(false)}
         onPointerCancel={() => setDragging(false)}
-        className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] touch-none select-none cursor-ew-resize"
+        className="relative aspect-[3/2] w-full overflow-hidden rounded-lg border border-[var(--border-default)] bg-[#141414] touch-none select-none cursor-ew-resize"
       >
         {/* After Layer (Full base) */}
         <div className="absolute inset-0">
-          <DemoArtwork variant="after" mode={demo.mode} />
+          <DemoLayer variant="after" mode={demo.mode} />
         </div>
 
         {/* Before Layer (Clipped by slider position) */}
@@ -338,14 +239,14 @@ export function ImageBeforeAfterSlider({
           className="absolute inset-0"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
-          <DemoArtwork variant="before" mode={demo.mode} />
+          <DemoLayer variant="before" mode={demo.mode} />
         </div>
 
         {/* Top Corner Badges */}
-        <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-[#242823]/80 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
+        <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-[#242823]/85 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
           {demo.beforeLabel}
         </span>
-        <span className="pointer-events-none absolute right-3 top-3 rounded-md bg-[#52664D]/90 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
+        <span className="pointer-events-none absolute right-3 top-3 rounded-md bg-[#52664D]/95 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
           {demo.afterLabel}
         </span>
 
