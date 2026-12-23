@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Download, Eye, RotateCcw, Sparkles, Upload } from "lucide-react";
+import { Download, MoveHorizontal, RotateCcw, Sparkles, Upload } from "lucide-react";
 import { Alert, Button } from "@/components/ui/Primitives";
 import {
   formatBytes,
@@ -11,89 +11,98 @@ import {
 } from "@/lib/utilities/file-helpers";
 
 /**
- * Applies separable box-blur approximation + Unsharp Mask + subtle local contrast
- * to sharpen soft or slightly out-of-focus images cleanly in the browser.
+ * Separable Gaussian-approximated blur on a single-channel Float32Array (luminance).
  */
-function applyUnsharpMask(
-  source: ImageData,
-  amountPct: number,
-  radius: number,
-  threshold: number,
-  clarityPct: number
-): ImageData {
-  const { width: w, height: h, data: src } = source;
-  const out = new ImageData(new Uint8ClampedArray(src), w, h);
-  const dst = out.data;
-
-  const r = Math.max(1, Math.min(6, Math.round(radius)));
-  const temp = new Float32Array(w * h * 3);
-  const blurred = new Float32Array(w * h * 3);
+function blurChannel(
+  src: Float32Array,
+  w: number,
+  h: number,
+  radius: number
+): Float32Array {
+  const r = Math.max(1, Math.min(8, Math.round(radius)));
+  const temp = new Float32Array(w * h);
+  const out = new Float32Array(w * h);
 
   // Horizontal pass
   for (let y = 0; y < h; y++) {
+    const rowOffset = y * w;
     for (let x = 0; x < w; x++) {
-      let sr = 0;
-      let sg = 0;
-      let sb = 0;
+      let sum = 0;
       let count = 0;
-      const xStart = Math.max(0, x - r);
-      const xEnd = Math.min(w - 1, x + r);
-      for (let kx = xStart; kx <= xEnd; kx++) {
-        const p = (y * w + kx) * 4;
-        sr += src[p];
-        sg += src[p + 1];
-        sb += src[p + 2];
+      const x0 = Math.max(0, x - r);
+      const x1 = Math.min(w - 1, x + r);
+      for (let kx = x0; kx <= x1; kx++) {
+        sum += src[rowOffset + kx];
         count++;
       }
-      const idx = (y * w + x) * 3;
-      temp[idx] = sr / count;
-      temp[idx + 1] = sg / count;
-      temp[idx + 2] = sb / count;
+      temp[rowOffset + x] = sum / count;
     }
   }
 
   // Vertical pass
   for (let y = 0; y < h; y++) {
-    const yStart = Math.max(0, y - r);
-    const yEnd = Math.min(h - 1, y + r);
-    const count = yEnd - yStart + 1;
+    const y0 = Math.max(0, y - r);
+    const y1 = Math.min(h - 1, y + r);
+    const count = y1 - y0 + 1;
     for (let x = 0; x < w; x++) {
-      let sr = 0;
-      let sg = 0;
-      let sb = 0;
-      for (let ky = yStart; ky <= yEnd; ky++) {
-        const idx = (ky * w + x) * 3;
-        sr += temp[idx];
-        sg += temp[idx + 1];
-        sb += temp[idx + 2];
+      let sum = 0;
+      for (let ky = y0; ky <= y1; ky++) {
+        sum += temp[ky * w + x];
       }
-      const idx = (y * w + x) * 3;
-      blurred[idx] = sr / count;
-      blurred[idx + 1] = sg / count;
-      blurred[idx + 2] = sb / count;
+      out[y * w + x] = sum / count;
     }
   }
 
-  const amount = amountPct / 100;
-  const contrastFactor = 1 + (clarityPct / 100) * 0.45;
+  return out;
+}
 
-  for (let i = 0; i < w * h; i++) {
+/**
+ * Iterative luminance-domain deconvolution / unsharp sharpening.
+ * Sharpens edges and recovers soft/blurred details without shifting image colors.
+ */
+function deblurImageData(
+  source: ImageData,
+  strengthPct: number,
+  radius: number,
+  passes: number,
+  noiseThreshold: number
+): ImageData {
+  const { width: w, height: h, data: src } = source;
+  const total = w * h;
+  const out = new ImageData(new Uint8ClampedArray(src), w, h);
+  const dst = out.data;
+
+  if (strengthPct <= 0) return out;
+
+  // Extract luminance (Y) so color ratios stay faithful
+  const origY = new Float32Array(total);
+  const currY = new Float32Array(total);
+  for (let i = 0; i < total; i++) {
     const p = i * 4;
-    const bIdx = i * 3;
+    const y = 0.299 * src[p] + 0.587 * src[p + 1] + 0.114 * src[p + 2];
+    origY[i] = y;
+    currY[i] = y;
+  }
 
+  const perPassGain = (strengthPct / 100) / Math.max(1, passes);
+
+  for (let pass = 0; pass < passes; pass++) {
+    const blurredY = blurChannel(currY, w, h, radius);
+    for (let i = 0; i < total; i++) {
+      const detail = currY[i] - blurredY[i];
+      if (Math.abs(detail) >= noiseThreshold) {
+        const next = currY[i] + perPassGain * detail;
+        currY[i] = next < 0 ? 0 : next > 255 ? 255 : next;
+      }
+    }
+  }
+
+  // Apply luminance delta back to RGB proportionally
+  for (let i = 0; i < total; i++) {
+    const p = i * 4;
+    const deltaY = currY[i] - origY[i];
     for (let c = 0; c < 3; c++) {
-      const orig = src[p + c];
-      const diff = orig - blurred[bIdx + c];
-      let val = orig;
-
-      if (Math.abs(diff) >= threshold) {
-        val = orig + amount * diff;
-      }
-
-      if (clarityPct > 0) {
-        val = (val - 128) * contrastFactor + 128;
-      }
-
+      const val = src[p + c] + deltaY;
       dst[p + c] = val < 0 ? 0 : val > 255 ? 255 : Math.round(val);
     }
   }
@@ -102,46 +111,54 @@ function applyUnsharpMask(
 }
 
 export default function UnblurImageModule() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sliderContainerRef = useRef<HTMLDivElement>(null);
+  const beforeCanvasRef = useRef<HTMLCanvasElement>(null);
+  const afterCanvasRef = useRef<HTMLCanvasElement>(null);
+
   const [file, setFile] = useState<File | null>(null);
   const [origData, setOrigData] = useState<ImageData | null>(null);
-  const [amount, setAmount] = useState(110);
+  const [strength, setStrength] = useState(220);
   const [radius, setRadius] = useState(2);
-  const [threshold, setThreshold] = useState(4);
-  const [clarity, setClarity] = useState(15);
-  const [showOriginal, setShowOriginal] = useState(false);
+  const [passes, setPasses] = useState(3);
+  const [threshold, setThreshold] = useState(2);
+  const [sliderPos, setSliderPos] = useState(50);
+  const [dragging, setDragging] = useState(false);
   const [format, setFormat] = useState<"image/png" | "image/jpeg">("image/png");
   const [error, setError] = useState<string | null>(null);
 
-  const renderCanvas = useCallback(
+  const renderCanvases = useCallback(
     (
       base: ImageData,
-      amt: number,
+      str: number,
       rad: number,
-      thresh: number,
-      clar: number,
-      originalOnly: boolean
+      pss: number,
+      thresh: number
     ) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      const beforeCanvas = beforeCanvasRef.current;
+      const afterCanvas = afterCanvasRef.current;
+      if (!beforeCanvas || !afterCanvas) return;
 
-      if (originalOnly) {
-        ctx.putImageData(base, 0, 0);
-        return;
-      }
-      const sharpened = applyUnsharpMask(base, amt, rad, thresh, clar);
-      ctx.putImageData(sharpened, 0, 0);
+      beforeCanvas.width = base.width;
+      beforeCanvas.height = base.height;
+      afterCanvas.width = base.width;
+      afterCanvas.height = base.height;
+
+      const bCtx = beforeCanvas.getContext("2d");
+      const aCtx = afterCanvas.getContext("2d");
+      if (!bCtx || !aCtx) return;
+
+      bCtx.putImageData(base, 0, 0);
+      const cleared = deblurImageData(base, str, rad, pss, thresh);
+      aCtx.putImageData(cleared, 0, 0);
     },
     []
   );
 
   useEffect(() => {
     if (origData) {
-      renderCanvas(origData, amount, radius, threshold, clarity, showOriginal);
+      renderCanvases(origData, strength, radius, passes, threshold);
     }
-  }, [origData, amount, radius, threshold, clarity, showOriginal, renderCanvas]);
+  }, [origData, strength, radius, passes, threshold, renderCanvases]);
 
   async function handleSelect(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
@@ -152,51 +169,73 @@ export default function UnblurImageModule() {
     try {
       const url = await readFileAsDataUrl(f);
       const img = await loadImageElement(url);
-      const canvas = canvasRef.current;
-      if (!canvas) return;
 
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext("2d");
+      const offscreen = document.createElement("canvas");
+      offscreen.width = img.naturalWidth;
+      offscreen.height = img.naturalHeight;
+      const ctx = offscreen.getContext("2d");
       if (!ctx) return;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const imgData = ctx.getImageData(0, 0, offscreen.width, offscreen.height);
 
       setFile(f);
       setOrigData(imgData);
-      setShowOriginal(false);
+      setSliderPos(50);
     } catch {
       setError("Could not load this image. Please try a PNG, JPG, or WebP file.");
     }
   }
 
-  function handleReset() {
-    setAmount(110);
-    setRadius(2);
-    setThreshold(4);
-    setClarity(15);
-    setShowOriginal(false);
+  function updateSliderFromClientX(clientX: number) {
+    const el = sliderContainerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSliderPos(Math.min(100, Math.max(0, Math.round(pct))));
+  }
+
+  function applyPreset(preset: "light" | "medium" | "strong" | "text") {
+    if (preset === "light") {
+      setStrength(140);
+      setRadius(1);
+      setPasses(2);
+      setThreshold(3);
+    } else if (preset === "medium") {
+      setStrength(220);
+      setRadius(2);
+      setPasses(3);
+      setThreshold(2);
+    } else if (preset === "strong") {
+      setStrength(340);
+      setRadius(3);
+      setPasses(4);
+      setThreshold(2);
+    } else {
+      setStrength(300);
+      setRadius(2);
+      setPasses(3);
+      setThreshold(1);
+    }
   }
 
   function handleDownload() {
-    const canvas = canvasRef.current;
+    const canvas = afterCanvasRef.current;
     if (!canvas || !file) return;
     canvas.toBlob(
       (blob) => {
         if (!blob) return;
         const ext = format === "image/png" ? "png" : "jpg";
-        const outName = `${file.name.replace(/\.[^.]+$/, "")}-sharpened.${ext}`;
+        const outName = `${file.name.replace(/\.[^.]+$/, "")}-clear.${ext}`;
         triggerBlobDownload(blob, outName);
       },
       format,
-      0.92
+      0.94
     );
   }
 
   return (
-    <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
+    <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 sm:p-6 space-y-5">
       <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-6 text-center">
         <Upload
           className="mx-auto h-6 w-6 text-[var(--accent-primary)]"
@@ -205,10 +244,13 @@ export default function UnblurImageModule() {
         <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
           {file
             ? `${file.name} (${formatBytes(file.size)})`
-            : "Select a blurry or soft image (JPG, PNG, WebP) to sharpen and clarify"}
+            : "Upload your blurry photo (JPG, PNG, WebP) to sharpen and compare live"}
+        </p>
+        <p className="mt-1 text-xs text-[var(--text-secondary)]">
+          Uses multi-pass luminance deconvolution to clarify edges without distorting colors.
         </p>
         <label className="mt-3 inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
-          <span>{file ? "Choose Another Image" : "Choose Image"}</span>
+          <span>{file ? "Choose Another Image" : "Upload Blurry Image"}</span>
           <input
             type="file"
             accept="image/jpeg,image/jpg,image/png,image/webp"
@@ -221,28 +263,75 @@ export default function UnblurImageModule() {
       {error && <Alert variant="error">{error}</Alert>}
 
       <div className={origData ? "space-y-4" : "hidden"}>
+        {/* Quick Presets */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-medium text-[var(--text-secondary)]">Presets:</span>
+            {(
+              [
+                { id: "light", label: "Light" },
+                { id: "medium", label: "Balanced" },
+                { id: "strong", label: "Strong Deblur" },
+                { id: "text", label: "Text / Document" },
+              ] as const
+            ).map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => applyPreset(p.id)}
+                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] cursor-pointer"
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1.5 text-xs">
+            {[
+              { label: "Before", val: 0 },
+              { label: "50/50", val: 50 },
+              { label: "Clear", val: 100 },
+            ].map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => setSliderPos(preset.val)}
+                className={`rounded-md px-2.5 py-1.5 font-medium cursor-pointer border transition-colors ${
+                  sliderPos === preset.val
+                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white"
+                    : "border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+                }`}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Sliders */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label className="block text-xs font-medium text-[var(--text-secondary)]">
-              Sharpness Strength ({amount}%)
+              Deblur Strength ({strength}%)
             </label>
             <input
               type="range"
               min={0}
-              max={250}
-              value={amount}
-              onChange={(e) => setAmount(Number(e.target.value))}
+              max={400}
+              step={10}
+              value={strength}
+              onChange={(e) => setStrength(Number(e.target.value))}
               className="mt-2 w-full accent-[var(--accent-primary)]"
             />
           </div>
           <div>
             <label className="block text-xs font-medium text-[var(--text-secondary)]">
-              Edge Radius ({radius}px)
+              Blur Radius ({radius}px)
             </label>
             <input
               type="range"
               min={1}
-              max={5}
+              max={6}
               step={1}
               value={radius}
               onChange={(e) => setRadius(Number(e.target.value))}
@@ -251,54 +340,97 @@ export default function UnblurImageModule() {
           </div>
           <div>
             <label className="block text-xs font-medium text-[var(--text-secondary)]">
-              Noise Threshold ({threshold})
+              Refinement Passes ({passes})
             </label>
             <input
               type="range"
-              min={0}
-              max={25}
-              value={threshold}
-              onChange={(e) => setThreshold(Number(e.target.value))}
+              min={1}
+              max={5}
+              step={1}
+              value={passes}
+              onChange={(e) => setPasses(Number(e.target.value))}
               className="mt-2 w-full accent-[var(--accent-primary)]"
             />
           </div>
           <div>
             <label className="block text-xs font-medium text-[var(--text-secondary)]">
-              Local Clarity ({clarity}%)
+              Noise Protection ({threshold})
             </label>
             <input
               type="range"
               min={0}
-              max={50}
-              value={clarity}
-              onChange={(e) => setClarity(Number(e.target.value))}
+              max={20}
+              value={threshold}
+              onChange={(e) => setThreshold(Number(e.target.value))}
               className="mt-2 w-full accent-[var(--accent-primary)]"
             />
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] p-2">
+        {/* Interactive Before-After Slider on the User's Uploaded Image */}
+        <div
+          ref={sliderContainerRef}
+          role="slider"
+          tabIndex={0}
+          aria-label="Compare original blurry image with sharpened output"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={sliderPos}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") setSliderPos((p) => Math.max(0, p - 5));
+            if (e.key === "ArrowRight") setSliderPos((p) => Math.min(100, p + 5));
+          }}
+          onPointerDown={(e) => {
+            setDragging(true);
+            e.currentTarget.setPointerCapture(e.pointerId);
+            updateSliderFromClientX(e.clientX);
+          }}
+          onPointerMove={(e) => {
+            if (dragging) updateSliderFromClientX(e.clientX);
+          }}
+          onPointerUp={() => setDragging(false)}
+          onPointerCancel={() => setDragging(false)}
+          className="relative mx-auto flex max-h-[500px] w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] touch-none select-none cursor-ew-resize"
+        >
+          {/* Clear/After Canvas */}
           <canvas
-            ref={canvasRef}
-            className="mx-auto max-h-[460px] w-auto max-w-full"
+            ref={afterCanvasRef}
+            className="block max-h-[500px] w-full object-contain"
           />
+
+          {/* Original/Before Canvas clipped by slider position */}
+          <div
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+          >
+            <canvas
+              ref={beforeCanvasRef}
+              className="block max-h-[500px] w-full object-contain"
+            />
+          </div>
+
+          <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-[#242823]/80 px-2.5 py-1 text-[11px] font-medium text-white">
+            Original (Before)
+          </span>
+          <span className="pointer-events-none absolute right-3 top-3 rounded-md bg-[#52664D]/90 px-2.5 py-1 text-[11px] font-medium text-white">
+            Clear (After)
+          </span>
+
+          <div
+            className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-sm"
+            style={{ left: `${sliderPos}%` }}
+          >
+            <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#52664D] text-white shadow-md">
+              <MoveHorizontal className="h-4 w-4" aria-hidden="true" />
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2.5">
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => setShowOriginal((prev) => !prev)}
-            >
-              <Eye className="h-4 w-4" aria-hidden="true" />
-              {showOriginal ? "Show Sharpened" : "Compare Original"}
-            </Button>
-            <Button type="button" variant="ghost" onClick={handleReset}>
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Reset
-            </Button>
-          </div>
+          <Button type="button" variant="ghost" onClick={() => applyPreset("medium")}>
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            Reset Defaults
+          </Button>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <select
@@ -310,7 +442,7 @@ export default function UnblurImageModule() {
               className="h-10 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3 text-sm"
             >
               <option value="image/png">PNG (Lossless)</option>
-              <option value="image/jpeg">JPG (92% Quality)</option>
+              <option value="image/jpeg">JPG (94% Quality)</option>
             </select>
             <Button type="button" onClick={handleDownload}>
               <Sparkles className="h-4 w-4" aria-hidden="true" />
