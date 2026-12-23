@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { callInferwayFallback } from "@/lib/ai/inferway-client";
 import {
   checkRateLimit,
   getClientIp,
@@ -306,6 +307,49 @@ Respond ONLY with valid JSON matching this exact schema:
       });
     } catch {
       lastError = "AI bill analysis request failed. Please try again.";
+    }
+  }
+
+  // Secondary fallback: Inferway API
+  const inferwayRes = await callInferwayFallback({
+    systemPrompt,
+    userContent: userDetails,
+    temperature: 0.2,
+    jsonObject: true,
+  });
+  if (inferwayRes) {
+    try {
+      const parsedReport = JSON.parse(inferwayRes.content) as {
+        summary?: {
+          unitsConsumed?: number | null;
+          previousUnits?: number | null;
+          totalPayablePkr?: number | null;
+          slabStatus?: string;
+          tariffCategory?: string;
+        };
+        whyBillIncreased?: string[];
+        surchargeBreakdown?: string[];
+        reductionTips?: string[];
+      };
+      const report: LescoAnalysisReport = {
+        mode: "groq-ai",
+        modelUsed: inferwayRes.model,
+        summary: {
+          unitsConsumed: parsedReport.summary?.unitsConsumed ?? units,
+          previousUnits: parsedReport.summary?.previousUnits ?? previousUnits,
+          totalPayablePkr: parsedReport.summary?.totalPayablePkr ?? totalAmount,
+          slabStatus: parsedReport.summary?.slabStatus || "Analyzed",
+          tariffCategory: parsedReport.summary?.tariffCategory || tariff || "A-1 (Domestic)",
+        },
+        whyBillIncreased: parsedReport.whyBillIncreased ?? [],
+        surchargeBreakdown: parsedReport.surchargeBreakdown ?? [],
+        reductionTips: parsedReport.reductionTips ?? [],
+      };
+      return NextResponse.json(report, {
+        headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" },
+      });
+    } catch {
+      // Fall through to deterministic fallback
     }
   }
 

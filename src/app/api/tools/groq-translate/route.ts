@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { callInferwayFallback } from "@/lib/ai/inferway-client";
 import {
   checkRateLimit,
   getClientIp,
@@ -48,8 +49,66 @@ export async function POST(request: Request) {
     );
   }
 
+  const { text, sourceLang, targetLang } = parsed.data;
+  const systemPrompt = `You are a precise professional translator. Translate the user's text from ${sourceLang} into ${targetLang}. Preserve formatting, line breaks, and tone. Output ONLY the translated text without commentary or quotes.`;
+
   const groqKey = process.env.GROQ_API_KEY?.trim();
-  if (!groqKey) {
+
+  if (groqKey) {
+    for (const model of GROQ_MODELS) {
+      try {
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          signal: AbortSignal.timeout(20_000),
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${groqKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            temperature: 0.2,
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: text },
+            ],
+          }),
+        });
+
+        if (!res.ok) {
+          if (res.status === 404 || res.status === 400) continue;
+          break;
+        }
+
+        const data = (await res.json()) as {
+          choices?: { message?: { content?: string } }[];
+        };
+        const translated = data.choices?.[0]?.message?.content?.trim();
+        if (translated) {
+          return NextResponse.json(
+            { translated, model },
+            { headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" } }
+          );
+        }
+      } catch {
+        // Try next fallback model or Inferway
+      }
+    }
+  }
+
+  // Secondary fallback: Inferway API
+  const inferwayRes = await callInferwayFallback({
+    systemPrompt,
+    userContent: text,
+    temperature: 0.2,
+  });
+  if (inferwayRes) {
+    return NextResponse.json(
+      { translated: inferwayRes.content, model: inferwayRes.model },
+      { headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" } }
+    );
+  }
+
+  if (!groqKey && !process.env.INFERWAY_API_KEY?.trim()) {
     return NextResponse.json(
       {
         error:
@@ -57,48 +116,6 @@ export async function POST(request: Request) {
       },
       { status: 503, headers: { "Cache-Control": "no-store" } }
     );
-  }
-
-  const { text, sourceLang, targetLang } = parsed.data;
-  const systemPrompt = `You are a precise professional translator. Translate the user's text from ${sourceLang} into ${targetLang}. Preserve formatting, line breaks, and tone. Output ONLY the translated text without commentary or quotes.`;
-
-  for (const model of GROQ_MODELS) {
-    try {
-      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        signal: AbortSignal.timeout(20_000),
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${groqKey}`,
-        },
-        body: JSON.stringify({
-          model,
-          temperature: 0.2,
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: text },
-          ],
-        }),
-      });
-
-      if (!res.ok) {
-        if (res.status === 404 || res.status === 400) continue;
-        break;
-      }
-
-      const data = (await res.json()) as {
-        choices?: { message?: { content?: string } }[];
-      };
-      const translated = data.choices?.[0]?.message?.content?.trim();
-      if (translated) {
-        return NextResponse.json(
-          { translated, model },
-          { headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" } }
-        );
-      }
-    } catch {
-      // Try next fallback model or return generic upstream error
-    }
   }
 
   return NextResponse.json(

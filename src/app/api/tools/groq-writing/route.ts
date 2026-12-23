@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { callInferwayFallback } from "@/lib/ai/inferway-client";
 import {
   checkRateLimit,
   getClientIp,
@@ -46,12 +47,6 @@ export async function POST(request: Request) {
   }
 
   const groqKey = process.env.GROQ_API_KEY?.trim();
-  if (!groqKey) {
-    return NextResponse.json(
-      { error: "AI writing service is not configured on the server." },
-      { status: 503, headers: { "Cache-Control": "no-store" } }
-    );
-  }
 
   const { action, text, mode } = parsed.data;
 
@@ -62,54 +57,88 @@ export async function POST(request: Request) {
         ? `You are a skilled sentence rewriter. Rewrite each sentence of the user's text in a "${mode}" tone so it reads naturally and clearly with fresh phrasing. Preserve sentence count and meaning. Return ONLY valid JSON in the exact format: {"sentences": ["rewritten sentence 1", ...]}.`
         : `You are an expert English grammar and spelling checker. Analyze the user's text for all grammar, subject-verb agreement, tense, punctuation, spelling, and contraction errors (such as "I has", "dont", "he don't", etc.). Return ONLY valid JSON in the exact format: {"correctedText": "fully corrected text", "issues": [{"title": "short rule name", "original": "erroneous snippet", "suggestion": "corrected snippet", "explanation": "brief reason"}]}. If there are genuinely no errors, return {"correctedText": original, "issues": []}.`;
 
-  for (const model of GROQ_MODELS) {
-    try {
-      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        signal: AbortSignal.timeout(20_000),
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${groqKey}`,
-        },
-        body: JSON.stringify({
-          model,
-          temperature: action === "grammar" ? 0.1 : 0.4,
-          ...(action !== "paraphrase"
-            ? { response_format: { type: "json_object" } }
-            : {}),
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: text },
-          ],
-        }),
-      });
+  if (groqKey) {
+    for (const model of GROQ_MODELS) {
+      try {
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          signal: AbortSignal.timeout(20_000),
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${groqKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            temperature: action === "grammar" ? 0.1 : 0.4,
+            ...(action !== "paraphrase"
+              ? { response_format: { type: "json_object" } }
+              : {}),
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: text },
+            ],
+          }),
+        });
 
-      if (!res.ok) {
-        if (res.status === 404 || res.status === 400) continue;
-        break;
-      }
+        if (!res.ok) {
+          if (res.status === 404 || res.status === 400) continue;
+          break;
+        }
 
-      const data = (await res.json()) as {
-        choices?: { message?: { content?: string } }[];
-      };
-      const raw = data.choices?.[0]?.message?.content?.trim();
-      if (!raw) continue;
+        const data = (await res.json()) as {
+          choices?: { message?: { content?: string } }[];
+        };
+        const raw = data.choices?.[0]?.message?.content?.trim();
+        if (!raw) continue;
 
-      if (action === "paraphrase") {
+        if (action === "paraphrase") {
+          return NextResponse.json(
+            { result: raw, model },
+            { headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" } }
+          );
+        }
+
+        const jsonParsed = JSON.parse(raw) as Record<string, unknown>;
         return NextResponse.json(
-          { result: raw, model },
+          { ...jsonParsed, model },
           { headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" } }
         );
+      } catch {
+        // Try fallback model
       }
+    }
+  }
 
-      const jsonParsed = JSON.parse(raw) as Record<string, unknown>;
+  // Secondary fallback: Inferway API
+  const inferwayRes = await callInferwayFallback({
+    systemPrompt,
+    userContent: text,
+    temperature: action === "grammar" ? 0.1 : 0.4,
+    jsonObject: action !== "paraphrase",
+  });
+  if (inferwayRes) {
+    if (action === "paraphrase") {
       return NextResponse.json(
-        { ...jsonParsed, model },
+        { result: inferwayRes.content, model: inferwayRes.model },
+        { headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" } }
+      );
+    }
+    try {
+      const jsonParsed = JSON.parse(inferwayRes.content) as Record<string, unknown>;
+      return NextResponse.json(
+        { ...jsonParsed, model: inferwayRes.model },
         { headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" } }
       );
     } catch {
-      // Try fallback model
+      // Invalid JSON from fallback
     }
+  }
+
+  if (!groqKey && !process.env.INFERWAY_API_KEY?.trim()) {
+    return NextResponse.json(
+      { error: "AI writing service is not configured on the server." },
+      { status: 503, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   return NextResponse.json(
