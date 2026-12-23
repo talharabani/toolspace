@@ -43,6 +43,7 @@ html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -51,6 +52,16 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+main {
+  min-width: 0;
+}
+
+pre,
+code {
+  overflow-wrap: anywhere;
 }
 
 *:focus-visible {

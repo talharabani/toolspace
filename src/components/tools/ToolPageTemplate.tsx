@@ -1,5 +1,6 @@
 import { AdSlot } from "@/components/advertisements/AdSlot";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ImageBeforeAfterSlider } from "@/components/tools/ImageBeforeAfterSlider";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { Alert, Breadcrumbs } from "@/components/ui/Primitives";
 import { ToolIcon } from "@/components/ui/ToolIcon";
@@ -100,6 +101,10 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
       <section aria-label={`${tool.name} interface`}>
         <ToolModuleLoader componentKey={tool.componentKey} toolName={tool.name} />
       </section>
+
+      {tool.category === "images" && (
+        <ImageBeforeAfterSlider toolSlug={tool.slug} toolName={tool.name} />
+      )}
 
       {/* 7. Compliant Ad Placement below primary tool */}
       <AdSlot placement="below-tool" className="mt-6" />

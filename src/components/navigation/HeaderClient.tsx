@@ -269,7 +269,7 @@ export function HeaderClient({
       {mobileDrawerOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-4 lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-4 lg:hidden"
         >
           <div className="space-y-3">
             <Link
