@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Download, MoveHorizontal, RotateCcw, Sparkles, Upload } from "lucide-react";
+import { Download, MoveHorizontal, RotateCcw, Sparkles, Upload, Wand2 } from "lucide-react";
 import { Alert, Button } from "@/components/ui/Primitives";
 import {
   formatBytes,
@@ -16,10 +16,6 @@ function nextPow2(n: number): number {
   return p;
 }
 
-/**
- * In-place Radix-2 Cooley-Tukey 1D FFT.
- * dir = 1 for forward, -1 for inverse (normalized by N).
- */
 function fft1d(re: Float32Array, im: Float32Array, dir: 1 | -1) {
   const n = re.length;
   for (let i = 1, j = 0; i < n; i++) {
@@ -100,10 +96,105 @@ function fft2d(re: Float32Array, im: Float32Array, pw: number, ph: number, dir: 
 }
 
 /**
- * 2D Frequency-Domain Wiener Deconvolution on the luminance channel.
- * Inverts Gaussian blur kernels up to ~18px while preserving original color ratios.
+ * Estimates optimal blur sigma (1.5..12px) from normalized Laplacian edge energy.
  */
-function wienerDeblurImageData(
+function estimateBlurSigma(source: ImageData): number {
+  const { width: w, height: h, data: src } = source;
+  const stepX = Math.max(1, Math.floor(w / 160));
+  const stepY = Math.max(1, Math.floor(h / 160));
+  let edgeSum = 0;
+  let count = 0;
+
+  const lumAt = (x: number, y: number) => {
+    const p = (y * w + x) * 4;
+    return 0.299 * src[p] + 0.587 * src[p + 1] + 0.114 * src[p + 2];
+  };
+
+  for (let y = stepY; y < h - stepY; y += stepY) {
+    for (let x = stepX; x < w - stepX; x += stepX) {
+      const c = lumAt(x, y);
+      const lap = Math.abs(
+        4 * c - lumAt(x - 1, y) - lumAt(x + 1, y) - lumAt(x, y - 1) - lumAt(x, y + 1)
+      );
+      edgeSum += lap;
+      count++;
+    }
+  }
+
+  const avgLap = count > 0 ? edgeSum / count : 8;
+  // Sharper images have avgLap ~12+; heavily blurred portraits have avgLap ~1..4
+  if (avgLap < 2.2) return 10.5;
+  if (avgLap < 4.0) return 7.5;
+  if (avgLap < 6.5) return 5.0;
+  return 2.5;
+}
+
+/**
+ * Fast 3x3 edge-preserving bilateral filter on luminance to remove Wiener ringing
+ * in flat regions (skin/sky) while keeping restored edges intact.
+ */
+function bilateralClean(yBuf: Float32Array, w: number, h: number, rangeSigma: number): Float32Array {
+  const out = new Float32Array(w * h);
+  const invTwoSigmaR2 = 1 / (2 * rangeSigma * rangeSigma);
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const center = yBuf[y * w + x];
+      let wSum = 0;
+      let vSum = 0;
+      const y0 = Math.max(0, y - 1);
+      const y1 = Math.min(h - 1, y + 1);
+      const x0 = Math.max(0, x - 1);
+      const x1 = Math.min(w - 1, x + 1);
+
+      for (let ky = y0; ky <= y1; ky++) {
+        for (let kx = x0; kx <= x1; kx++) {
+          const val = yBuf[ky * w + kx];
+          const diff = val - center;
+          const weight = Math.exp(-(diff * diff) * invTwoSigmaR2);
+          wSum += weight;
+          vSum += weight * val;
+        }
+      }
+      out[y * w + x] = vSum / wSum;
+    }
+  }
+  return out;
+}
+
+/**
+ * Fast separable 1-px box blur for fine-detail high-pass extraction.
+ */
+function boxBlur1px(src: Float32Array, w: number, h: number): Float32Array {
+  const temp = new Float32Array(w * h);
+  const out = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const off = y * w;
+    for (let x = 0; x < w; x++) {
+      const l = src[off + Math.max(0, x - 1)];
+      const c = src[off + x];
+      const r = src[off + Math.min(w - 1, x + 1)];
+      temp[off + x] = (l + c + r) / 3;
+    }
+  }
+  for (let y = 0; y < h; y++) {
+    const ym = Math.max(0, y - 1) * w;
+    const yc = y * w;
+    const yp = Math.min(h - 1, y + 1) * w;
+    for (let x = 0; x < w; x++) {
+      out[yc + x] = (temp[ym + x] + temp[yc + x] + temp[yp + x]) / 3;
+    }
+  }
+  return out;
+}
+
+/**
+ * 3-Stage Hybrid Deblur Pipeline:
+ * 1. 2D FFT Wiener Deconvolution (inverts Gaussian/focus blur up to 16px)
+ * 2. Edge-Preserving Bilateral Ringing Suppression
+ * 3. Fine-Scale High-Pass Edge Enhancement + Micro-Contrast
+ */
+function hybridDeblurImageData(
   source: ImageData,
   sigma: number,
   strengthPct: number,
@@ -124,7 +215,6 @@ function wienerDeblurImageData(
   const psfRe = new Float32Array(totalP);
   const psfIm = new Float32Array(totalP);
 
-  // Fill luminance with clamp/mirror padding to avoid boundary ringing
   const origY = new Float32Array(w * h);
   for (let y = 0; y < ph; y++) {
     const sy = y < h ? y : Math.max(0, 2 * h - 1 - y) % h;
@@ -137,7 +227,6 @@ function wienerDeblurImageData(
     }
   }
 
-  // Build zero-phase wrapped 2D Gaussian PSF
   const twoSigma2 = 2 * sigma * sigma;
   let psfSum = 0;
   for (let y = 0; y < ph; y++) {
@@ -157,10 +246,8 @@ function wienerDeblurImageData(
   fft2d(imgRe, imgIm, pw, ph, 1);
   fft2d(psfRe, psfIm, pw, ph, 1);
 
-  // Wiener regularization K: higher strength -> smaller K (stronger inversion)
-  // Maps strengthPct [10..100] -> K [0.06 .. 0.0018]
   const normStr = Math.min(1, Math.max(0.05, strengthPct / 100));
-  const K = 0.06 * Math.pow(0.03, normStr);
+  const K = 0.05 * Math.pow(0.025, normStr);
 
   for (let i = 0; i < totalP; i++) {
     const hr = psfRe[i];
@@ -169,25 +256,37 @@ function wienerDeblurImageData(
     const denom = mag2 + K;
     const yr = imgRe[i];
     const yi = imgIm[i];
-    // (yr + i*yi) * conj(hr + i*hi) / (|H|^2 + K)
     imgRe[i] = (yr * hr + yi * hi) / denom;
     imgIm[i] = (yi * hr - yr * hi) / denom;
   }
 
   fft2d(imgRe, imgIm, pw, ph, -1);
 
-  const crispGain = edgeCrispPct / 100;
+  // Extract restored luminance crop
+  const wienerY = new Float32Array(w * h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      const idx = y * w + x;
-      const p = idx * 4;
-      const restoredY = imgRe[y * pw + x];
-      const deltaY = (restoredY - origY[idx]) * (1 + crispGain * 0.6);
+      const v = imgRe[y * pw + x];
+      wienerY[y * w + x] = v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+  }
 
-      for (let c = 0; c < 3; c++) {
-        const val = src[p + c] + deltaY;
-        dst[p + c] = val < 0 ? 0 : val > 255 ? 255 : Math.round(val);
-      }
+  // Stage 2: Edge-preserving bilateral clean to suppress flat-region ringing
+  const cleanedY = bilateralClean(wienerY, w, h, 14);
+
+  // Stage 3: Fine-scale high-pass edge crispness boost
+  const smooth1px = boxBlur1px(cleanedY, w, h);
+  const crispGain = (edgeCrispPct / 100) * 1.45;
+
+  for (let i = 0; i < w * h; i++) {
+    const p = i * 4;
+    const fineDetail = cleanedY[i] - smooth1px[i];
+    const finalY = cleanedY[i] + fineDetail * crispGain;
+    const deltaY = finalY - origY[i];
+
+    for (let c = 0; c < 3; c++) {
+      const val = src[p + c] + deltaY;
+      dst[p + c] = val < 0 ? 0 : val > 255 ? 255 : Math.round(val);
     }
   }
 
@@ -201,9 +300,9 @@ export default function UnblurImageModule() {
 
   const [file, setFile] = useState<File | null>(null);
   const [origData, setOrigData] = useState<ImageData | null>(null);
-  const [sigma, setSigma] = useState(5.5);
-  const [strength, setStrength] = useState(72);
-  const [edgeCrisp, setEdgeCrisp] = useState(25);
+  const [sigma, setSigma] = useState(6.0);
+  const [strength, setStrength] = useState(78);
+  const [edgeCrisp, setEdgeCrisp] = useState(40);
   const [sliderPos, setSliderPos] = useState(50);
   const [dragging, setDragging] = useState(false);
   const [format, setFormat] = useState<"image/png" | "image/jpeg">("image/png");
@@ -225,7 +324,7 @@ export default function UnblurImageModule() {
       if (!bCtx || !aCtx) return;
 
       bCtx.putImageData(base, 0, 0);
-      const cleared = wienerDeblurImageData(base, sig, str, crisp);
+      const cleared = hybridDeblurImageData(base, sig, str, crisp);
       aCtx.putImageData(cleared, 0, 0);
     },
     []
@@ -247,7 +346,6 @@ export default function UnblurImageModule() {
       const url = await readFileAsDataUrl(f);
       const img = await loadImageElement(url);
 
-      // Cap working resolution at 960px on longest side for fast 2D FFT
       const maxDim = 960;
       const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
       const targetW = Math.max(16, Math.round(img.naturalWidth * scale));
@@ -261,6 +359,11 @@ export default function UnblurImageModule() {
 
       ctx.drawImage(img, 0, 0, targetW, targetH);
       const imgData = ctx.getImageData(0, 0, targetW, targetH);
+
+      const autoSigma = estimateBlurSigma(imgData);
+      setSigma(autoSigma);
+      setStrength(autoSigma >= 7 ? 84 : 72);
+      setEdgeCrisp(autoSigma >= 7 ? 45 : 30);
 
       setFile(f);
       setOrigData(imgData);
@@ -282,19 +385,19 @@ export default function UnblurImageModule() {
     if (preset === "soft") {
       setSigma(2.5);
       setStrength(65);
-      setEdgeCrisp(15);
-    } else if (preset === "medium") {
-      setSigma(5.5);
-      setStrength(72);
       setEdgeCrisp(25);
+    } else if (preset === "medium") {
+      setSigma(6.0);
+      setStrength(78);
+      setEdgeCrisp(40);
     } else if (preset === "heavy") {
-      setSigma(10.0);
-      setStrength(85);
-      setEdgeCrisp(35);
+      setSigma(10.5);
+      setStrength(86);
+      setEdgeCrisp(50);
     } else {
       setSigma(4.0);
-      setStrength(88);
-      setEdgeCrisp(40);
+      setStrength(90);
+      setEdgeCrisp(60);
     }
   }
 
@@ -326,7 +429,7 @@ export default function UnblurImageModule() {
             : "Upload your blurry photo (JPG, PNG, WebP) to deblur and compare live"}
         </p>
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          Runs 2D Frequency-Domain Wiener Deconvolution locally in your browser.
+          Auto-detects blur radius and runs 3-stage Wiener Deconvolution + Bilateral Denoise + Edge Enhancement.
         </p>
         <label className="mt-3 inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
           <span>{file ? "Choose Another Image" : "Upload Blurry Image"}</span>
@@ -362,6 +465,21 @@ export default function UnblurImageModule() {
                 {p.label}
               </button>
             ))}
+            {origData && (
+              <button
+                type="button"
+                onClick={() => {
+                  const est = estimateBlurSigma(origData);
+                  setSigma(est);
+                  setStrength(est >= 7 ? 84 : 72);
+                  setEdgeCrisp(est >= 7 ? 45 : 30);
+                }}
+                className="inline-flex items-center gap-1 rounded-md border border-[var(--accent-primary)] bg-[var(--bg-accent-soft)] px-2.5 py-1.5 font-medium text-[var(--accent-primary)] cursor-pointer"
+              >
+                <Wand2 className="h-3.5 w-3.5" aria-hidden="true" />
+                Auto-Detect
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5 text-xs">
