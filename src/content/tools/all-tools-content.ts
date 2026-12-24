@@ -1561,6 +1561,57 @@ const additionalToolContent: Record<string, ToolContentData> = {
     complianceNotice: "Runs 100% locally in your browser.",
     faqs: [{ question: "When is Ramadan 2027 expected to begin?", answer: "Around February 8, 2027 (1448 AH), subject to official crescent sighting." }],
   },
+  "email-list-verifier": {
+    howToUse: [
+      "Upload a CSV file (via browse, drag-and-drop, or Ctrl+V) or paste your email list directly.",
+      "Click Verify Email List to run syntax checks, typo detection, disposable domain filtering, and live DNS MX record lookups.",
+      "Review the Active, Risky, and Bounced/Invalid tabs, then download separated Active CSV and Inactive/Bounced CSV files.",
+    ],
+    features: [
+      {
+        title: "CSV & Paste Input",
+        description:
+          "Auto-extracts email columns from uploaded CSV files (drag-and-drop or Ctrl+V) or pasted text.",
+      },
+      {
+        title: "Live DNS MX Lookup",
+        description:
+          "Queries real DNS MX mail server records per domain to detect invalid or unconfigured mail domains.",
+      },
+      {
+        title: "Disposable, Role & Typo Detection",
+        description:
+          "Flags throwaway domains, role-based inboxes (info@, admin@), and common domain typos like gmial.com.",
+      },
+      {
+        title: "Split CSV Export",
+        description:
+          "Download Active Emails CSV, Inactive/Bounced CSV, or the full report with status and reason columns.",
+      },
+    ],
+    useCases: [
+      "Cleaning newsletter and CRM CSV exports before sending campaigns",
+      "Catching invalid domains and common typos like gmial.com or yaho.com",
+      "Separating valid corporate/personal domains from disposable throwaway emails",
+    ],
+    limitations: [
+      "Verifies email syntax, domain existence, disposable status, and live DNS MX mail servers. It does not perform unauthenticated SMTP inbox probing, as major mail providers and cloud networks block port 25 probing.",
+    ],
+    complianceNotice:
+      "Email addresses are checked in memory for DNS MX records and never stored or logged on our servers.",
+    faqs: [
+      {
+        question: "How does Toolspace check if an email will bounce?",
+        answer:
+          "It validates RFC syntax, flags common domain typos and disposable providers, and queries live DNS MX records to confirm the domain has active mail servers configured to receive email.",
+      },
+      {
+        question: "Can I download active and bounced emails in separate CSV files?",
+        answer:
+          "Yes. After verification completes, you can download Active Emails CSV, Inactive/Bounced CSV, or the full verification report with status and reason columns.",
+      },
+    ],
+  },
 };
 
 export function getToolContent(contentKey: string): ToolContentData {

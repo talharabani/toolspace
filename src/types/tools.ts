@@ -226,7 +226,8 @@ export type ToolComponentKey =
   | "bijli-bill-calculator"
   | "new-year-countdown-card-maker"
   | "2027-calendar-holidays"
-  | "ramadan-2027-countdown-timings";
+  | "ramadan-2027-countdown-timings"
+  | "email-list-verifier";
 
 export interface CategoryDefinition {
   id: CategoryId;

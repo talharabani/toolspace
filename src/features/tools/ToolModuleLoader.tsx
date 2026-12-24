@@ -614,6 +614,10 @@ const COMPONENT_MAP: Record<ToolComponentKey, React.ComponentType> = {
     () => import("@/features/tools/utilities/ramadan-2027-countdown-timings"),
     { loading: () => TOOL_LOADING }
   ),
+  "email-list-verifier": dynamic(
+    () => import("@/features/tools/productivity/email-list-verifier"),
+    { loading: () => TOOL_LOADING }
+  ),
 };
 
 export function ToolModuleLoader({

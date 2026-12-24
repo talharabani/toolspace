@@ -5045,6 +5045,63 @@ export const toolsRegistry: ToolDefinition[] = [
     publishedAt: "2026-12-24",
     updatedAt: "2026-12-24",
   },
+  {
+    id: "email-list-verifier",
+    name: "CSV Email List Verifier & Bounce Checker",
+    slug: "email-list-verifier",
+    category: "productivity",
+    shortDescription:
+      "Upload a CSV or paste an email list to check syntax, disposable domains, and live DNS MX mail servers, then export active vs. bounced CSVs.",
+    detailedDescription:
+      "Clean your email marketing and outreach lists before sending. Upload any CSV file or paste addresses to validate RFC syntax, catch common domain typos, flag disposable or role-based addresses, and run live DNS MX record lookups—then download separate Active and Inactive/Bounced CSV files.",
+    icon: "check-square",
+    searchKeywords: [
+      "email verifier",
+      "csv email checker",
+      "email bounce checker",
+      "bulk email validator",
+      "mx record email check",
+      "clean email list csv",
+      "active email filter",
+    ],
+    searchAliases: [
+      "email list cleaner",
+      "bulk email verifier",
+      "email bounce tester",
+      "csv email validator",
+    ],
+    seo: {
+      title: "Free CSV Email List Verifier & Bounce Checker | Toolspace",
+      description:
+        "Verify CSV email lists for syntax errors, disposable domains, and live DNS MX mail server records. Export clean active emails and bounced lists separately for free.",
+      canonicalPath: "/email-list-verifier",
+      ogTitle: "Free CSV Email List Verifier & Bounce Checker | Toolspace",
+      ogDescription:
+        "Upload a CSV or paste emails to verify syntax, disposable domains, and DNS MX mail servers, then export active vs. bounced lists.",
+      primaryKeyword: "CSV Email List Verifier",
+      secondaryKeywords: [
+        "Email Bounce Checker",
+        "Bulk Email Validator",
+        "MX Record Email Check",
+      ],
+      searchIntent:
+        "Transactional utility — verify CSV email lists and separate active from bounced addresses",
+    },
+    status: "published",
+    featured: true,
+    popularityRank: 152,
+    relatedToolIds: [
+      "csv-formatter-validator",
+      "csv-to-excel",
+      "remove-duplicate-lines",
+      "regex-tester",
+    ],
+    componentKey: "email-list-verifier",
+    backendRequirements: { requiresServerApi: true, supportsClientFallback: false },
+    contentKey: "email-list-verifier",
+    publishedAt: "2026-12-24",
+    updatedAt: "2026-12-24",
+  },
 ];
 
 export function validateToolRegistry(tools: ToolDefinition[] = toolsRegistry): void {
