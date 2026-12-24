@@ -8,7 +8,27 @@ export function proxy(request: NextRequest) {
     return new NextResponse("Method Not Allowed", { status: 405 });
   }
 
+  // CSRF defense-in-depth: block cross-site state-changing requests to /api/*
+  const isApiRoute = request.nextUrl.pathname.startsWith("/api/");
+  if (
+    isApiRoute &&
+    request.method !== "GET" &&
+    request.method !== "HEAD" &&
+    request.method !== "OPTIONS"
+  ) {
+    const fetchSite = request.headers.get("sec-fetch-site");
+    if (fetchSite === "cross-site") {
+      return NextResponse.json(
+        { error: "Cross-site API requests are not permitted." },
+        { status: 403, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+  }
+
   const response = NextResponse.next();
+  if (isApiRoute) {
+    response.headers.set("Cross-Origin-Resource-Policy", "same-origin");
+  }
 
   // Set geo/browser-detected language hint cookie when user hasn't picked one manually
   const hasExplicitPref = request.cookies.has("toolspace_lang");

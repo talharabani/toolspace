@@ -12,6 +12,26 @@ export default function RegexTesterModule() {
 
   const evaluation = useMemo(() => {
     if (!pattern) return { ok: true as const, matches: [] };
+    if (pattern.length > 500) {
+      return {
+        ok: false as const,
+        error: "Pattern exceeds 500 characters safety limit.",
+      };
+    }
+    if (testText.length > 50_000) {
+      return {
+        ok: false as const,
+        error: "Test string exceeds 50,000 characters safety limit.",
+      };
+    }
+    // Guard against obvious nested quantifiers that cause catastrophic backtracking (ReDoS)
+    if (/\([^)]*[+*][^)]*\)[+*{]/.test(pattern)) {
+      return {
+        ok: false as const,
+        error:
+          "Nested quantifiers detected (e.g. (a+)+). Simplify pattern to avoid catastrophic backtracking.",
+      };
+    }
     try {
       const safeFlags = flags.includes("g") ? flags : flags + "g";
       const regex = new RegExp(pattern, safeFlags);

@@ -25,7 +25,7 @@ export default function ExcelToPdfModule() {
       header: 1,
       defval: "",
     });
-    const normalized = raw.map((r) =>
+    const normalized = raw.slice(0, 5_000).map((r) =>
       Array.isArray(r) ? r.map((cell) => String(cell ?? "")) : []
     );
     setRows(normalized);
@@ -35,9 +35,14 @@ export default function ExcelToPdfModule() {
     setError(null);
     setSuccess(null);
 
+    if (f.size > 10 * 1024 * 1024) {
+      setError("Spreadsheet exceeds the 10 MB browser safety limit.");
+      return;
+    }
+
     try {
       const buf = await f.arrayBuffer();
-      const wb = XLSX.read(buf, { type: "array" });
+      const wb = XLSX.read(buf, { type: "array", sheetRows: 5_000 });
       if (wb.SheetNames.length === 0) {
         setError("No sheets found in this spreadsheet.");
         return;

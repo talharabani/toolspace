@@ -5,7 +5,11 @@ import {
   validateMediaCdnUrl,
   isPrivateOrReservedIp,
   resolveAndValidatePublicHost,
+  safeFetchWithRedirects,
 } from "../src/lib/security/url-validator";
+import { parseJsonBody } from "../src/lib/security/request-guard";
+import { proxy } from "../src/proxy";
+import { NextRequest } from "next/server";
 import { checkRateLimit, getClientIp } from "../src/lib/security/rate-limiter";
 import { toolsRegistry, validateToolRegistry } from "../src/config/tools.registry";
 import { searchTools, getSearchableTools } from "../src/lib/utilities/search";
@@ -143,5 +147,50 @@ describe("Multi-Language Geo & Header Detection", () => {
     assert.equal(detectLocaleFromHeaders(null, "nb-NO,nb;q=0.9,en;q=0.8"), "no");
     assert.equal(detectLocaleFromHeaders(null, "es-ES,es;q=0.9"), "es");
     assert.equal(detectLocaleFromHeaders(null, null), "en");
+  });
+});
+
+describe("OWASP ASVS Security Controls", () => {
+  it("enforces payload size limits and JSON validation in parseJsonBody", async () => {
+    const oversized = new Request("http://localhost:3000/api/tools/ui-translate", {
+      method: "POST",
+      body: JSON.stringify({ data: "x".repeat(500) }),
+    });
+    const resOversized = await parseJsonBody(oversized, 100);
+    assert.equal(resOversized.ok, false);
+    if (!resOversized.ok) assert.equal(resOversized.response.status, 413);
+
+    const invalidJson = new Request("http://localhost:3000/api/tools/ui-translate", {
+      method: "POST",
+      body: "{bad-json",
+    });
+    const resInvalid = await parseJsonBody(invalidJson, 1024);
+    assert.equal(resInvalid.ok, false);
+    if (!resInvalid.ok) assert.equal(resInvalid.response.status, 400);
+  });
+
+  it("blocks disallowed domains in safeFetchWithRedirects before any network call", async () => {
+    await assert.rejects(
+      () =>
+        safeFetchWithRedirects(new URL("https://169.254.169.254/latest/meta-data"), [
+          "pinterest.com",
+        ]),
+      /outside the allowed domain list/i
+    );
+  });
+
+  it("blocks cross-site API POSTs and sets CORP header in proxy", () => {
+    const crossSitePost = new NextRequest("http://localhost:3000/api/tools/ui-translate", {
+      method: "POST",
+      headers: { "sec-fetch-site": "cross-site" },
+    });
+    const csrfRes = proxy(crossSitePost);
+    assert.equal(csrfRes.status, 403);
+
+    const sameOriginGet = new NextRequest("http://localhost:3000/api/health", {
+      method: "GET",
+    });
+    const okRes = proxy(sameOriginGet);
+    assert.equal(okRes.headers.get("Cross-Origin-Resource-Policy"), "same-origin");
   });
 });

@@ -15,9 +15,12 @@ export default function HeadingCheckerModule() {
 
   const analysis = useMemo(() => {
     const headings: HeadingItem[] = [];
+    const boundedHtml = html.slice(0, 200_000);
     const regex = /<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi;
     let m: RegExpExecArray | null;
-    while ((m = regex.exec(html)) !== null) {
+    let guard = 0;
+    while ((m = regex.exec(boundedHtml)) !== null && guard < 1000) {
+      guard++;
       headings.push({
         level: Number(m[1]),
         text: m[2].replace(/<[^>]+>/g, "").trim() || "(empty)",
