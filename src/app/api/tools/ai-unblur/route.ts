@@ -6,6 +6,9 @@ import {
   rateLimitHeaders,
 } from "@/lib/security/rate-limiter";
 import { parseJsonBody } from "@/lib/security/request-guard";
+import { resolveAndValidatePublicHost } from "@/lib/security/url-validator";
+
+const MAX_OUTPUT_IMAGE_BYTES = 12 * 1024 * 1024;
 
 const schema = z.object({
   imageDataUrl: z
@@ -81,21 +84,45 @@ export async function POST(request: Request) {
           output?: string;
         };
         if (predJson.status === "succeeded" && typeof predJson.output === "string") {
-          const outImgRes = await fetch(predJson.output, {
-            signal: AbortSignal.timeout(15_000),
-          });
-          if (outImgRes.ok) {
-            const buf = await outImgRes.arrayBuffer();
-            const contentType = outImgRes.headers.get("content-type") || "image/png";
-            const b64 = Buffer.from(buf).toString("base64");
-            return NextResponse.json(
-              {
-                mode: "ai-restored",
-                provider: "gfpgan",
-                imageDataUrl: `data:${contentType};base64,${b64}`,
-              },
-              { headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" } }
-            );
+          let outUrl: URL | null = null;
+          try {
+            outUrl = new URL(predJson.output);
+          } catch {
+            outUrl = null;
+          }
+          if (
+            outUrl &&
+            outUrl.protocol === "https:" &&
+            !outUrl.username &&
+            !outUrl.password
+          ) {
+            const hostCheck = await resolveAndValidatePublicHost(outUrl.hostname);
+            if (hostCheck.ok) {
+              const outImgRes = await fetch(outUrl.toString(), {
+                redirect: "error",
+                signal: AbortSignal.timeout(15_000),
+              });
+              const contentType = outImgRes.headers.get("content-type") || "";
+              const declaredLen = Number(outImgRes.headers.get("content-length") || "0");
+              if (
+                outImgRes.ok &&
+                contentType.startsWith("image/") &&
+                (Number.isNaN(declaredLen) || declaredLen <= MAX_OUTPUT_IMAGE_BYTES)
+              ) {
+                const buf = await outImgRes.arrayBuffer();
+                if (buf.byteLength <= MAX_OUTPUT_IMAGE_BYTES) {
+                  const b64 = Buffer.from(buf).toString("base64");
+                  return NextResponse.json(
+                    {
+                      mode: "ai-restored",
+                      provider: "gfpgan",
+                      imageDataUrl: `data:${contentType};base64,${b64}`,
+                    },
+                    { headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" } }
+                  );
+                }
+              }
+            }
           }
         }
       }

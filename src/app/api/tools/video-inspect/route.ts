@@ -43,13 +43,16 @@ export async function POST(request: Request) {
         error:
           parsed.error.issues[0]?.message || "Invalid request parameters.",
       },
-      { status: 400 }
+      { status: 400, headers: { "Cache-Control": "no-store" } }
     );
   }
 
   const urlCheck = validatePlatformUrl(parsed.data.url, parsed.data.platform);
   if (!urlCheck.valid) {
-    return NextResponse.json({ error: urlCheck.error }, { status: 400 });
+    return NextResponse.json(
+      { error: urlCheck.error },
+      { status: 400, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   const result = await inspectVideoUrl(parsed.data.platform, urlCheck.url);

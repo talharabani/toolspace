@@ -207,6 +207,11 @@ export async function safeFetchWithRedirects(
       throw new Error("Redirect target is outside the allowed domain list.");
     }
 
+    const hostCheck = await resolveAndValidatePublicHost(currentUrl.hostname);
+    if (!hostCheck.ok) {
+      throw new Error(hostCheck.error);
+    }
+
     const response = await fetch(currentUrl.toString(), {
       method: "GET",
       redirect: "manual",

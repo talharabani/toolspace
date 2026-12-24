@@ -31,7 +31,7 @@ export async function GET(request: Request) {
   if (!target) {
     return NextResponse.json(
       { error: "Missing media URL parameter." },
-      { status: 400 }
+      { status: 400, headers: { "Cache-Control": "no-store" } }
     );
   }
 
@@ -63,7 +63,7 @@ export async function GET(request: Request) {
     if (!upstream.ok || !upstream.body) {
       return NextResponse.json(
         { error: "Upstream media file could not be retrieved." },
-        { status: 502 }
+        { status: 502, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -71,7 +71,7 @@ export async function GET(request: Request) {
     if (!contentType.startsWith("video/")) {
       return NextResponse.json(
         { error: "Upstream resource is not a supported video file." },
-        { status: 415 }
+        { status: 415, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -81,10 +81,25 @@ export async function GET(request: Request) {
       if (!Number.isNaN(len) && len > MAX_MEDIA_BYTES) {
         return NextResponse.json(
           { error: "Media file exceeds the 100 MB safety limit." },
-          { status: 413 }
+          { status: 413, headers: { "Cache-Control": "no-store" } }
         );
       }
     }
+
+    // Enforce byte limit even when upstream uses chunked Transfer-Encoding without Content-Length
+    let streamedBytes = 0;
+    const boundedStream = upstream.body.pipeThrough(
+      new TransformStream<Uint8Array, Uint8Array>({
+        transform(chunk, controller) {
+          streamedBytes += chunk.byteLength;
+          if (streamedBytes > MAX_MEDIA_BYTES) {
+            controller.error(new Error("Media stream exceeded 100 MB safety limit."));
+            return;
+          }
+          controller.enqueue(chunk);
+        },
+      })
+    );
 
     const headers = new Headers();
     headers.set("Content-Type", contentType);
@@ -98,14 +113,14 @@ export async function GET(request: Request) {
       headers.set("Content-Length", contentLengthHeader);
     }
 
-    return new Response(upstream.body, {
+    return new Response(boundedStream, {
       status: 200,
       headers,
     });
   } catch {
     return NextResponse.json(
       { error: "Failed to stream media file." },
-      { status: 502 }
+      { status: 502, headers: { "Cache-Control": "no-store" } }
     );
   }
 }
