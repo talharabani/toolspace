@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import JSZip from "jszip";
-import { Archive, Download, Upload } from "lucide-react";
+import { Archive, Download } from "lucide-react";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Alert, Button } from "@/components/ui/Primitives";
 import { loadPdfJs, triggerBlobDownload } from "@/lib/utilities/file-helpers";
 
@@ -20,11 +21,7 @@ export default function PdfToJpgModule() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handlePdfUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    e.target.value = "";
-
+  async function processFile(file: File) {
     setError(null);
     setPages([]);
     setFileName(file.name);
@@ -124,22 +121,15 @@ export default function PdfToJpgModule() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-6 text-center">
-        <Upload className="mx-auto h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-        <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
-          {fileName ? `Loaded: ${fileName}` : "Choose a PDF file to convert pages to JPG"}
-        </p>
-        <label className="mt-3 inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
-          <span>{isProcessing ? "Rendering..." : "Select PDF"}</span>
-          <input
-            type="file"
-            accept="application/pdf"
-            onChange={handlePdfUpload}
-            disabled={isProcessing}
-            className="sr-only"
-          />
-        </label>
-      </div>
+      <FileDropzone
+        accept="application/pdf"
+        disabled={isProcessing}
+        title={fileName ? `Loaded: ${fileName}` : "Choose a PDF file to convert pages to JPG"}
+        buttonLabel={isProcessing ? "Rendering..." : "Select PDF"}
+        onFiles={(files) => {
+          if (files[0]) void processFile(files[0]);
+        }}
+      />
 
       {error && <Alert variant="error">{error}</Alert>}
 

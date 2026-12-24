@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PDFDocument } from "pdf-lib";
-import { ChevronLeft, ChevronRight, Download, RotateCcw, Upload } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, RotateCcw } from "lucide-react";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Alert, Button } from "@/components/ui/Primitives";
 import { loadPdfJs, triggerBlobDownload } from "@/lib/utilities/file-helpers";
 
@@ -81,10 +82,7 @@ export default function SignPdfModule() {
       });
   }, [placements, currentPage, sigWidthPct]);
 
-  async function handlePdfSelect(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    e.target.value = "";
+  async function processFile(f: File) {
     setError(null);
     setSuccess(null);
     setPlacements([]);
@@ -197,16 +195,14 @@ export default function SignPdfModule() {
   return (
     <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-5 text-center flex flex-col justify-center">
-          <Upload className="mx-auto h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-          <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
-            {file ? `${file.name} (${numPages} pages)` : "1. Upload PDF to sign"}
-          </p>
-          <label className="mt-3 mx-auto inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
-            <span>Choose PDF</span>
-            <input type="file" accept="application/pdf" onChange={handlePdfSelect} className="sr-only" />
-          </label>
-        </div>
+        <FileDropzone
+          accept="application/pdf"
+          title={file ? `${file.name} (${numPages} pages)` : "1. Upload PDF to sign"}
+          buttonLabel="Choose PDF"
+          onFiles={(files) => {
+            if (files[0]) void processFile(files[0]);
+          }}
+        />
 
         <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] p-3 space-y-2">
           <div className="flex items-center justify-between text-xs">

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Upload, Volume2 } from "lucide-react";
+import { Download, Volume2 } from "lucide-react";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Alert, Button } from "@/components/ui/Primitives";
 
 function audioBufferToWavBlob(buffer: AudioBuffer): Blob {
@@ -130,29 +131,18 @@ export default function VideoNoiseCancellationModule() {
 
   return (
     <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
-      <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-6 text-center">
-        <Upload className="mx-auto h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-        <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
-          {file ? file.name : "Select a Video (MP4/WebM) or Audio (MP3/WAV) file"}
-        </p>
-        <label className="mt-3 inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
-          <span>Choose Media File</span>
-          <input
-            type="file"
-            accept="video/*,audio/*"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) {
-                setFile(f);
-                setResult(null);
-                setError(null);
-              }
-              e.target.value = "";
-            }}
-            className="sr-only"
-          />
-        </label>
-      </div>
+      <FileDropzone
+        accept="video/*,audio/*"
+        title={file ? file.name : "Select a Video (MP4/WebM) or Audio (MP3/WAV) file"}
+        buttonLabel="Choose Media File"
+        onFiles={(files) => {
+          if (files[0]) {
+            setFile(files[0]);
+            setResult(null);
+            setError(null);
+          }
+        }}
+      />
 
       {file && (
         <div className="space-y-4">

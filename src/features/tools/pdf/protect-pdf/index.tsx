@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { jsPDF } from "jspdf";
-import { Lock, Upload } from "lucide-react";
+import { Lock } from "lucide-react";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Alert, Button } from "@/components/ui/Primitives";
 import { loadPdfJs, triggerBlobDownload } from "@/lib/utilities/file-helpers";
 
@@ -16,10 +17,7 @@ export default function ProtectPdfModule() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
-  function handleSelect(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    e.target.value = "";
+  function processFile(f: File) {
     setFile(f);
     setError(null);
     setSuccess(null);
@@ -112,21 +110,14 @@ export default function ProtectPdfModule() {
 
   return (
     <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
-      <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-6 text-center">
-        <Upload className="mx-auto h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-        <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
-          {file ? file.name : "Select a PDF file to password-protect"}
-        </p>
-        <label className="mt-3 inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
-          <span>Choose PDF</span>
-          <input
-            type="file"
-            accept="application/pdf"
-            onChange={handleSelect}
-            className="sr-only"
-          />
-        </label>
-      </div>
+      <FileDropzone
+        accept="application/pdf"
+        title={file ? file.name : "Select a PDF file to password-protect"}
+        buttonLabel="Choose PDF"
+        onFiles={(files) => {
+          if (files[0]) processFile(files[0]);
+        }}
+      />
 
       {file && (
         <form onSubmit={handleProtect} className="space-y-4">

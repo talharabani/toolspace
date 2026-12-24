@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Download, FileText, Upload } from "lucide-react";
+import { Check, Copy, Download, FileText } from "lucide-react";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Alert, Button } from "@/components/ui/Primitives";
 import {
   loadPdfJs,
@@ -46,10 +47,7 @@ export default function LescoBillReaderModule() {
     }
   }
 
-  async function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    e.target.value = "";
+  async function processFile(f: File) {
     setError(null);
     setReport(null);
     setExtractedText("");
@@ -204,27 +202,20 @@ export default function LescoBillReaderModule() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-6 text-center">
-          <Upload className="mx-auto h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-          <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
-            {fileName
+        <FileDropzone
+          accept="image/jpeg,image/jpg,image/png,image/webp,application/pdf"
+          disabled={isReadingFile}
+          title={
+            fileName
               ? `Loaded: ${fileName}`
-              : "Upload your LESCO / WAPDA Bill (JPG, PNG, or PDF)"}
-          </p>
-          <p className="mt-1 text-xs text-[var(--text-muted)]">
-            {ocrStatus || "Reads bill text locally via OCR, then analyzes with Groq AI"}
-          </p>
-          <label className="mt-3 inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
-            <span>{isReadingFile ? "Reading Bill..." : "Choose Bill File"}</span>
-            <input
-              type="file"
-              accept="image/jpeg,image/jpg,image/png,image/webp,application/pdf"
-              onChange={handleFileSelect}
-              disabled={isReadingFile}
-              className="sr-only"
-            />
-          </label>
-        </div>
+              : "Upload your LESCO / WAPDA Bill (JPG, PNG, or PDF)"
+          }
+          subtitle={ocrStatus || "Drag & drop, choose a bill file, or press Ctrl+V to paste"}
+          buttonLabel={isReadingFile ? "Reading Bill..." : "Choose Bill File"}
+          onFiles={(files) => {
+            if (files[0]) void processFile(files[0]);
+          }}
+        />
 
         {extractedText && (
           <details className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] p-3 text-xs">

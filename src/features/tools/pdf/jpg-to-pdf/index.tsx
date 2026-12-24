@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { PDFDocument } from "pdf-lib";
-import { ArrowDown, ArrowUp, Download, Trash2, Upload } from "lucide-react";
+import { ArrowDown, ArrowUp, Download, Trash2 } from "lucide-react";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Alert, Button } from "@/components/ui/Primitives";
 import { formatBytes, triggerBlobDownload } from "@/lib/utilities/file-helpers";
 
@@ -16,10 +17,10 @@ export default function JpgToPdfModule() {
   const [error, setError] = useState<string | null>(null);
   const [doneInfo, setDoneInfo] = useState<string | null>(null);
 
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+  function processFiles(incoming: File[]) {
     setError(null);
     setDoneInfo(null);
-    const selected = Array.from(e.target.files ?? []).filter((f) =>
+    const selected = incoming.filter((f) =>
       ["image/jpeg", "image/jpg", "image/png"].includes(f.type)
     );
     if (selected.length === 0) {
@@ -27,7 +28,6 @@ export default function JpgToPdfModule() {
       return;
     }
     setFiles((prev) => [...prev, ...selected]);
-    e.target.value = "";
   }
 
   function moveFile(index: number, delta: -1 | 1) {
@@ -112,22 +112,13 @@ export default function JpgToPdfModule() {
 
   return (
     <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
-      <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-6 text-center">
-        <Upload className="mx-auto h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-        <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
-          Select JPG or PNG images to combine into a PDF
-        </p>
-        <label className="mt-3 inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
-          <span>Choose Images</span>
-          <input
-            type="file"
-            accept="image/jpeg,image/jpg,image/png"
-            multiple
-            onChange={handleFileChange}
-            className="sr-only"
-          />
-        </label>
-      </div>
+      <FileDropzone
+        accept="image/jpeg,image/jpg,image/png"
+        multiple
+        title="Select JPG or PNG images to combine into a PDF"
+        buttonLabel="Choose Images"
+        onFiles={processFiles}
+      />
 
       {files.length > 0 && (
         <div className="space-y-4">

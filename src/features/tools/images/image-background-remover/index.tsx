@@ -8,8 +8,8 @@ import {
   Loader2,
   RotateCcw,
   Sparkles,
-  Upload,
 } from "lucide-react";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Alert, Button } from "@/components/ui/Primitives";
 import {
   loadImageElement,
@@ -105,10 +105,7 @@ export default function ImageBackgroundRemoverModule() {
     [drawUrlToCanvas]
   );
 
-  async function handleSelect(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    e.target.value = "";
+  async function processFile(f: File) {
     setError(null);
 
     try {
@@ -210,43 +207,32 @@ export default function ImageBackgroundRemoverModule() {
 
   return (
     <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
-      <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-6 text-center">
-        <Upload
-          className="mx-auto h-6 w-6 text-[var(--accent-primary)]"
-          aria-hidden="true"
-        />
-        <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
-          {file
+      <FileDropzone
+        accept="image/jpeg,image/jpg,image/png,image/webp"
+        disabled={processing}
+        title={
+          file
             ? `${file.name} — AI Subject Cutout Ready`
-            : "Upload any photo (person, product, object, logo) to remove its background automatically"}
-        </p>
-        <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          Runs 100% in your browser using AI segmentation. No images are uploaded to a server.
-        </p>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-          <label className="inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
-            <span>{file ? "Choose Another Image" : "Choose Image"}</span>
-            <input
-              type="file"
-              accept="image/jpeg,image/jpg,image/png,image/webp"
-              onChange={handleSelect}
-              className="sr-only"
-            />
-          </label>
-
-          <select
-            aria-label="AI Model Quality"
-            value={qualityModel}
-            onChange={(e) =>
-              setQualityModel(e.target.value as "isnet_fp16" | "isnet_quint8")
-            }
-            className="h-9 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)]"
-          >
-            <option value="isnet_quint8">Fast AI (Recommended)</option>
-            <option value="isnet_fp16">High Accuracy AI (Larger Download)</option>
-          </select>
-        </div>
-      </div>
+            : "Upload any photo (person, product, object, logo) to remove its background automatically"
+        }
+        subtitle="Drag & drop, choose a file, or Ctrl+V to paste. Runs 100% locally in your browser."
+        buttonLabel={file ? "Choose Another Image" : "Choose Image"}
+        onFiles={(files) => {
+          if (files[0]) void processFile(files[0]);
+        }}
+      >
+        <select
+          aria-label="AI Model Quality"
+          value={qualityModel}
+          onChange={(e) =>
+            setQualityModel(e.target.value as "isnet_fp16" | "isnet_quint8")
+          }
+          className="h-9 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)]"
+        >
+          <option value="isnet_quint8">Fast AI (Recommended)</option>
+          <option value="isnet_fp16">High Accuracy AI (Larger Download)</option>
+        </select>
+      </FileDropzone>
 
       {processing && (
         <div className="flex items-center gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-3 text-sm text-[var(--text-primary)]">

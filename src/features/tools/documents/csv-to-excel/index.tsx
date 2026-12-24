@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import * as XLSX from "xlsx";
-import { Download, Upload } from "lucide-react";
+import { Download } from "lucide-react";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Alert, Button } from "@/components/ui/Primitives";
 import { triggerBlobDownload } from "@/lib/utilities/file-helpers";
 
@@ -11,10 +12,7 @@ export default function CsvToExcelModule() {
   const [csvText, setCsvText] = useState("Name,Role,City\nAli,Engineer,Lahore\nSara,Designer,Karachi");
   const [error, setError] = useState<string | null>(null);
 
-  async function handleSelect(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    e.target.value = "";
+  async function processFile(f: File) {
     setFileName(f.name);
     setCsvText(await f.text());
     setError(null);
@@ -36,16 +34,14 @@ export default function CsvToExcelModule() {
 
   return (
     <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-4">
-      <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-5 text-center">
-        <Upload className="mx-auto h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-        <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
-          Upload a .csv file or paste CSV data below
-        </p>
-        <label className="mt-3 inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
-          <span>Choose CSV</span>
-          <input type="file" accept=".csv,text/csv" onChange={handleSelect} className="sr-only" />
-        </label>
-      </div>
+      <FileDropzone
+        accept=".csv,text/csv"
+        title="Upload a .csv file or paste CSV data below"
+        buttonLabel="Choose CSV"
+        onFiles={(files) => {
+          if (files[0]) void processFile(files[0]);
+        }}
+      />
 
       <textarea
         rows={8}

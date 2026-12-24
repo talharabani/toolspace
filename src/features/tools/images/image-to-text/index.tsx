@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Download, Upload } from "lucide-react";
+import { Check, Copy, Download } from "lucide-react";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Alert, Button } from "@/components/ui/Primitives";
 import { readFileAsDataUrl, triggerBlobDownload } from "@/lib/utilities/file-helpers";
 
@@ -14,10 +15,7 @@ export default function ImageToTextModule() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  async function handleSelect(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    e.target.value = "";
+  async function processFile(f: File) {
     setError(null);
     setText("");
     setHasCompleted(false);
@@ -65,23 +63,16 @@ export default function ImageToTextModule() {
 
   return (
     <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
-      <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-6 text-center">
-        <Upload className="mx-auto h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-        <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
-          {fileName ? `File: ${fileName}` : "Select an image (JPG, PNG, WebP) to extract text"}
-        </p>
-        {progress && <p className="mt-1 text-xs text-[var(--text-muted)]">{progress}</p>}
-        <label className="mt-3 inline-flex cursor-pointer items-center rounded-md bg-[var(--accent-primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]">
-          <span>{isProcessing ? "Extracting..." : "Choose Image"}</span>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleSelect}
-            disabled={isProcessing}
-            className="sr-only"
-          />
-        </label>
-      </div>
+      <FileDropzone
+        accept="image/*"
+        disabled={isProcessing}
+        title={fileName ? `File: ${fileName}` : "Select an image (JPG, PNG, WebP) to extract text"}
+        subtitle={progress || "Drag & drop, choose a file, or press Ctrl+V to paste"}
+        buttonLabel={isProcessing ? "Extracting..." : "Choose Image"}
+        onFiles={(files) => {
+          if (files[0]) void processFile(files[0]);
+        }}
+      />
 
       {error && <Alert variant="error">{error}</Alert>}
 
