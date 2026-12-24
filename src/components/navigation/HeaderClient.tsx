@@ -108,113 +108,17 @@ export function HeaderClient({
           {/* Desktop Navigation */}
           <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
             <Link
+              href="/"
+              className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors"
+            >
+              Home
+            </Link>
+            <Link
               href="/tools"
               className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors"
             >
               {dict.nav.allTools}
             </Link>
-
-            {/* Categories Dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                aria-expanded={openMenu === "categories"}
-                onClick={() =>
-                  setOpenMenu(openMenu === "categories" ? null : "categories")
-                }
-                className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-              >
-                <span>{dict.nav.categories}</span>
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform ${
-                    openMenu === "categories" ? "rotate-180" : ""
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              {openMenu === "categories" && (
-                <div className="absolute left-0 top-full mt-2 max-h-[calc(100dvh-5.5rem)] w-80 overflow-y-auto overscroll-contain rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-3 shadow-md">
-                  <div className="mb-2 flex items-center justify-between px-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                      {dict.nav.activeCategories}
-                    </span>
-                    <Link
-                      href="/tools"
-                      onClick={() => setOpenMenu(null)}
-                      className="text-xs font-medium text-[var(--accent-primary)] hover:underline"
-                    >
-                      {dict.nav.viewDirectory}
-                    </Link>
-                  </div>
-                  <ul className="space-y-1">
-                    {categories.map((cat) => (
-                      <li key={cat.id}>
-                        <Link
-                          href={`/tools/${cat.slug}`}
-                          onClick={() => setOpenMenu(null)}
-                          className="flex items-center justify-between rounded-md px-2.5 py-2 text-sm hover:bg-[var(--bg-subtle)] transition-colors"
-                        >
-                          <span className="flex items-center gap-2.5 font-medium text-[var(--text-primary)]">
-                            <ToolIcon
-                              name={cat.icon}
-                              className="h-4 w-4 text-[var(--accent-primary)]"
-                            />
-                            {cat.name}
-                          </span>
-                          <span className="text-xs text-[var(--text-muted)]">
-                            {cat.toolCount} {cat.toolCount === 1 ? "tool" : "tools"}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-
-            {/* Popular Tools Dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                aria-expanded={openMenu === "popular"}
-                onClick={() =>
-                  setOpenMenu(openMenu === "popular" ? null : "popular")
-                }
-                className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-              >
-                <span>{dict.nav.popularTools}</span>
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform ${
-                    openMenu === "popular" ? "rotate-180" : ""
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              {openMenu === "popular" && (
-                <div className="absolute left-0 top-full mt-2 max-h-[calc(100dvh-5.5rem)] w-72 overflow-y-auto overscroll-contain rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-2 shadow-md">
-                  <ul className="space-y-0.5">
-                    {popularTools.map((tool) => (
-                      <li key={tool.id}>
-                        <Link
-                          href={`/${tool.slug}`}
-                          onClick={() => setOpenMenu(null)}
-                          className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
-                        >
-                          <ToolIcon
-                            name={tool.icon}
-                            className="h-4 w-4 text-[var(--accent-primary)]"
-                          />
-                          <span className="truncate">{tool.name}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-
             <Link
               href="/blog"
               className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors"

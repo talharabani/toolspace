@@ -1612,6 +1612,98 @@ const additionalToolContent: Record<string, ToolContentData> = {
       },
     ],
   },
+  "song-identifier": {
+    howToUse: [
+      "Upload or drop an audio clip (MP3, WAV, M4A, OGG, WebM) or click Record Music from Mic for up to 15 seconds.",
+      "Optionally add a hint (language, era, or a few remembered words) and click Identify Song.",
+      "View the matched song title, artist, heard lyrics, and click YouTube, Spotify, Genius, or Google to listen.",
+    ],
+    features: [
+      {
+        title: "Audio Upload & Mic Recording",
+        description:
+          "Supports Browse, Drag & Drop, Ctrl+V paste, and live 15-second microphone recording.",
+      },
+      {
+        title: "Vocals & Lyrics Recognition",
+        description:
+          "Transcribes sung vocals in dozens of languages and matches them to the most likely song and artist.",
+      },
+      {
+        title: "Instant Listen & Lyrics Links",
+        description:
+          "Generates one-click search links for YouTube, Spotify, Genius Lyrics, and Google.",
+      },
+    ],
+    useCases: [
+      "Finding the name of a song saved as an unnamed MP3 or WhatsApp voice note",
+      "Identifying background music playing nearby using your laptop or phone mic",
+      "Getting direct YouTube and Spotify links from a short audio snippet",
+    ],
+    limitations: [
+      "Lyrics-based recognition requires audible vocals or singing unless an acoustic fingerprint token (AUDD_API_TOKEN) is configured; purely instrumental clips without vocals may not match.",
+    ],
+    complianceNotice:
+      "Uploaded and recorded audio clips are processed temporarily in memory to identify the song and are never stored.",
+    faqs: [
+      {
+        question: "What audio formats are supported?",
+        answer:
+          "MP3, WAV, M4A, OGG, WebM, AAC, and FLAC files up to 12 MB, as well as live microphone recordings.",
+      },
+      {
+        question: "Does it work on Urdu, Hindi, English, and other languages?",
+        answer:
+          "Yes. Whisper speech/vocal transcription supports dozens of languages including English, Urdu, Hindi, Arabic, Spanish, and more.",
+      },
+    ],
+  },
+  "youtube-channel-analyzer": {
+    howToUse: [
+      "Enter any YouTube @username, handle (e.g. @mrbeast), or full channel URL.",
+      "Click Analyze Channel to fetch live subscriber counts, total views, video count, and recent uploads.",
+      "Select an RPM niche preset to view estimated monthly, yearly, and per-video AdSense earnings ranges.",
+    ],
+    features: [
+      {
+        title: "Live Public Channel Metrics",
+        description:
+          "Fetches real subscriber counts, lifetime views, video count, and the latest 15 uploads directly from YouTube.",
+      },
+      {
+        title: "Monthly, Yearly & Per-Video Averages",
+        description:
+          "Calculates overall average views per video, recent 15-video average, and historical + cadence-based monthly/yearly views.",
+      },
+      {
+        title: "Niche RPM Earnings Estimator",
+        description:
+          "Adjust RPM presets for Pakistan/India, Global Entertainment, Tech, or Finance niches.",
+      },
+    ],
+    useCases: [
+      "Researching competitor YouTube channels, upload cadence, and view performance",
+      "Estimating realistic AdSense revenue ranges before launching a YouTube niche",
+      "Checking recent per-video view performance for creators and sponsors",
+    ],
+    limitations: [
+      "Channel subscribers, total views, and recent video views come from public YouTube data; exact AdSense revenue is private to each creator and depends on viewer country, watch time, and ad formats.",
+    ],
+    complianceNotice:
+      "Queries public YouTube channel pages and official RSS feeds without storing user searches.",
+    faqs: [
+      {
+        question: "Are the view counts and subscriber numbers real?",
+        answer:
+          "Yes. Subscriber counts, lifetime views, video count, and the latest 15 video view counts are fetched live from YouTube.",
+      },
+      {
+        question: "Why is earnings shown as a range?",
+        answer:
+          "YouTube RPM (revenue per 1,000 views) varies widely by audience country, niche, and video length. Choosing the matching niche preset gives a realistic estimate.",
+      },
+    ],
+  },
 };
 
 export function getToolContent(contentKey: string): ToolContentData {

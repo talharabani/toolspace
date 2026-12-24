@@ -227,7 +227,9 @@ export type ToolComponentKey =
   | "new-year-countdown-card-maker"
   | "2027-calendar-holidays"
   | "ramadan-2027-countdown-timings"
-  | "email-list-verifier";
+  | "email-list-verifier"
+  | "song-identifier"
+  | "youtube-channel-analyzer";
 
 export interface CategoryDefinition {
   id: CategoryId;

@@ -618,6 +618,14 @@ const COMPONENT_MAP: Record<ToolComponentKey, React.ComponentType> = {
     () => import("@/features/tools/productivity/email-list-verifier"),
     { loading: () => TOOL_LOADING }
   ),
+  "song-identifier": dynamic(
+    () => import("@/features/tools/audio/song-identifier"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "youtube-channel-analyzer": dynamic(
+    () => import("@/features/tools/video/youtube-channel-analyzer"),
+    { loading: () => TOOL_LOADING }
+  ),
 };
 
 export function ToolModuleLoader({

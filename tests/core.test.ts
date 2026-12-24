@@ -19,7 +19,7 @@ import { detectLocaleFromHeaders } from "../src/config/i18n";
 describe("Tool Registry", () => {
   it("validates all registered tools without collisions", () => {
     assert.doesNotThrow(() => validateToolRegistry(toolsRegistry));
-    assert.equal(toolsRegistry.length, 152);
+    assert.equal(toolsRegistry.length, 154);
   });
 });
 

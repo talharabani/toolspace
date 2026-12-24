@@ -5102,6 +5102,120 @@ export const toolsRegistry: ToolDefinition[] = [
     publishedAt: "2026-12-24",
     updatedAt: "2026-12-24",
   },
+  {
+    id: "song-identifier",
+    name: "Song Identifier & Music Finder",
+    slug: "song-identifier",
+    category: "audio",
+    shortDescription:
+      "Upload a music clip or record from your microphone to identify the song name, artist, lyrics, and open YouTube or Spotify search links.",
+    detailedDescription:
+      "Have an unknown audio clip or song stuck in your head? Upload an MP3, WAV, M4A, or record 15 seconds from your microphone. Toolspace transcribes the vocals/lyrics and identifies the song title, artist, album, and direct listen links.",
+    icon: "music",
+    searchKeywords: [
+      "song identifier",
+      "find song from audio",
+      "what song is this",
+      "music recognizer",
+      "identify music online",
+      "song finder by audio",
+      "shazam online alternative",
+    ],
+    searchAliases: [
+      "find song name",
+      "music identifier",
+      "recognize song from mp3",
+      "identify song by recording",
+    ],
+    seo: {
+      title: "Free Song Identifier & Music Finder Online | Toolspace",
+      description:
+        "Identify any song by uploading an audio clip or recording from your mic. Get the song name, artist, heard lyrics, and instant YouTube & Spotify links.",
+      canonicalPath: "/song-identifier",
+      ogTitle: "Free Song Identifier & Music Finder Online | Toolspace",
+      ogDescription:
+        "Upload a music file or record from your microphone to identify the song title, artist, and listen links.",
+      primaryKeyword: "Song Identifier",
+      secondaryKeywords: [
+        "Find Song from Audio",
+        "Music Recognizer Online",
+        "What Song Is This",
+      ],
+      searchIntent:
+        "Transactional utility — identify an unknown song from an audio clip or mic recording",
+    },
+    status: "published",
+    featured: true,
+    popularityRank: 153,
+    relatedToolIds: [
+      "speech-to-text",
+      "video-noise-cancellation",
+      "text-to-speech",
+      "youtube-video-downloader",
+    ],
+    componentKey: "song-identifier",
+    backendRequirements: { requiresServerApi: true, supportsClientFallback: false },
+    contentKey: "song-identifier",
+    publishedAt: "2026-12-24",
+    updatedAt: "2026-12-24",
+  },
+  {
+    id: "youtube-channel-analyzer",
+    name: "YouTube Channel Views & Earnings Estimator",
+    slug: "youtube-channel-analyzer",
+    category: "video",
+    shortDescription:
+      "Enter any YouTube @username or channel link to see live subscribers, total views, monthly & yearly views, average views per video, and estimated earnings.",
+    detailedDescription:
+      "Analyze any public YouTube channel using its @handle or channel URL. View live subscriber counts, lifetime views, video count, overall and recent average views per video, estimated monthly and yearly views, and adjustable RPM earnings projections.",
+    icon: "video",
+    searchKeywords: [
+      "youtube channel analyzer",
+      "youtube money calculator",
+      "youtube earnings estimator",
+      "youtube channel stats",
+      "youtube monthly views",
+      "youtube yearly views",
+      "youtube channel income checker",
+    ],
+    searchAliases: [
+      "youtube income calculator",
+      "check youtube channel earnings",
+      "youtube views estimator",
+      "youtube stats checker",
+    ],
+    seo: {
+      title: "YouTube Channel Views & Earnings Estimator | Toolspace",
+      description:
+        "Check any YouTube channel's live stats, monthly & yearly views, average views per video, and estimated AdSense earnings by @username or channel URL.",
+      canonicalPath: "/youtube-channel-analyzer",
+      ogTitle: "YouTube Channel Views & Earnings Estimator | Toolspace",
+      ogDescription:
+        "Enter a YouTube @handle or channel URL to analyze monthly views, yearly views, per-video averages, and estimated earnings.",
+      primaryKeyword: "YouTube Channel Analyzer",
+      secondaryKeywords: [
+        "YouTube Earnings Estimator",
+        "YouTube Monthly Views Checker",
+        "YouTube Channel Revenue Calculator",
+      ],
+      searchIntent:
+        "Transactional utility — analyze a YouTube channel's views, averages, and estimated earnings",
+    },
+    status: "published",
+    featured: true,
+    popularityRank: 154,
+    relatedToolIds: [
+      "youtube-video-downloader",
+      "tiktok-video-downloader",
+      "instagram-video-downloader",
+      "video-noise-cancellation",
+    ],
+    componentKey: "youtube-channel-analyzer",
+    backendRequirements: { requiresServerApi: true, supportsClientFallback: false },
+    contentKey: "youtube-channel-analyzer",
+    publishedAt: "2026-12-24",
+    updatedAt: "2026-12-24",
+  },
 ];
 
 export function validateToolRegistry(tools: ToolDefinition[] = toolsRegistry): void {

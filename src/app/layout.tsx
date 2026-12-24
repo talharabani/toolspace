@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/navigation/Footer";
 import { Header } from "@/components/navigation/Header";
+import { ToolSidebar } from "@/components/navigation/ToolSidebar";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
@@ -111,9 +112,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={websiteJsonLd} />
         <LanguageProvider>
           <Header />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
+          <div className="flex flex-1 min-w-0">
+            <ToolSidebar />
+            <main id="main-content" className="flex-1 min-w-0">
+              {children}
+            </main>
+          </div>
           <Footer />
         </LanguageProvider>
       </body>
