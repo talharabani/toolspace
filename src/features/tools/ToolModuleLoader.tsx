@@ -586,6 +586,34 @@ const COMPONENT_MAP: Record<ToolComponentKey, React.ComponentType> = {
     () => import("@/features/tools/images/screenshot-editor"),
     { loading: () => TOOL_LOADING }
   ),
+  "gold-zakat-calculator": dynamic(
+    () => import("@/features/tools/calculators/gold-zakat-calculator"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "marla-kanal-converter": dynamic(
+    () => import("@/features/tools/converters/marla-kanal-converter"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "passport-photo-maker": dynamic(
+    () => import("@/features/tools/images/passport-photo-maker"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "bijli-bill-calculator": dynamic(
+    () => import("@/features/tools/calculators/bijli-bill-calculator"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "new-year-countdown-card-maker": dynamic(
+    () => import("@/features/tools/utilities/new-year-countdown-card-maker"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "2027-calendar-holidays": dynamic(
+    () => import("@/features/tools/educational/calendar-2027-holidays"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "ramadan-2027-countdown-timings": dynamic(
+    () => import("@/features/tools/utilities/ramadan-2027-countdown-timings"),
+    { loading: () => TOOL_LOADING }
+  ),
 };
 
 export function ToolModuleLoader({

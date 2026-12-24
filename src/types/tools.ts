@@ -219,7 +219,14 @@ export type ToolComponentKey =
   | "ai-text-humanizer"
   | "paraphrasing-tool"
   | "unblur-image"
-  | "screenshot-editor";
+  | "screenshot-editor"
+  | "gold-zakat-calculator"
+  | "marla-kanal-converter"
+  | "passport-photo-maker"
+  | "bijli-bill-calculator"
+  | "new-year-countdown-card-maker"
+  | "2027-calendar-holidays"
+  | "ramadan-2027-countdown-timings";
 
 export interface CategoryDefinition {
   id: CategoryId;

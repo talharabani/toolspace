@@ -1482,6 +1482,85 @@ const additionalToolContent: Record<string, ToolContentData> = {
       { question: "Can I paste a screenshot directly?", answer: "Yes, press Ctrl+V (or Cmd+V on Mac) anywhere on the page to load a clipboard image." },
     ],
   },
+  "gold-zakat-calculator": {
+    howToUse: [
+      "Select your currency and enter the current 24K gold and silver rate per Tola.",
+      "Enter your gold weight (Tola or Grams) and purity (24K, 22K, 21K, 18K), plus silver, cash, and liabilities.",
+      "View your net zakatable wealth, Nisab eligibility, and 2.5% Zakat due.",
+    ],
+    features: [{ title: "Tola & Gram + Karat Purity", description: "Converts 22K/21K/18K jewelry weight to pure 24K equivalent and checks Silver or Gold Nisab." }],
+    useCases: ["Calculating annual Ramadan or lunar-year Zakat accurately"],
+    limitations: ["Check your local market's daily Sarafa / bullion rate before final payment."],
+    complianceNotice: "All financial calculations run locally in your browser.",
+    faqs: [{ question: "Which Nisab standard should I choose?", answer: "Most scholars recommend the Silver Nisab (52.5 Tola / 612.36g) as it benefits more recipients." }],
+  },
+  "marla-kanal-converter": {
+    howToUse: [
+      "Enter an area number and choose the input unit (Marla, Kanal, Sq Ft, Gaz, Sq Meter, or Acre).",
+      "Select the Marla standard used in your city/society (225, 250, or 272.25 sq ft).",
+    ],
+    features: [{ title: "225 & 272.25 Sq Ft Standards", description: "Supports both DHA/Lahore (225 sq ft) and traditional revenue (272.25 sq ft) Marla definitions." }],
+    useCases: ["Comparing residential plot sizes across housing societies"],
+    limitations: ["Verify your specific housing authority's plot measurement standard on your allotment letter."],
+    complianceNotice: "Calculated locally in your browser.",
+    faqs: [{ question: "How many Marlas are in 1 Kanal?", answer: "1 Kanal always equals 20 Marlas." }],
+  },
+  "passport-photo-maker": {
+    howToUse: [
+      "Upload, drag & drop, or paste a clear front-facing portrait photo.",
+      "Select your country size preset (35×45mm, 2×2 inch, or 40×60mm), background, and zoom.",
+      "Download a single photo or a 4×6 printable sheet.",
+    ],
+    features: [{ title: "300 DPI Single & 4×6 Print Sheet", description: "Generates print-ready 300 DPI JPGs and multi-copy 4×6 sheets locally." }],
+    useCases: ["Preparing CNIC, passport, and visa application photos at home"],
+    limitations: ["Use a well-lit photo with an even background for best results."],
+    complianceNotice: "Photos are processed 100% locally in your browser.",
+    faqs: [{ question: "What size is Pakistani passport/CNIC photo?", answer: "35×45 mm, which is pre-selected as the default preset." }],
+  },
+  "bijli-bill-calculator": {
+    howToUse: [
+      "Select your DISCO (LESCO, IESCO, MEPCO, K-Electric, etc.) and enter total consumed units.",
+      "Optionally enter Peak ToU units and FPA/QTA rate to view slab-by-slab charges and taxes.",
+    ],
+    features: [{ title: "Protected vs. Unprotected Slabs", description: "Shows slab rates, FC surcharge, FPA, Electricity Duty, PTV fee, and 18% GST." }],
+    useCases: ["Estimating monthly electricity bills before the meter reader bill arrives"],
+    limitations: ["Tariff slabs and FPA/QTA surcharges are updated periodically by NEPRA; use as an estimate."],
+    complianceNotice: "Calculated locally in your browser.",
+    faqs: [{ question: "Why does crossing 200 units increase the bill so much?", answer: "Crossing 200 units removes the Protected domestic subsidy and applies higher Unprotected rates." }],
+  },
+  "new-year-countdown-card-maker": {
+    howToUse: [
+      "Watch the live countdown to January 1, 2027.",
+      "Choose a card theme, enter recipient name, message, and signature, then download or copy the PNG card.",
+    ],
+    features: [{ title: "Live Timer + Custom Card", description: "High-resolution 1080×720 New Year 2027 greeting card generator." }],
+    useCases: ["Sending personalized WhatsApp and social media New Year 2027 wishes"],
+    limitations: ["Countdown uses your device's local clock."],
+    complianceNotice: "Runs 100% locally in your browser.",
+    faqs: [{ question: "Can I write Urdu or Roman Urdu wishes?", answer: "Yes, the card canvas renders English, Roman Urdu, and Unicode text." }],
+  },
+  "2027-calendar-holidays": {
+    howToUse: [
+      "Select your country (Pakistan, US, UK, UAE, or India) and full-year or single-month view.",
+      "Click Print / Save PDF to print or save a clean copy.",
+    ],
+    features: [{ title: "Country Holidays & Print Layout", description: "Highlights public holidays across all 12 months of 2027." }],
+    useCases: ["Planning 2027 work schedules, school terms, and travel"],
+    limitations: ["Islamic/lunar holiday dates are astronomical estimates subject to local moon sighting."],
+    complianceNotice: "Runs 100% locally in your browser.",
+    faqs: [{ question: "How do I save it as a PDF?", answer: "Click Print / Save PDF and choose 'Save as PDF' as your printer destination." }],
+  },
+  "ramadan-2027-countdown-timings": {
+    howToUse: [
+      "View the live countdown to Ramadan 2027 (1448 AH).",
+      "Choose your city to see the 30-day Sehri & Iftar timetable and estimate 2.5% Zakat.",
+    ],
+    features: [{ title: "Astronomical Sehri/Iftar Table", description: "Computes 30-day Fajr (Sehri) and Maghrib (Iftar) times for major global cities." }],
+    useCases: ["Checking Ramadan 2027 start countdown and daily fasting schedules"],
+    limitations: ["Dates and times are astronomical estimates; confirm with your local moon-sighting committee and masjid."],
+    complianceNotice: "Runs 100% locally in your browser.",
+    faqs: [{ question: "When is Ramadan 2027 expected to begin?", answer: "Around February 8, 2027 (1448 AH), subject to official crescent sighting." }],
+  },
 };
 
 export function getToolContent(contentKey: string): ToolContentData {
