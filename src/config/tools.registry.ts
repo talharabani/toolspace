@@ -4797,6 +4797,44 @@ export const toolsRegistry: ToolDefinition[] = [
     publishedAt: "2026-12-23",
     updatedAt: "2026-12-23",
   },
+  {
+    id: "screenshot-editor",
+    name: "Screenshot Editor",
+    slug: "screenshot-editor",
+    category: "images",
+    shortDescription:
+      "Annotate screenshots with arrows, boxes, text labels, blur redactions, and clean frames.",
+    detailedDescription:
+      "Paste or upload any screenshot to draw arrows, highlight boxes, freehand markups, pixelate/blur sensitive details, add text callouts, and frame for sharing—100% locally in your browser.",
+    icon: "image",
+    searchKeywords: [
+      "screenshot editor",
+      "annotate screenshot online",
+      "blur screenshot",
+      "add arrows to screenshot",
+    ],
+    searchAliases: ["screenshot annotator", "markup screenshot", "redact screenshot"],
+    seo: {
+      title: "Free Online Screenshot Editor — Annotate, Blur & Frame Screenshots",
+      description:
+        "Edit and annotate screenshots online with arrows, boxes, text callouts, sensitive-info blur, and clean frames—no signup required.",
+      canonicalPath: "/screenshot-editor",
+      ogTitle: "Screenshot Editor | Toolspace",
+      ogDescription: "Annotate, redact, and frame screenshots directly in your browser.",
+      primaryKeyword: "Screenshot Editor",
+      secondaryKeywords: ["annotate screenshot online", "redact screenshot"],
+      searchIntent: "Transactional utility — edit and annotate a screenshot",
+    },
+    status: "published",
+    featured: true,
+    popularityRank: 144,
+    relatedToolIds: ["image-cropper", "blur-image", "image-compressor"],
+    componentKey: "screenshot-editor",
+    backendRequirements: { requiresServerApi: false, supportsClientFallback: true },
+    contentKey: "screenshot-editor",
+    publishedAt: "2026-12-24",
+    updatedAt: "2026-12-24",
+  },
 ];
 
 export function validateToolRegistry(tools: ToolDefinition[] = toolsRegistry): void {

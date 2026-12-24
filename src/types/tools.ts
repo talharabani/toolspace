@@ -218,7 +218,8 @@ export type ToolComponentKey =
   | "css-variable-generator"
   | "ai-text-humanizer"
   | "paraphrasing-tool"
-  | "unblur-image";
+  | "unblur-image"
+  | "screenshot-editor";
 
 export interface CategoryDefinition {
   id: CategoryId;

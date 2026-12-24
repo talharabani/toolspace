@@ -582,6 +582,10 @@ const COMPONENT_MAP: Record<ToolComponentKey, React.ComponentType> = {
     () => import("@/features/tools/images/unblur-image"),
     { loading: () => TOOL_LOADING }
   ),
+  "screenshot-editor": dynamic(
+    () => import("@/features/tools/images/screenshot-editor"),
+    { loading: () => TOOL_LOADING }
+  ),
 };
 
 export function ToolModuleLoader({

@@ -14,7 +14,7 @@ import { humanizeText, paraphraseText } from "../src/lib/utilities/text-rewriter
 describe("Tool Registry", () => {
   it("validates all registered tools without collisions", () => {
     assert.doesNotThrow(() => validateToolRegistry(toolsRegistry));
-    assert.equal(toolsRegistry.length, 143);
+    assert.equal(toolsRegistry.length, 144);
   });
 });
 

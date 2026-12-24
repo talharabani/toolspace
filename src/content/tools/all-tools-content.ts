@@ -1462,6 +1462,26 @@ const additionalToolContent: Record<string, ToolContentData> = {
       { question: "How do I avoid grain when sharpening?", answer: "Increase the Noise Threshold slider slightly so flat areas stay smooth while edges sharpen." },
     ],
   },
+  "screenshot-editor": {
+    howToUse: [
+      "Upload a screenshot or press Ctrl+V to paste directly from your clipboard.",
+      "Choose Arrow, Box, Draw, Blur / Hide, or Text to annotate your screenshot.",
+      "Optionally pick a clean background frame, then download or copy the edited PNG.",
+    ],
+    features: [
+      { title: "Annotations & Blur Redaction", description: "Draw arrows, highlight boxes, text labels, and pixelate sensitive areas locally." },
+    ],
+    useCases: [
+      "Preparing bug reports, tutorials, documentation, and social posts",
+    ],
+    limitations: [
+      "Runs entirely in browser memory without cloud project saving.",
+    ],
+    complianceNotice: "Screenshots stay 100% locally in your browser and are never uploaded.",
+    faqs: [
+      { question: "Can I paste a screenshot directly?", answer: "Yes, press Ctrl+V (or Cmd+V on Mac) anywhere on the page to load a clipboard image." },
+    ],
+  },
 };
 
 export function getToolContent(contentKey: string): ToolContentData {
