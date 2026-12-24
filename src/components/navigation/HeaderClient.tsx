@@ -73,6 +73,17 @@ export function HeaderClient({
     };
   }, []);
 
+  useEffect(() => {
+    const shouldLock = openMenu !== null || mobileDrawerOpen;
+    if (shouldLock) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [openMenu, mobileDrawerOpen]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-xs">
       <div
@@ -120,7 +131,7 @@ export function HeaderClient({
               </button>
 
               {openMenu === "categories" && (
-                <div className="absolute left-0 top-full mt-2 w-80 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-3 shadow-sm">
+                <div className="absolute left-0 top-full mt-2 max-h-[calc(100dvh-5.5rem)] w-80 overflow-y-auto overscroll-contain rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-3 shadow-md">
                   <div className="mb-2 flex items-center justify-between px-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                       Active Categories
@@ -179,7 +190,7 @@ export function HeaderClient({
               </button>
 
               {openMenu === "popular" && (
-                <div className="absolute left-0 top-full mt-2 w-72 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-2 shadow-sm">
+                <div className="absolute left-0 top-full mt-2 max-h-[calc(100dvh-5.5rem)] w-72 overflow-y-auto overscroll-contain rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-2 shadow-md">
                   <ul className="space-y-0.5">
                     {popularTools.map((tool) => (
                       <li key={tool.id}>
