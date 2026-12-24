@@ -37,14 +37,20 @@ function encodeCode128B(text: string): number[] | null {
   return codes;
 }
 
+function sanitizeHexColor(color: string, fallback: string): string {
+  return /^#[0-9a-fA-F]{3,8}$/.test(color) ? color : fallback;
+}
+
 function buildBarcodeSvg(
   text: string,
   barWidth: number,
   barHeight: number,
   showText: boolean,
-  fg: string,
-  bg: string
+  fgRaw: string,
+  bgRaw: string
 ): { svg: string; width: number; height: number } | null {
+  const fg = sanitizeHexColor(fgRaw, "#000000");
+  const bg = sanitizeHexColor(bgRaw, "#ffffff");
   const codes = encodeCode128B(text);
   if (!codes) return null;
 

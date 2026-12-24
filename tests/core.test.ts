@@ -10,6 +10,7 @@ import { checkRateLimit, getClientIp } from "../src/lib/security/rate-limiter";
 import { toolsRegistry, validateToolRegistry } from "../src/config/tools.registry";
 import { searchTools, getSearchableTools } from "../src/lib/utilities/search";
 import { humanizeText, paraphraseText } from "../src/lib/utilities/text-rewriter";
+import { detectLocaleFromHeaders } from "../src/config/i18n";
 
 describe("Tool Registry", () => {
   it("validates all registered tools without collisions", () => {
@@ -121,5 +122,26 @@ describe("Production Security Hardening", () => {
       headers: { "x-forwarded-for": "invalid-header<script>" },
     });
     assert.equal(getClientIp(spoofedReq), "127.0.0.1");
+
+    const vercelReq = new Request("http://localhost:3000/api/health", {
+      headers: {
+        "x-forwarded-for": "198.51.100.99",
+        "x-vercel-forwarded-for": "203.0.113.77",
+      },
+    });
+    assert.equal(getClientIp(vercelReq), "203.0.113.77");
+  });
+});
+
+describe("Multi-Language Geo & Header Detection", () => {
+  it("maps GeoIP countries and Accept-Language headers to supported locales", () => {
+    assert.equal(detectLocaleFromHeaders("ES", "en-US"), "es");
+    assert.equal(detectLocaleFromHeaders("DE", "en-US"), "de");
+    assert.equal(detectLocaleFromHeaders("NO", "en-US"), "no");
+    assert.equal(detectLocaleFromHeaders("CN", "en-US"), "zh");
+    assert.equal(detectLocaleFromHeaders("PK", "en-US"), "ur");
+    assert.equal(detectLocaleFromHeaders(null, "nb-NO,nb;q=0.9,en;q=0.8"), "no");
+    assert.equal(detectLocaleFromHeaders(null, "es-ES,es;q=0.9"), "es");
+    assert.equal(detectLocaleFromHeaders(null, null), "en");
   });
 });

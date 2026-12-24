@@ -72,6 +72,11 @@ function sanitizeIp(raw: string | null | undefined): string | null {
 }
 
 export function getClientIp(request: Request): string {
+  const vercelIp = sanitizeIp(
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]
+  );
+  if (vercelIp) return vercelIp;
+
   const cfIp = sanitizeIp(request.headers.get("cf-connecting-ip"));
   if (cfIp) return cfIp;
 

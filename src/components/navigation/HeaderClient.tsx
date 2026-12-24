@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
 import { GlobalSearch } from "@/components/search/GlobalSearch";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import type { SearchableToolItem } from "@/lib/utilities/search";
@@ -41,6 +43,7 @@ export function HeaderClient({
   popularTools,
   searchableTools,
 }: HeaderClientProps) {
+  const { dict } = useLanguage();
   const [openMenu, setOpenMenu] = useState<"categories" | "popular" | null>(
     null
   );
@@ -108,7 +111,7 @@ export function HeaderClient({
               href="/tools"
               className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors"
             >
-              All Tools
+              {dict.nav.allTools}
             </Link>
 
             {/* Categories Dropdown */}
@@ -121,7 +124,7 @@ export function HeaderClient({
                 }
                 className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
-                <span>Categories</span>
+                <span>{dict.nav.categories}</span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform ${
                     openMenu === "categories" ? "rotate-180" : ""
@@ -134,14 +137,14 @@ export function HeaderClient({
                 <div className="absolute left-0 top-full mt-2 max-h-[calc(100dvh-5.5rem)] w-80 overflow-y-auto overscroll-contain rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-3 shadow-md">
                   <div className="mb-2 flex items-center justify-between px-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                      Active Categories
+                      {dict.nav.activeCategories}
                     </span>
                     <Link
                       href="/tools"
                       onClick={() => setOpenMenu(null)}
                       className="text-xs font-medium text-[var(--accent-primary)] hover:underline"
                     >
-                      View directory
+                      {dict.nav.viewDirectory}
                     </Link>
                   </div>
                   <ul className="space-y-1">
@@ -180,7 +183,7 @@ export function HeaderClient({
                 }
                 className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
-                <span>Popular Tools</span>
+                <span>{dict.nav.popularTools}</span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform ${
                     openMenu === "popular" ? "rotate-180" : ""
@@ -216,21 +219,28 @@ export function HeaderClient({
               href="/blog"
               className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors"
             >
-              Guides
+              {dict.nav.guides}
             </Link>
             <Link
               href="/about"
               className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors"
             >
-              About
+              {dict.nav.about}
             </Link>
           </nav>
         </div>
 
-        {/* Desktop Search + Mobile Controls */}
+        {/* Desktop Search + Language Switcher + Mobile Controls */}
         <div className="flex items-center gap-2">
-          <div className="hidden md:block w-64 lg:w-72">
-            <GlobalSearch items={searchableTools} placeholder="Search tools..." />
+          <div className="hidden md:block w-56 lg:w-64">
+            <GlobalSearch items={searchableTools} placeholder={dict.nav.searchPlaceholder} />
+          </div>
+
+          <div className="hidden sm:block">
+            <LanguageSwitcher />
+          </div>
+          <div className="sm:hidden">
+            <LanguageSwitcher compact />
           </div>
 
           <button
