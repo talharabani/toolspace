@@ -227,7 +227,7 @@ export default function PromptCraftModule() {
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-[var(--text-muted)]">
               Detected Category:{" "}
-              <strong className="text-[#60a5fa] uppercase">
+              <strong className="text-[var(--text-primary)] uppercase">
                 {PROMPT_CATEGORIES.find((c) => c.id === detectedCategory)?.label ??
                   detectedCategory}
               </strong>
@@ -237,7 +237,7 @@ export default function PromptCraftModule() {
                 type="checkbox"
                 checked={usesOwnPhoto}
                 onChange={(e) => setUsesOwnPhoto(e.target.checked)}
-                className="h-4 w-4 rounded accent-[#60a5fa]"
+                className="h-4 w-4 rounded accent-[#111111]"
               />
               <span>Attaching my own photo (preserve exact face &amp; age)</span>
             </label>
@@ -251,8 +251,8 @@ export default function PromptCraftModule() {
             onClick={() => setSelectedCategory("auto")}
             className={`rounded-md border px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors ${
               selectedCategory === "auto"
-                ? "border-[#60a5fa] bg-[#060608] text-white"
-                : "border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+                ? "border-[#111111] bg-[#111111] text-white"
+                : "border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
             }`}
           >
             Auto-Detect
@@ -264,8 +264,8 @@ export default function PromptCraftModule() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`rounded-md border px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors ${
                 selectedCategory === cat.id
-                  ? "border-[#60a5fa] bg-[#060608] text-white"
-                  : "border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+                  ? "border-[#111111] bg-[#111111] text-white"
+                  : "border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
               }`}
             >
               {cat.label}
@@ -409,10 +409,10 @@ export default function PromptCraftModule() {
 
         {/* Generated Prompt Output */}
         {result ? (
-          <div className="rounded-xl border border-[#60a5fa]/40 bg-[var(--bg-canvas)] p-4 space-y-4">
+          <div className="rounded-xl border border-[#111111] bg-[var(--bg-canvas)] p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs">
-                <span className="rounded bg-[#060608] px-2.5 py-0.5 font-semibold uppercase text-[#60a5fa]">
+                <span className="rounded bg-[#111111] px-2.5 py-0.5 font-semibold uppercase text-white">
                   {result.category}
                 </span>
                 <span className="text-[var(--text-muted)]">
@@ -496,17 +496,17 @@ export default function PromptCraftModule() {
               key={tpl.id}
               type="button"
               onClick={() => applyTemplate(tpl)}
-              className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] p-3.5 text-left transition-colors hover:border-[#60a5fa] hover:bg-[#162747] cursor-pointer"
+              className="group rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] p-3.5 text-left transition-colors hover:border-[#111111] hover:bg-[#111111] cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[var(--text-primary)]">
+                <span className="text-xs font-bold text-[var(--text-primary)] group-hover:text-white">
                   {tpl.title}
                 </span>
-                <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] uppercase text-[#60a5fa]">
+                <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] uppercase text-[var(--text-primary)] group-hover:bg-white/15 group-hover:text-white">
                   {tpl.category}
                 </span>
               </div>
-              <p className="mt-1.5 text-xs text-[var(--text-secondary)] line-clamp-2">
+              <p className="mt-1.5 text-xs text-[var(--text-secondary)] line-clamp-2 group-hover:text-white/75">
                 {tpl.sampleRequest}
               </p>
             </button>
@@ -519,7 +519,7 @@ export default function PromptCraftModule() {
         <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 sm:p-6 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
-              <History className="h-4 w-4 text-[#60a5fa]" />
+              <History className="h-4 w-4 text-[var(--text-primary)]" />
               <span>Recent Prompts ({history.length})</span>
             </div>
             <Button type="button" size="sm" variant="secondary" onClick={clearHistory}>

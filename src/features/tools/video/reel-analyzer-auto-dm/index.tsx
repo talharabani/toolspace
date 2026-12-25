@@ -538,8 +538,8 @@ export default function ReelAnalyzerAutoDmModule() {
           onClick={() => setActiveTab("analyzer")}
           className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
             activeTab === "analyzer"
-              ? "border-[#60a5fa] bg-[#060608] text-white"
-              : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-white"
+              ? "border-[#111111] bg-[#111111] text-white"
+              : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
           }`}
         >
           <Search className="h-4 w-4" aria-hidden="true" />
@@ -553,8 +553,8 @@ export default function ReelAnalyzerAutoDmModule() {
           onClick={() => setActiveTab("report")}
           className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
             activeTab === "report"
-              ? "border-[#60a5fa] bg-[#060608] text-white"
-              : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-white"
+              ? "border-[#111111] bg-[#111111] text-white"
+              : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
           }`}
         >
           <BarChart3 className="h-4 w-4" aria-hidden="true" />
@@ -568,8 +568,8 @@ export default function ReelAnalyzerAutoDmModule() {
           onClick={() => setActiveTab("autodm")}
           className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
             activeTab === "autodm"
-              ? "border-[#60a5fa] bg-[#060608] text-white"
-              : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-white"
+              ? "border-[#111111] bg-[#111111] text-white"
+              : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
           }`}
         >
           <MessageSquare className="h-4 w-4" aria-hidden="true" />
@@ -621,7 +621,7 @@ export default function ReelAnalyzerAutoDmModule() {
               <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] p-4 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#60a5fa]">
+                    <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-primary)]">
                       {publicResult.platform} (Public Mode)
                     </span>
                     <h3 className="mt-1.5 text-sm font-bold text-[var(--text-primary)]">
@@ -684,15 +684,15 @@ export default function ReelAnalyzerAutoDmModule() {
             />
 
             {isOcrRunning ? (
-              <div className="flex items-center gap-2 text-xs text-[#60a5fa]">
+              <div className="flex items-center gap-2 text-xs text-[var(--text-primary)]">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Extracting metrics from screenshot...
               </div>
             ) : null}
 
             {ocrDraft ? (
-              <div className="rounded-lg border border-[#60a5fa] bg-[var(--bg-canvas)] p-4 space-y-3">
-                <p className="text-xs font-semibold text-[#60a5fa]">
+              <div className="rounded-lg border border-[#111111] bg-[var(--bg-canvas)] p-4 space-y-3">
+                <p className="text-xs font-semibold text-[var(--text-primary)]">
                   Confirm Extracted Values (edit any field before applying):
                 </p>
                 <div className="grid gap-3 sm:grid-cols-3">
@@ -998,7 +998,7 @@ export default function ReelAnalyzerAutoDmModule() {
                 <div className="text-2xl font-bold text-[var(--text-primary)]">
                   {rate.valuePct !== null ? `${rate.valuePct}%` : "Not available"}
                 </div>
-                <div className="text-[11px] font-mono text-[#60a5fa]">
+                <div className="text-[11px] font-mono text-[var(--text-secondary)]">
                   {rate.formula}
                 </div>
                 {rate.unavailableReason ? (
@@ -1097,8 +1097,8 @@ export default function ReelAnalyzerAutoDmModule() {
             {aiError ? <Alert variant="error">{aiError}</Alert> : null}
 
             {aiSuggestions ? (
-              <div className="rounded-lg border border-[#60a5fa]/40 bg-[var(--bg-canvas)] p-4 space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#60a5fa]">
+              <div className="rounded-lg border border-[#111111] bg-[var(--bg-canvas)] p-4 space-y-2">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
                   {aiSuggestions.label}
                 </div>
                 <ul className="list-disc space-y-1.5 pl-5 text-xs text-[var(--text-primary)]">

@@ -151,15 +151,15 @@ export function ToolsDirectoryClient({
             <Link
               key={tool.id}
               href={`/${tool.slug}`}
-              className="group flex flex-col justify-between rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 transition-all duration-200 hover:border-[#60a5fa] hover:bg-[#162747]"
+              className="group flex flex-col justify-between rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 transition-all duration-200 hover:border-[#111111] hover:bg-[#111111]"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--accent-primary)] transition-colors group-hover:border-[#60a5fa]/40">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[#111111] transition-colors group-hover:border-white/20 group-hover:bg-white/10 group-hover:text-white">
                     <ToolIcon name={tool.icon} className="h-4 w-4" />
                   </span>
                   {showCategoryFilters && (
-                    <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
+                    <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)] transition-colors group-hover:bg-white/15 group-hover:text-white/90">
                       {tool.categoryName}
                     </span>
                   )}
@@ -167,11 +167,11 @@ export function ToolsDirectoryClient({
                 <h3 className="mt-3 text-base font-semibold text-[var(--text-primary)] group-hover:text-white">
                   {tool.name}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2 group-hover:text-white/75">
                   {tool.shortDescription}
                 </p>
               </div>
-              <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)]">
+              <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] group-hover:text-white">
                 <span>Open tool</span>
                 <ArrowRight
                   className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
