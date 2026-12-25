@@ -131,7 +131,7 @@ export function HeaderClient({
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
       >
         {/* Brand */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
           <Link
             href="/"
             aria-label={siteName}
@@ -148,17 +148,17 @@ export function HeaderClient({
               <span className="text-xl font-extrabold tracking-tight text-[var(--text-primary)] leading-none">
                 {siteName}
               </span>
-              <span className="hidden sm:inline text-[11px] font-medium text-[var(--text-muted)] translate-y-[1px]">
+              <span className="hidden xl:inline text-[11px] font-medium text-[var(--text-muted)] translate-y-[1px] whitespace-nowrap">
                 by DevelopSuit
               </span>
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5">
             <Link
               href="/"
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
                 pathname === "/"
                   ? "bg-[#f1f1ef] text-[#111111] font-semibold"
                   : "text-[var(--text-secondary)] hover:bg-[#f1f1ef] hover:text-[#111111]"
@@ -180,7 +180,7 @@ export function HeaderClient({
                     prev === "categories" ? null : "categories"
                   )
                 }
-                className={`inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                className={`whitespace-nowrap inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
                   pathname === "/categories" ||
                   pathname.startsWith("/tools/") ||
                   openMenu === "categories"
@@ -270,7 +270,7 @@ export function HeaderClient({
             </div>
             <Link
               href="/tools"
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
                 pathname === "/tools"
                   ? "bg-[#f1f1ef] text-[#111111] font-semibold"
                   : "text-[var(--text-secondary)] hover:bg-[#f1f1ef] hover:text-[#111111]"
@@ -280,7 +280,7 @@ export function HeaderClient({
             </Link>
             <Link
               href="/resources"
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
                 pathname.startsWith("/resources")
                   ? "bg-[#f1f1ef] text-[#111111] font-semibold"
                   : "text-[var(--text-secondary)] hover:bg-[#f1f1ef] hover:text-[#111111]"
@@ -290,7 +290,7 @@ export function HeaderClient({
             </Link>
             <Link
               href="/blog"
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
                 pathname.startsWith("/blog")
                   ? "bg-[#f1f1ef] text-[#111111] font-semibold"
                   : "text-[var(--text-secondary)] hover:bg-[#f1f1ef] hover:text-[#111111]"
@@ -300,7 +300,7 @@ export function HeaderClient({
             </Link>
             <Link
               href="/about"
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
                 pathname === "/about"
                   ? "bg-[#f1f1ef] text-[#111111] font-semibold"
                   : "text-[var(--text-secondary)] hover:bg-[#f1f1ef] hover:text-[#111111]"
@@ -312,8 +312,8 @@ export function HeaderClient({
         </div>
 
         {/* Desktop Search + Language Switcher + Mobile Controls */}
-        <div className="flex items-center gap-2">
-          <div className="hidden md:block w-56 lg:w-64">
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="hidden md:block w-40 lg:w-44 xl:w-48">
             <GlobalSearch items={searchableTools} placeholder={dict.nav.searchPlaceholder} />
           </div>
 
