@@ -74,6 +74,15 @@ export default function HomePage() {
   const popularTools = getPopularTools(4);
   const allPublished = getPublishedTools();
 
+  const marqueeTools = allPublished.slice(0, 14).map((t) => ({
+    id: t.id,
+    name: t.name,
+    slug: t.slug,
+    shortDescription: t.shortDescription,
+    icon: t.icon,
+    categoryName: getCategoryById(t.category)?.name ?? t.category,
+  }));
+
   const scenarioGroups: ScenarioGroup[] = SCENARIO_DEFINITIONS.map((def) => {
     const matching = allPublished
       .filter((t) => def.categories.includes(t.category))
@@ -144,8 +153,11 @@ export default function HomePage() {
         <HeroAnimatedPreview />
       </section>
 
-      {/* 2, 3, 4: Interactive Scenarios, Feature Spotlights & Persona Tabs */}
-      <HomeShowcaseClient scenarioGroups={scenarioGroups} />
+      {/* 2, 3, 4: Horizontal Marquee, Visual Suites, Scenarios & Persona Tabs */}
+      <HomeShowcaseClient
+        scenarioGroups={scenarioGroups}
+        marqueeTools={marqueeTools}
+      />
 
       {/* 5. Compact Visual CTA + Open Full Directory (Replaces long 154-tool grid) */}
       <section

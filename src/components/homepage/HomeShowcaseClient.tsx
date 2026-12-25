@@ -39,6 +39,7 @@ export interface ScenarioGroup {
 
 interface HomeShowcaseClientProps {
   scenarioGroups: ScenarioGroup[];
+  marqueeTools: ShowcaseToolItem[];
 }
 
 const HERO_SLIDES = [
@@ -284,7 +285,10 @@ export function HeroAnimatedPreview() {
   );
 }
 
-export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) {
+export function HomeShowcaseClient({
+  scenarioGroups,
+  marqueeTools,
+}: HomeShowcaseClientProps) {
   const [selectedScenarioId, setSelectedScenarioId] = useState(
     scenarioGroups[0]?.id ?? ""
   );
@@ -297,6 +301,70 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
 
   return (
     <div className="space-y-16">
+      {/* Horizontal Auto-Scrolling Tools & Capabilities Marquee */}
+      {marqueeTools.length > 0 ? (
+        <section
+          aria-labelledby="marquee-tools-heading"
+          className="overflow-hidden rounded-2xl border border-[#111111] bg-[#111111] py-8 text-white sm:py-10"
+        >
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 px-6 sm:px-8">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-white/60">
+                Continuous Tool Stream
+              </p>
+              <h2
+                id="marquee-tools-heading"
+                className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+              >
+                Explore our skills &amp; utilities in motion
+              </h2>
+            </div>
+            <Link
+              href="/tools"
+              className="inline-flex items-center gap-1.5 rounded-md border border-white bg-white px-3.5 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-transparent hover:text-white"
+            >
+              <span>View All Tools</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="group relative flex overflow-x-auto sm:overflow-hidden py-2">
+            <div className="flex w-max animate-tool-marquee gap-4 px-6 group-hover:[animation-play-state:paused]">
+              {[...marqueeTools, ...marqueeTools].map((tool, idx) => (
+                <Link
+                  key={`${tool.id}-${idx}`}
+                  href={`/${tool.slug}`}
+                  className={`flex w-64 shrink-0 flex-col justify-between rounded-xl border border-white/15 bg-white/[0.06] p-5 text-white transition-all duration-300 hover:-translate-y-1.5 hover:border-white hover:bg-white hover:text-[#111111] sm:w-72 ${
+                    idx % 2 === 0 ? "translate-y-0" : "sm:translate-y-2"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-md border border-white/20 bg-white/10 text-white transition-colors group-hover:text-inherit">
+                        <ToolIcon name={tool.icon} className="h-4 w-4" />
+                      </span>
+                      <span className="rounded bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider opacity-80">
+                        {tool.categoryName}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-base font-bold leading-snug">
+                      {tool.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed opacity-75 line-clamp-2">
+                      {tool.shortDescription}
+                    </p>
+                  </div>
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold">
+                    <span>Open Tool</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* Visual 3D Flagship Suites Strip */}
       <section aria-labelledby="visual-suites-heading" className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
