@@ -99,16 +99,22 @@ export function HeaderClient({
           <Link
             href="/"
             aria-label={siteName}
-            className="flex items-center gap-2 shrink-0"
+            className="flex items-center gap-2.5 shrink-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/header-logo.svg"
-              alt={siteName}
-              className="h-7 w-auto"
+              src="/brand/brand-icon.svg"
+              alt=""
+              aria-hidden="true"
+              className="h-8 w-8 shrink-0"
             />
-            <span className="hidden sm:inline text-xs font-medium text-[var(--text-muted)]">
-              by DevelopSuit
+            <span className="flex items-baseline gap-1.5">
+              <span className="text-xl font-extrabold tracking-tight text-[var(--text-primary)] leading-none">
+                {siteName}
+              </span>
+              <span className="hidden sm:inline text-[11px] font-medium text-[var(--text-muted)] translate-y-[1px]">
+                by DevelopSuit
+              </span>
             </span>
           </Link>
 

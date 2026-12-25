@@ -167,15 +167,7 @@ export default function HomePage() {
           className="mt-6 text-4xl font-extrabold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl lg:text-[74px] xl:text-[86px] xl:leading-[1.03]"
         >
           Use everyday online tools{" "}
-          <span className="mt-1 inline-block relative">
-            <span className="relative z-10 text-[#111111]">
-              faster than ever before.
-            </span>
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0.5 sm:bottom-1.5 h-3 sm:h-4 bg-[#111111]/12 border-b-[3px] sm:border-b-[4px] border-[#111111] -z-0"
-            />
-          </span>
+          <span className="block text-[#555552]">faster than ever before.</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
