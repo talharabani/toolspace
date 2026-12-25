@@ -33,17 +33,17 @@ export default function BlogIndexPage() {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group block rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+            className="group block rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 transition-all duration-200 hover:border-[#c6bda8] hover:bg-[#ebe5d8]"
           >
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)] group-hover:text-white/65">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
               <time dateTime={post.publishedAt}>{post.publishedAt}</time>
               <span>&middot;</span>
               <span>{post.readTime}</span>
             </div>
-            <h2 className="mt-2 text-lg font-semibold text-[var(--text-primary)] group-hover:text-white">
+            <h2 className="mt-2 text-lg font-semibold text-[var(--text-primary)]">
               {post.title}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] group-hover:text-white/75">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
               {post.excerpt}
             </p>
           </Link>

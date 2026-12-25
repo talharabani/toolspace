@@ -144,7 +144,7 @@ export default function HomePage() {
               <Link
                 key={tool.id}
                 href={`/${tool.slug}`}
-                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 font-medium text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-200"
+                className="rounded-md border border-[#c6bda8] bg-[#e6decb] px-2.5 py-1 font-medium text-[#1a1816] hover:bg-[#d8ccb2] transition-all duration-200"
               >
                 {tool.name}
               </Link>
@@ -255,15 +255,15 @@ export default function HomePage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                className="group rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:border-[#c6bda8] hover:bg-[#ebe5d8]"
               >
-                <p className="text-xs font-medium text-[var(--text-muted)] group-hover:text-white/65">
+                <p className="text-xs font-medium text-[var(--text-muted)]">
                   {post.publishedAt}
                 </p>
-                <h3 className="mt-1.5 text-base font-semibold text-[var(--text-primary)] group-hover:text-white">
+                <h3 className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
                   {post.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] group-hover:text-white/75 line-clamp-2">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2">
                   {post.excerpt}
                 </p>
               </Link>

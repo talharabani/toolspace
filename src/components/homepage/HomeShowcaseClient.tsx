@@ -508,8 +508,8 @@ export function HomeShowcaseClient({
                   onClick={() => setSelectedScenarioId(group.id)}
                   className={`rounded-md border px-3.5 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                     active
-                      ? "border-[#111111] bg-[#111111] text-white"
-                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                      ? "border-[#b8ad94] bg-[#e6decb] text-[#1a1816]"
+                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#c6bda8] hover:bg-[#ebe5d8] hover:text-[#1a1816]"
                   }`}
                 >
                   {group.label}
@@ -524,25 +524,25 @@ export function HomeShowcaseClient({
               <Link
                 key={tool.id}
                 href={`/${tool.slug}`}
-                className="group flex flex-col justify-between rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-all duration-150 hover:border-[#111111] hover:bg-[#111111] hover:text-white active:bg-[#111111] active:text-white"
+                className="group flex flex-col justify-between rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:border-[#c6bda8] hover:bg-[#ebe5d8]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-primary)] group-hover:border-white/20 group-hover:bg-white/10 group-hover:text-white">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-primary)] group-hover:border-[#c6bda8] group-hover:bg-[#fdfcf9]">
                       <ToolIcon name={tool.icon} className="h-4 w-4" />
                     </span>
-                    <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] group-hover:bg-white/15 group-hover:text-white/90">
+                    <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] group-hover:bg-[#fdfcf9]">
                       {tool.categoryName}
                     </span>
                   </div>
-                  <h3 className="mt-3.5 text-base font-semibold text-[var(--text-primary)] group-hover:text-white">
+                  <h3 className="mt-3.5 text-base font-semibold text-[var(--text-primary)]">
                     {tool.name}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] line-clamp-2 group-hover:text-white/75">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] line-clamp-2">
                     {tool.shortDescription}
                   </p>
                 </div>
-                <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] group-hover:text-white">
+                <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
                   <span>Use Tool</span>
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
@@ -599,14 +599,14 @@ export function HomeShowcaseClient({
             <div className="flex flex-wrap gap-2.5 pt-1">
               <Link
                 href="/image-background-remover"
-                className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#c6bda8] bg-[#e6decb] px-4 py-2.5 text-xs font-semibold text-[#1a1816] transition-all duration-200 hover:bg-[#1a1816] hover:text-[#fdfcf9] hover:border-[#1a1816]"
               >
                 <span>Try Free Background Remover</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/screenshot-editor"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#c6bda8] hover:bg-[#e6decb]"
               >
                 <span>Open Screenshot Editor</span>
               </Link>
@@ -729,14 +729,14 @@ export function HomeShowcaseClient({
             <div className="flex flex-wrap gap-2.5">
               <Link
                 href="/youtube-channel-analyzer"
-                className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#c6bda8] bg-[#e6decb] px-4 py-2.5 text-xs font-semibold text-[#1a1816] transition-all duration-200 hover:bg-[#1a1816] hover:text-[#fdfcf9] hover:border-[#1a1816]"
               >
                 <span>YouTube Channel Analyzer</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/song-identifier"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#c6bda8] hover:bg-[#e6decb]"
               >
                 <Music className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Song Identifier</span>
@@ -880,14 +880,14 @@ export function HomeShowcaseClient({
             <div className="flex flex-wrap gap-2.5 pt-1">
               <Link
                 href="/tools/calculators"
-                className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#c6bda8] bg-[#e6decb] px-4 py-2.5 text-xs font-semibold text-[#1a1816] transition-all duration-200 hover:bg-[#1a1816] hover:text-[#fdfcf9] hover:border-[#1a1816]"
               >
                 <span>Explore Calculators</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/currency-converter"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#c6bda8] hover:bg-[#e6decb]"
               >
                 <span>Currency Converter</span>
               </Link>
