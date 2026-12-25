@@ -299,6 +299,10 @@ export function HomeShowcaseClient({
   const [selectedPersonaId, setSelectedPersonaId] = useState(PERSONAS[0].id);
   const [coverIndex, setCoverIndex] = useState(0);
   const [isCoverPaused, setIsCoverPaused] = useState(false);
+  const [studioEdgeRefine, setStudioEdgeRefine] = useState(85);
+  const [studioText, setStudioText] = useState("Instant Cutout");
+  const [studioBgColor, setStudioBgColor] = useState("#111111");
+  const [studioTransparent, setStudioTransparent] = useState(false);
 
   useEffect(() => {
     if (isCoverPaused || marqueeTools.length <= 1) return;
@@ -613,73 +617,151 @@ export function HomeShowcaseClient({
             </div>
           </div>
 
-          {/* Layered Floating Two-Window Visual Mockup */}
+          {/* Layered Floating Two-Window Interactive Studio */}
           <div className="relative mx-auto w-full max-w-md py-4 sm:py-6">
             {/* Main Canvas Window */}
             <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3 shadow-sm sm:mr-14">
-              <div className="mb-2.5 flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#111111]" />
-                <span className="h-2 w-2 rounded-full bg-[#111111]/40" />
-                <span className="h-2 w-2 rounded-full bg-[#111111]/20" />
+              <div className="mb-2.5 flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#111111]" />
+                  <span className="h-2 w-2 rounded-full bg-[#111111]/40" />
+                  <span className="h-2 w-2 rounded-full bg-[#111111]/20" />
+                </div>
+                <span className="text-[10px] font-medium text-[var(--text-muted)]">
+                  Interactive Preview
+                </span>
               </div>
               <div className="flex gap-2.5">
-                {/* Mini vertical toolbar */}
+                {/* Mini vertical quick-color toolbar */}
                 <div className="flex flex-col items-center gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-2.5 text-[var(--text-muted)]">
-                  <span className="h-4 w-4 rounded bg-[#111111]" />
-                  <span className="h-3.5 w-3.5 rounded-sm border border-[var(--border-strong)]" />
-                  <span className="h-3.5 w-3.5 rounded-full border border-[var(--border-strong)]" />
-                  <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                  {["#111111", "#fafafa", "#374151"].map((swatch) => (
+                    <button
+                      key={swatch}
+                      type="button"
+                      aria-label={`Set background ${swatch}`}
+                      onClick={() => {
+                        setStudioTransparent(false);
+                        setStudioBgColor(swatch);
+                      }}
+                      style={{ backgroundColor: swatch }}
+                      className={`h-4 w-4 rounded border cursor-pointer transition-transform hover:scale-110 ${
+                        !studioTransparent && studioBgColor.toLowerCase() === swatch
+                          ? "border-[#111111] ring-1 ring-[#111111]"
+                          : "border-[var(--border-strong)]"
+                      }`}
+                    />
+                  ))}
+                  <button
+                    type="button"
+                    aria-label="Toggle transparent background"
+                    title="Transparent PNG"
+                    onClick={() => setStudioTransparent((prev) => !prev)}
+                    className={`flex h-5 w-5 items-center justify-center rounded border cursor-pointer ${
+                      studioTransparent
+                        ? "border-[#111111] bg-[#111111] text-white"
+                        : "border-[var(--border-strong)] bg-white text-[var(--text-muted)]"
+                    }`}
+                  >
+                    <ImageIcon className="h-3 w-3" aria-hidden="true" />
+                  </button>
                 </div>
-                {/* Central visual frame with real sample photo */}
-                <div className="relative flex-1 overflow-hidden rounded-lg bg-[#0a0a0c] min-h-[190px]">
+                {/* Central visual frame with live cutout, background & text */}
+                <div
+                  className="relative flex-1 overflow-hidden rounded-lg min-h-[205px] transition-colors duration-200"
+                  style={
+                    studioTransparent
+                      ? {
+                          backgroundColor: "#ffffff",
+                          backgroundImage:
+                            "linear-gradient(45deg, #e4e4e0 25%, transparent 25%), linear-gradient(-45deg, #e4e4e0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e4e4e0 75%), linear-gradient(-45deg, transparent 75%, #e4e4e0 75%)",
+                          backgroundSize: "14px 14px",
+                          backgroundPosition: "0 0, 0 7px, 7px -7px, -7px 0",
+                        }
+                      : { backgroundColor: studioBgColor }
+                  }
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/samples/demo-before.jpg"
-                    alt="Original photo preview inside Image Studio"
-                    className="h-full w-full object-cover"
+                    src="/samples/demo-cutout.png"
+                    alt="Interactive cutout preview inside Image Studio"
+                    style={{
+                      filter: `contrast(${(0.9 + studioEdgeRefine / 450).toFixed(2)}) drop-shadow(0 ${Math.round(studioEdgeRefine / 14)}px ${Math.round(studioEdgeRefine / 7)}px rgba(0,0,0,${(0.15 + studioEdgeRefine / 240).toFixed(2)}))`,
+                    }}
+                    className="h-full w-full object-cover transition-all duration-150"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3 text-center">
-                    <span className="inline-block rounded-full bg-white px-3 py-0.5 text-[10px] font-bold text-[#111111]">
-                      Instant Cutout &amp; Edit
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 text-center">
+                    <span className="inline-block max-w-full truncate rounded-full bg-white px-3 py-0.5 text-[10px] font-bold text-[#111111] shadow-xs">
+                      {studioText.trim() || "Instant Cutout"}
                     </span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Overlapping Floating Inspector Window (Right) */}
-            <div className="mt-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 shadow-md sm:mt-0 sm:absolute sm:right-0 sm:top-8 sm:w-48">
+            {/* Overlapping Floating Interactive Inspector Window (Right) */}
+            <div className="mt-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 shadow-md sm:mt-0 sm:absolute sm:right-0 sm:top-6 sm:w-52">
               <div className="mb-2 flex items-center gap-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
                 <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/40" />
                 <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/20" />
               </div>
-              <div className="space-y-2.5 text-[11px]">
+              <div className="space-y-3 text-[11px]">
                 <div>
-                  <div className="flex items-center justify-between font-semibold text-[var(--text-primary)]">
+                  <label
+                    htmlFor="studio-edge-refine"
+                    className="flex items-center justify-between font-semibold text-[var(--text-primary)]"
+                  >
                     <span>Edge Refine</span>
-                    <span className="text-[var(--text-muted)]">85%</span>
-                  </div>
-                  <div className="mt-1.5 h-1.5 w-full rounded-full bg-[var(--bg-subtle)]">
-                    <div className="h-1.5 w-4/5 rounded-full bg-[#111111]" />
-                  </div>
+                    <span className="tabular-nums text-[var(--text-muted)]">
+                      {studioEdgeRefine}%
+                    </span>
+                  </label>
+                  <input
+                    id="studio-edge-refine"
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={studioEdgeRefine}
+                    onChange={(e) => setStudioEdgeRefine(Number(e.target.value))}
+                    className="mt-1.5 h-1.5 w-full accent-[#111111] cursor-pointer"
+                  />
                 </div>
                 <div>
-                  <div className="font-semibold text-[var(--text-primary)]">
+                  <label
+                    htmlFor="studio-edit-text"
+                    className="block font-semibold text-[var(--text-primary)]"
+                  >
                     Edit Text
-                  </div>
-                  <div className="mt-1 rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2 py-1 text-[10px] text-[var(--text-secondary)]">
-                    Instant Cutout
-                  </div>
+                  </label>
+                  <input
+                    id="studio-edit-text"
+                    type="text"
+                    maxLength={28}
+                    value={studioText}
+                    onChange={(e) => setStudioText(e.target.value)}
+                    placeholder="Type overlay text..."
+                    className="mt-1 w-full rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px] text-[var(--text-primary)] focus:border-[#111111] focus:outline-none"
+                  />
                 </div>
                 <div className="flex items-center justify-between pt-0.5">
                   <span className="font-semibold text-[var(--text-primary)]">
                     Background
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded border border-[var(--border-default)] px-1.5 py-0.5 text-[10px] font-mono">
-                    <span className="h-2.5 w-2.5 rounded-xs bg-[#111111]" />
-                    #111111
-                  </span>
+                  <label className="inline-flex items-center gap-1.5 rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[10px] font-mono cursor-pointer hover:border-[#111111]">
+                    <input
+                      type="color"
+                      aria-label="Pick background color"
+                      value={studioBgColor}
+                      onChange={(e) => {
+                        setStudioTransparent(false);
+                        setStudioBgColor(e.target.value);
+                      }}
+                      className="h-3.5 w-3.5 cursor-pointer border-0 bg-transparent p-0"
+                    />
+                    <span>
+                      {studioTransparent ? "PNG" : studioBgColor.toUpperCase()}
+                    </span>
+                  </label>
                 </div>
               </div>
             </div>
