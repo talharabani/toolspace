@@ -338,62 +338,141 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
 
       {/* Section 3: Alternating Feature Spotlight Rows */}
       <section aria-label="Featured tool workflows" className="space-y-12">
-        {/* Row 1: Visual Left, Text Right */}
+        {/* Row 1: Text Left, Layered Floating Editor Mockup Right */}
         <div className="grid items-center gap-8 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:grid-cols-2">
-          <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)] p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
-                <ImageIcon className="h-4 w-4" aria-hidden="true" />
-                Browser-Based AI Image Studio
-              </span>
-              <span className="rounded bg-[#111111] px-2 py-0.5 text-[10px] font-semibold text-white">
-                FREE
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 text-center">
-                <div className="text-xs font-semibold text-[var(--text-primary)]">
-                  Original Photo
-                </div>
-                <div className="mt-1 text-[11px] text-[var(--text-muted)]">
-                  JPG / PNG / WebP
-                </div>
-              </div>
-              <div className="rounded-lg border border-[#111111] bg-[#111111] p-4 text-center text-white">
-                <div className="text-xs font-semibold">Clean Cutout</div>
-                <div className="mt-1 text-[11px] text-white/70">
-                  Transparent PNG
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-              Use every tool in one click — try our free AI Background Remover
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              Edit images &amp; remove backgrounds as you wish
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-              Upload any product photo, portrait, or graphic and remove the
-              background directly in your browser. No watermarks, no account
-              required, and full-resolution PNG export.
+              No need to install heavy desktop software. Upload any photo or
+              screenshot to remove backgrounds, edit text layers, blur sensitive
+              areas, and export crisp PNGs in one click.
             </p>
             <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
               <li className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-[#111111]" aria-hidden="true" />
-                <span>Automatic subject detection with smooth edges</span>
+                <Check className="h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                <span>Remove and replace image backgrounds automatically</span>
               </li>
               <li className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-[#111111]" aria-hidden="true" />
-                <span>Drag &amp; drop or Ctrl+V paste support across all tools</span>
+                <Check className="h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                <span>Click &amp; edit screenshot text, arrows, and blur regions</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                <span>Drag &amp; drop or Ctrl+V paste directly from clipboard</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                <span>100% free browser-side processing with instant PNG export</span>
               </li>
             </ul>
-            <Link
-              href="/image-background-remover"
-              className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
-            >
-              <span>Use Background Remover</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <Link
+                href="/image-background-remover"
+                className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
+              >
+                <span>Try Free Background Remover</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/screenshot-editor"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+              >
+                <span>Open Screenshot Editor</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Layered Floating Two-Window Visual Mockup */}
+          <div className="relative mx-auto w-full max-w-md py-4 sm:py-6">
+            {/* Main Canvas Window */}
+            <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3 shadow-sm sm:mr-14">
+              <div className="mb-2.5 flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#111111]" />
+                <span className="h-2 w-2 rounded-full bg-[#111111]/40" />
+                <span className="h-2 w-2 rounded-full bg-[#111111]/20" />
+              </div>
+              <div className="flex gap-2.5">
+                {/* Mini vertical toolbar */}
+                <div className="flex flex-col items-center gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-2.5 text-[var(--text-muted)]">
+                  <span className="h-4 w-4 rounded bg-[#111111]" />
+                  <span className="h-3.5 w-3.5 rounded-sm border border-[var(--border-strong)]" />
+                  <span className="h-3.5 w-3.5 rounded-full border border-[var(--border-strong)]" />
+                  <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                </div>
+                {/* Central visual frame */}
+                <div className="flex-1 rounded-lg bg-[#111111] p-5 text-white flex flex-col items-center justify-center min-h-[180px] text-center">
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-white/60">
+                    Studio Canvas
+                  </span>
+                  <div className="mt-1 text-2xl font-bold tracking-tight">
+                    100% FREE
+                  </div>
+                  <div className="mt-2 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#111111]">
+                    Instant Cutout
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Overlapping Floating Inspector Window (Right) */}
+            <div className="mt-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 shadow-md sm:mt-0 sm:absolute sm:right-0 sm:top-8 sm:w-48">
+              <div className="mb-2 flex items-center gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/40" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/20" />
+              </div>
+              <div className="space-y-2.5 text-[11px]">
+                <div>
+                  <div className="flex items-center justify-between font-semibold text-[var(--text-primary)]">
+                    <span>Edge Refine</span>
+                    <span className="text-[var(--text-muted)]">85%</span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 w-full rounded-full bg-[var(--bg-subtle)]">
+                    <div className="h-1.5 w-4/5 rounded-full bg-[#111111]" />
+                  </div>
+                </div>
+                <div>
+                  <div className="font-semibold text-[var(--text-primary)]">
+                    Edit Text
+                  </div>
+                  <div className="mt-1 rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2 py-1 text-[10px] text-[var(--text-secondary)]">
+                    Instant Cutout
+                  </div>
+                </div>
+                <div className="flex items-center justify-between pt-0.5">
+                  <span className="font-semibold text-[var(--text-primary)]">
+                    Background
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded border border-[var(--border-default)] px-1.5 py-0.5 text-[10px] font-mono">
+                    <span className="h-2.5 w-2.5 rounded-xs bg-[#111111]" />
+                    #111111
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Overlapping Transparent Checkerboard Cutout Badge (Bottom) */}
+            <div className="hidden sm:flex items-center gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 shadow-md sm:absolute sm:bottom-1 sm:right-12">
+              <div
+                className="h-8 w-8 rounded border border-[var(--border-default)]"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(45deg, #e5e5e0 25%, transparent 25%), linear-gradient(-45deg, #e5e5e0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e5e5e0 75%), linear-gradient(-45deg, transparent 75%, #e5e5e0 75%)",
+                  backgroundSize: "8px 8px",
+                  backgroundPosition: "0 0, 0 4px, 4px -4px, -4px 0",
+                }}
+              />
+              <div>
+                <div className="text-[11px] font-semibold text-[var(--text-primary)]">
+                  Transparent PNG
+                </div>
+                <div className="text-[10px] text-[var(--text-muted)]">
+                  Ready to download
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
