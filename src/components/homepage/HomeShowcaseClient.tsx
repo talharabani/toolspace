@@ -93,8 +93,8 @@ const VISUAL_SUITES = [
       "Remove backgrounds, sharpen blurry photos, and edit screenshots directly in your browser.",
     href: "/image-background-remover",
     cta: "Open Image Studio",
-    image: "/images/showcase/ai-vision.jpg",
-    alt: "Futuristic AI visual editing illustration",
+    image: "/images/showcase/suite-image.jpg",
+    alt: "Monochrome glass sphere illustrating image clarity and background removal",
   },
   {
     badge: "Audio & Song Finder",
@@ -103,8 +103,8 @@ const VISUAL_SUITES = [
       "Upload any MP3 or record from your mic to identify the song title, artist, and lyrics links.",
     href: "/song-identifier",
     cta: "Try Song Identifier",
-    image: "/images/showcase/audio-wave.jpg",
-    alt: "3D sound wave particle sphere illustration",
+    image: "/images/showcase/suite-audio.jpg",
+    alt: "Monochrome 3D soundwave particle sphere for audio tools",
   },
   {
     badge: "Video & Analytics",
@@ -113,8 +113,8 @@ const VISUAL_SUITES = [
       "Inspect any YouTube channel's monthly views, yearly projections, and estimated RPM earnings.",
     href: "/youtube-channel-analyzer",
     cta: "Analyze a Channel",
-    image: "/images/showcase/media-core.jpg",
-    alt: "Dark 3D geometric media core illustration",
+    image: "/images/showcase/suite-video.jpg",
+    alt: "Monochrome 3D play button and analytics bars for YouTube insights",
   },
 ];
 
@@ -453,15 +453,15 @@ export function HomeShowcaseClient({
               className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
             >
               {/* Clean full-frame image with zero text overlay so face & artwork stay 100% visible */}
-              <div className="aspect-[3/4] w-full overflow-hidden bg-[#0d0d0d]">
+              <div className="h-48 sm:h-52 w-full overflow-hidden bg-[#0a0a0a]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={suite.image}
                   alt={suite.alt}
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-between p-5 space-y-3">
+              <div className="flex flex-1 flex-col justify-between p-4 space-y-2.5">
                 <div className="space-y-1.5">
                   <span className="inline-block rounded bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] transition-colors group-hover:bg-white/15 group-hover:text-white/90">
                     {suite.badge}
