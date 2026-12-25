@@ -54,14 +54,14 @@ export const videoToolContent: Record<string, ToolContentData> = {
           "Some pins are static images, GIFs, private board items, or delivered in adaptive streaming formats that do not expose a direct public MP4 file.",
       },
       {
-        question: "Does Toolspace store the videos I inspect?",
+        question: "Does OmniTools store the videos I inspect?",
         answer:
-          "No. Toolspace does not permanently store inspected URLs or downloaded media files on its servers.",
+          "No. OmniTools does not permanently store inspected URLs or downloaded media files on its servers.",
       },
       {
         question: "Is this Pinterest video downloader free?",
         answer:
-          "Yes. All core utilities on Toolspace are free to use without subscriptions, credits, or mandatory registration.",
+          "Yes. All core utilities on OmniTools are free to use without subscriptions, credits, or mandatory registration.",
       },
     ],
   },
@@ -99,10 +99,10 @@ export const videoToolContent: Record<string, ToolContentData> = {
       "Private, friends-only, or region-restricted TikTok videos will not return public oEmbed metadata.",
     ],
     complianceNotice:
-      "Toolspace uses TikTok's official public oEmbed API and does not bypass TikTok's access controls, watermarks, or platform terms.",
+      "OmniTools uses TikTok's official public oEmbed API and does not bypass TikTok's access controls, watermarks, or platform terms.",
     faqs: [
       {
-        question: "Why doesn't Toolspace provide a direct watermark-free TikTok MP4?",
+        question: "Why doesn't OmniTools provide a direct watermark-free TikTok MP4?",
         answer:
           "TikTok does not offer an unauthenticated public API for raw video downloads, and bypassing platform protections violates TikTok's Terms of Service. Instead, we verify metadata and guide you to TikTok's authorized Save Video and Data Export options.",
       },
@@ -147,10 +147,10 @@ export const videoToolContent: Record<string, ToolContentData> = {
     ],
     limitations: [
       "Instagram restricts automated unauthenticated access to video streams and requires Meta Graph API authorization or account login.",
-      "Toolspace cannot access private accounts, Stories, or restricted Reels.",
+      "OmniTools cannot access private accounts, Stories, or restricted Reels.",
     ],
     complianceNotice:
-      "Toolspace respects Meta's Terms of Use and never circumvents Instagram authentication or scraping protections.",
+      "OmniTools respects Meta's Terms of Use and never circumvents Instagram authentication or scraping protections.",
     faqs: [
       {
         question: "Can I download someone else's Instagram Reel here?",
@@ -203,7 +203,7 @@ export const videoToolContent: Record<string, ToolContentData> = {
       "Unlisted or private videos may not return metadata through the public oEmbed endpoint.",
     ],
     complianceNotice:
-      "Toolspace complies with YouTube's Terms of Service and only surfaces official creator and platform-authorized saving workflows.",
+      "OmniTools complies with YouTube's Terms of Service and only surfaces official creator and platform-authorized saving workflows.",
     faqs: [
       {
         question: "How do I download my own YouTube video as an MP4?",
@@ -216,7 +216,7 @@ export const videoToolContent: Record<string, ToolContentData> = {
           "Yes. Use Google Takeout (takeout.google.com) and select YouTube and YouTube Music to export original copies of your uploaded videos.",
       },
       {
-        question: "Why doesn't Toolspace extract third-party YouTube streams?",
+        question: "Why doesn't OmniTools extract third-party YouTube streams?",
         answer:
           "Bypassing YouTube's stream protections violates YouTube's Terms of Service and copyright policies. We provide verified metadata lookup and direct paths to authorized options.",
       },

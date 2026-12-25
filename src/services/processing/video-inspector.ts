@@ -301,7 +301,7 @@ async function inspectInstagram(url: URL): Promise<DownloaderInspectionResult> {
     sourceUrl: url.toString(),
     formats: [],
     message:
-      "Instagram does not provide unauthenticated public video download endpoints. Toolspace respects Meta's platform terms and does not bypass login or access controls.",
+      "Instagram does not provide unauthenticated public video download endpoints. OmniTools respects Meta's platform terms and does not bypass login or access controls.",
     authorizedAlternatives: [
       {
         title: "Download your own Instagram Reels & Videos",
@@ -370,7 +370,7 @@ async function inspectYouTube(url: URL): Promise<DownloaderInspectionResult> {
       sourceUrl: url.toString(),
       formats: [],
       message:
-        "Video metadata verified via YouTube's official oEmbed API. Toolspace does not bypass YouTube's Terms of Service or stream protections for third-party downloads.",
+        "Video metadata verified via YouTube's official oEmbed API. OmniTools does not bypass YouTube's Terms of Service or stream protections for third-party downloads.",
       authorizedAlternatives: [
         {
           title: "YouTube Studio (For Your Own Videos)",

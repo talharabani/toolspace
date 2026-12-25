@@ -7,7 +7,7 @@ import { blogPosts } from "@/content/blog/posts";
 export const metadata: Metadata = {
   title: "Guides & Documentation",
   description:
-    "Practical guides on media formats, authorized creator exports, and getting the most from Toolspace utilities.",
+    "Practical guides on media formats, authorized creator exports, and getting the most from OmniTools utilities.",
   alternates: {
     canonical: `${siteConfig.url}/blog`,
   },

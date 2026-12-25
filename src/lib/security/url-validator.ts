@@ -218,7 +218,7 @@ export async function safeFetchWithRedirects(
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (compatible; ToolspaceInspector/1.0; +https://toolspace.org)",
+          "Mozilla/5.0 (compatible; OmniToolsInspector/1.0; +https://toolspace.org)",
         Accept: "text/html,application/json;q=0.9,*/*;q=0.8",
         ...options.headers,
       },

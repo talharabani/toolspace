@@ -330,7 +330,7 @@ export function VideoDownloaderClient({
           aria-hidden="true"
         />
         <p>
-          For authorized, personal, or creator-owned content only. Toolspace does
+          For authorized, personal, or creator-owned content only. OmniTools does
           not bypass DRM, private-account restrictions, or platform terms.
         </p>
       </div>

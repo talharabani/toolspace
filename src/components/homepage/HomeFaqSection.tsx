@@ -6,8 +6,8 @@ import { Minus, Plus } from "lucide-react";
 
 const HOME_FAQS = [
   {
-    q: "What is Toolspace by DevelopSuit?",
-    a: "Toolspace is a free, all-in-one online utility platform built by DevelopSuit with 150+ browser-accessible tools across video, audio, PDF, images, AI writing, SEO, developer utilities, and calculators.",
+    q: "What is OmniTools by DevelopSuit?",
+    a: "OmniTools is a free, all-in-one online utility platform built by DevelopSuit with 150+ browser-accessible tools across video, audio, PDF, images, AI writing, SEO, developer utilities, and calculators.",
   },
   {
     q: "Do I need technical skills to use these tools?",
@@ -22,12 +22,12 @@ const HOME_FAQS = [
     a: "Yes. PDF, image, and converter tools run directly in your browser wherever possible so your files never leave your device. Server-assisted tools process requests in memory and never permanently store user files.",
   },
   {
-    q: "Does Toolspace work on mobile phones and tablets?",
+    q: "Does OmniTools work on mobile phones and tablets?",
     a: "Yes. Every page, navigation drawer, and tool interface is mobile-responsive and tested across phones, tablets, laptops, and desktop screens.",
   },
   {
-    q: "Can I use Toolspace in my own language?",
-    a: "Yes. Toolspace automatically detects your region or browser language and also includes a Language Switcher in the header supporting 12 languages including English, Spanish, German, Norwegian, Chinese, Urdu, Arabic, and more.",
+    q: "Can I use OmniTools in my own language?",
+    a: "Yes. OmniTools automatically detects your region or browser language and also includes a Language Switcher in the header supporting 12 languages including English, Spanish, German, Norwegian, Chinese, Urdu, Arabic, and more.",
   },
 ];
 
@@ -44,7 +44,7 @@ export function HomeFaqSection() {
           Here&apos;s what we&apos;re being asked
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-          Have any questions about Toolspace? Browse the most common topics
+          Have any questions about OmniTools? Browse the most common topics
           below or{" "}
           <Link
             href="/contact"

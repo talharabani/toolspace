@@ -25,7 +25,7 @@ export class ToolErrorBoundary extends React.Component<
       return (
         <Alert variant="error" title={`${this.props.toolName} encountered an error`}>
           <p>
-            Something went wrong while running this tool. Other tools on Toolspace
+            Something went wrong while running this tool. Other tools on OmniTools
             are unaffected.
           </p>
           <div className="mt-3">

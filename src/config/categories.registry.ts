@@ -10,9 +10,9 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Free browser-accessible video utilities designed to help creators, educators, and everyday users inspect media links and save authorized video content cleanly.",
     icon: "video",
-    seoTitle: "Free Online Video Tools — Toolspace",
+    seoTitle: "Free Online Video Tools — OmniTools",
     seoDescription:
-      "Explore free online video utilities on Toolspace. Inspect video links, check supported formats, and save authorized media without registration.",
+      "Explore free online video utilities on OmniTools. Inspect video links, check supported formats, and save authorized media without registration.",
     displayOrder: 1,
   },
   {
@@ -23,8 +23,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming audio processing utilities for format conversion, trimming, and metadata inspection.",
     icon: "music",
-    seoTitle: "Free Online Audio Tools — Toolspace",
-    seoDescription: "Free browser-based audio utilities on Toolspace.",
+    seoTitle: "Free Online Audio Tools — OmniTools",
+    seoDescription: "Free browser-based audio utilities on OmniTools.",
     displayOrder: 2,
   },
   {
@@ -35,8 +35,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming PDF utilities for compressing, merging, splitting, and converting documents.",
     icon: "file-text",
-    seoTitle: "Free Online PDF Tools — Toolspace",
-    seoDescription: "Free online PDF utilities on Toolspace.",
+    seoTitle: "Free Online PDF Tools — OmniTools",
+    seoDescription: "Free online PDF utilities on OmniTools.",
     displayOrder: 3,
   },
   {
@@ -47,8 +47,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming document conversion and formatting utilities.",
     icon: "files",
-    seoTitle: "Free Online Document Tools — Toolspace",
-    seoDescription: "Free online document utilities on Toolspace.",
+    seoTitle: "Free Online Document Tools — OmniTools",
+    seoDescription: "Free online document utilities on OmniTools.",
     displayOrder: 4,
   },
   {
@@ -59,8 +59,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming client-side and server-assisted image optimization tools.",
     icon: "image",
-    seoTitle: "Free Online Image Tools — Toolspace",
-    seoDescription: "Free online image utilities on Toolspace.",
+    seoTitle: "Free Online Image Tools — OmniTools",
+    seoDescription: "Free online image utilities on OmniTools.",
     displayOrder: 5,
   },
   {
@@ -72,9 +72,9 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming tools for creators to brand and protect their own original media.",
     icon: "shield-check",
-    seoTitle: "Free Online Watermark Tools — Toolspace",
+    seoTitle: "Free Online Watermark Tools — OmniTools",
     seoDescription:
-      "Free online watermark tools for authorized content on Toolspace.",
+      "Free online watermark tools for authorized content on OmniTools.",
     displayOrder: 6,
   },
   {
@@ -85,8 +85,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming writing utilities for clarity, structure, and editing.",
     icon: "pen-tool",
-    seoTitle: "Free Online Writing Tools — Toolspace",
-    seoDescription: "Free online writing utilities on Toolspace.",
+    seoTitle: "Free Online Writing Tools — OmniTools",
+    seoDescription: "Free online writing utilities on OmniTools.",
     displayOrder: 7,
   },
   {
@@ -97,8 +97,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming fast, client-side text manipulation and analysis utilities.",
     icon: "type",
-    seoTitle: "Free Online Text Tools — Toolspace",
-    seoDescription: "Free online text utilities on Toolspace.",
+    seoTitle: "Free Online Text Tools — OmniTools",
+    seoDescription: "Free online text utilities on OmniTools.",
     displayOrder: 8,
   },
   {
@@ -109,8 +109,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming transparent AI-assisted utilities with no login walls.",
     icon: "cpu",
-    seoTitle: "Free Online AI Tools — Toolspace",
-    seoDescription: "Free online AI utilities on Toolspace.",
+    seoTitle: "Free Online AI Tools — OmniTools",
+    seoDescription: "Free online AI utilities on OmniTools.",
     displayOrder: 9,
   },
   {
@@ -121,8 +121,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming accurate calculators for everyday and professional math.",
     icon: "calculator",
-    seoTitle: "Free Online Calculators — Toolspace",
-    seoDescription: "Free online calculators on Toolspace.",
+    seoTitle: "Free Online Calculators — OmniTools",
+    seoDescription: "Free online calculators on OmniTools.",
     displayOrder: 10,
   },
   {
@@ -133,8 +133,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming instant unit conversion tools.",
     icon: "ruler",
-    seoTitle: "Free Online Unit Converters — Toolspace",
-    seoDescription: "Free online unit converters on Toolspace.",
+    seoTitle: "Free Online Unit Converters — OmniTools",
+    seoDescription: "Free online unit converters on OmniTools.",
     displayOrder: 11,
   },
   {
@@ -145,8 +145,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming currency conversion utilities.",
     icon: "coins",
-    seoTitle: "Free Online Currency Converters — Toolspace",
-    seoDescription: "Free online currency converters on Toolspace.",
+    seoTitle: "Free Online Currency Converters — OmniTools",
+    seoDescription: "Free online currency converters on OmniTools.",
     displayOrder: 12,
   },
   {
@@ -157,8 +157,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming browser-based utilities for software engineers.",
     icon: "code",
-    seoTitle: "Free Online Developer Tools — Toolspace",
-    seoDescription: "Free online developer utilities on Toolspace.",
+    seoTitle: "Free Online Developer Tools — OmniTools",
+    seoDescription: "Free online developer utilities on OmniTools.",
     displayOrder: 13,
   },
   {
@@ -169,8 +169,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming technical SEO and metadata utilities.",
     icon: "search",
-    seoTitle: "Free Online SEO Tools — Toolspace",
-    seoDescription: "Free online SEO utilities on Toolspace.",
+    seoTitle: "Free Online SEO Tools — OmniTools",
+    seoDescription: "Free online SEO utilities on OmniTools.",
     displayOrder: 14,
   },
   {
@@ -181,8 +181,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming lightweight productivity tools.",
     icon: "check-square",
-    seoTitle: "Free Online Productivity Tools — Toolspace",
-    seoDescription: "Free online productivity utilities on Toolspace.",
+    seoTitle: "Free Online Productivity Tools — OmniTools",
+    seoDescription: "Free online productivity utilities on OmniTools.",
     displayOrder: 15,
   },
   {
@@ -193,8 +193,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming educational utilities for students and teachers.",
     icon: "book-open",
-    seoTitle: "Free Online Educational Tools — Toolspace",
-    seoDescription: "Free online educational utilities on Toolspace.",
+    seoTitle: "Free Online Educational Tools — OmniTools",
+    seoDescription: "Free online educational utilities on OmniTools.",
     displayOrder: 16,
   },
   {
@@ -205,8 +205,8 @@ export const categoriesRegistry: CategoryDefinition[] = [
     detailedDescription:
       "Upcoming general-purpose everyday web utilities.",
     icon: "wrench",
-    seoTitle: "Free Everyday Online Utilities — Toolspace",
-    seoDescription: "Free everyday online utilities on Toolspace.",
+    seoTitle: "Free Everyday Online Utilities — OmniTools",
+    seoDescription: "Free everyday online utilities on OmniTools.",
     displayOrder: 17,
   },
 ];

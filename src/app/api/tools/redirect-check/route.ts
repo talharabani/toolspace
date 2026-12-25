@@ -77,7 +77,7 @@ export async function POST(request: Request) {
         method: "GET",
         redirect: "manual",
         signal: AbortSignal.timeout(6000),
-        headers: { "User-Agent": "ToolspaceRedirectChecker/1.0" },
+        headers: { "User-Agent": "OmniToolsRedirectChecker/1.0" },
       });
 
       const location = res.headers.get("location") ?? undefined;

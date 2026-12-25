@@ -9,13 +9,13 @@ function esc(s: string): string {
 }
 
 export default function OpenGraphGeneratorModule() {
-  const [title, setTitle] = useState("Toolspace — Free Online Utilities");
+  const [title, setTitle] = useState("OmniTools — Free Online Utilities");
   const [description, setDescription] = useState(
     "Fast, free browser-based PDF, image, and developer tools."
   );
   const [url, setUrl] = useState("https://toolspace.org");
   const [image, setImage] = useState("https://toolspace.org/og-image.png");
-  const [siteName, setSiteName] = useState("Toolspace");
+  const [siteName, setSiteName] = useState("OmniTools");
   const [ogType, setOgType] = useState("website");
   const [copied, setCopied] = useState(false);
 

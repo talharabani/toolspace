@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CssGeneratorShell } from "./CssGeneratorShell";
 
 export default function CssTextShadowGenerator() {
-  const [sampleText, setSampleText] = useState("Toolspace Typography");
+  const [sampleText, setSampleText] = useState("OmniTools Typography");
   const [offsetX, setOffsetX] = useState(2);
   const [offsetY, setOffsetY] = useState(4);
   const [blur, setBlur] = useState(8);

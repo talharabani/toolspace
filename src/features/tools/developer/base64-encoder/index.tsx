@@ -13,7 +13,7 @@ function utf8ToBase64(str: string, urlSafe: boolean): string {
 }
 
 export default function Base64EncoderModule() {
-  const [input, setInput] = useState("Hello, Toolspace!");
+  const [input, setInput] = useState("Hello, OmniTools!");
   const [urlSafe, setUrlSafe] = useState(false);
   const [copied, setCopied] = useState(false);
 

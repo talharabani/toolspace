@@ -423,7 +423,7 @@ const additionalToolContent: Record<string, ToolContentData> = {
     useCases: ["Securing financial statements, contracts, or private documents before emailing."],
     limitations: ["Pages are rendered cleanly during browser encryption, which converts vector text to high-DPI page images."],
     complianceNotice: "Encryption runs locally in your browser; we never see or store your password.",
-    faqs: [{ question: "What happens if I forget the password?", answer: "Store your password safely—Toolspace cannot recover lost passwords." }],
+    faqs: [{ question: "What happens if I forget the password?", answer: "Store your password safely—OmniTools cannot recover lost passwords." }],
   },
   "unlock-pdf": {
     howToUse: [
@@ -1172,7 +1172,7 @@ const additionalToolContent: Record<string, ToolContentData> = {
     limitations: [
       "Automatic image OCR requires GROQ_API_KEY in .env.local; manual unit entry works immediately without an API key.",
     ],
-    complianceNotice: "Bill images are sent only to the Groq API for analysis when configured and are never permanently stored by Toolspace.",
+    complianceNotice: "Bill images are sent only to the Groq API for analysis when configured and are never permanently stored by OmniTools.",
     faqs: [
       { question: "How do I enable automatic bill image reading?", answer: "Get a free API key from console.groq.com and add GROQ_API_KEY=your_key to .env.local." },
       { question: "Why do bills jump sharply after 200 units?", answer: "Crossing 200 units moves a domestic consumer out of the Protected category, increasing the per-unit tariff across the slab." },
@@ -1272,7 +1272,7 @@ const additionalToolContent: Record<string, ToolContentData> = {
     useCases: ["Everyday business billing without subscription software"],
     limitations: ["Invoices are not stored online; save the PDF to your device."],
     complianceNotice: "Generated locally in your browser.",
-    faqs: [{ question: "Is there any watermark on the PDF?", answer: "No, Toolspace adds no watermarks." }],
+    faqs: [{ question: "Is there any watermark on the PDF?", answer: "No, OmniTools adds no watermarks." }],
   },
   "plumber-invoice-generator": {
     howToUse: ["Customize plumbing business and customer details.", "Edit pre-filled call-out, parts, and labor rows.", "Download the PDF invoice."],
@@ -1601,7 +1601,7 @@ const additionalToolContent: Record<string, ToolContentData> = {
       "Email addresses are checked in memory for DNS MX records and never stored or logged on our servers.",
     faqs: [
       {
-        question: "How does Toolspace check if an email will bounce?",
+        question: "How does OmniTools check if an email will bounce?",
         answer:
           "It validates RFC syntax, flags common domain typos and disposable providers, and queries live DNS MX records to confirm the domain has active mail servers configured to receive email.",
       },

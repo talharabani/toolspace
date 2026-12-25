@@ -8,7 +8,7 @@ const emptySubscribe = () => () => {};
 
 export default function TextToSpeechModule() {
   const [text, setText] = useState(
-    "Welcome to Toolspace. Paste or type any text here and click Speak to listen."
+    "Welcome to OmniTools. Paste or type any text here and click Speak to listen."
   );
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [selectedVoiceUri, setSelectedVoiceUri] = useState("");

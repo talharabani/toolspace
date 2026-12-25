@@ -9,7 +9,7 @@ import { getPublishedTools } from "@/config/tools.registry";
 export const metadata: Metadata = {
   title: "All Tools Directory",
   description:
-    "Browse all free online utilities on Toolspace. Filter by category or search by tool name.",
+    "Browse all free online utilities on OmniTools. Filter by category or search by tool name.",
   alternates: {
     canonical: `${siteConfig.url}/tools`,
   },

@@ -31,7 +31,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Free Pinterest video downloader to inspect public pin URLs and save authorized MP4 video files without registration or watermarks.",
       canonicalPath: "/pinterest-video-downloader",
-      ogTitle: "Pinterest Video Downloader | Toolspace",
+      ogTitle: "Pinterest Video Downloader | OmniTools",
       ogDescription:
         "Inspect public Pinterest pin links and save authorized MP4 videos cleanly in your browser.",
       primaryKeyword: "Pinterest video downloader",
@@ -83,7 +83,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Check public TikTok video links with official metadata and save authorized or creator-owned TikTok videos responsibly.",
       canonicalPath: "/tiktok-video-downloader",
-      ogTitle: "TikTok Video Downloader | Toolspace",
+      ogTitle: "TikTok Video Downloader | OmniTools",
       ogDescription:
         "Validate public TikTok URLs and use authorized creator workflows to save your videos.",
       primaryKeyword: "TikTok video downloader",
@@ -134,7 +134,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Inspect Instagram Reel and video links and use official Meta-authorized workflows to download your own Instagram videos.",
       canonicalPath: "/instagram-video-downloader",
-      ogTitle: "Instagram Video Downloader | Toolspace",
+      ogTitle: "Instagram Video Downloader | OmniTools",
       ogDescription:
         "Validate Instagram video URLs and access official Meta-authorized export workflows.",
       primaryKeyword: "Instagram video downloader",
@@ -189,7 +189,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Inspect YouTube video links with official metadata and use authorized YouTube Studio, Google Takeout, and offline saving workflows.",
       canonicalPath: "/youtube-video-downloader",
-      ogTitle: "YouTube Video Downloader | Toolspace",
+      ogTitle: "YouTube Video Downloader | OmniTools",
       ogDescription:
         "Check YouTube video metadata and access authorized creator and offline saving workflows.",
       primaryKeyword: "YouTube video downloader",
@@ -237,7 +237,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert JPG and PNG images to PDF online for free. Reorder pages, set A4 or Letter size, and download immediately with local browser processing.",
       canonicalPath: "/jpg-to-pdf",
-      ogTitle: "JPG to PDF Converter | Toolspace",
+      ogTitle: "JPG to PDF Converter | OmniTools",
       ogDescription: "Combine JPG and PNG images into a PDF locally in your browser.",
       primaryKeyword: "JPG to PDF",
       secondaryKeywords: ["convert JPG to PDF", "image to PDF", "JPEG to PDF"],
@@ -270,7 +270,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert PDF pages to high-resolution JPG images free in your browser. Download individual pages or all pages in a ZIP archive.",
       canonicalPath: "/pdf-to-jpg",
-      ogTitle: "PDF to JPG Converter | Toolspace",
+      ogTitle: "PDF to JPG Converter | OmniTools",
       ogDescription: "Render PDF pages as crisp JPG images locally in your browser.",
       primaryKeyword: "PDF to JPG",
       secondaryKeywords: ["convert PDF to JPG", "PDF to image", "PDF to JPEG"],
@@ -303,7 +303,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Merge multiple PDF files into one document quickly and privately in your browser. Reorder files and download immediately.",
       canonicalPath: "/merge-pdf",
-      ogTitle: "Merge PDF | Toolspace",
+      ogTitle: "Merge PDF | OmniTools",
       ogDescription: "Combine multiple PDF files into a single document locally.",
       primaryKeyword: "Merge PDF",
       secondaryKeywords: ["combine PDF", "join PDF files", "PDF merger"],
@@ -336,7 +336,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Compress PDF files locally in your browser with structure optimization or image-quality levels and see exact file size savings.",
       canonicalPath: "/compress-pdf",
-      ogTitle: "Compress PDF | Toolspace",
+      ogTitle: "Compress PDF | OmniTools",
       ogDescription: "Reduce PDF file size privately in your browser.",
       primaryKeyword: "Compress PDF",
       secondaryKeywords: ["reduce PDF size", "PDF compressor", "shrink PDF"],
@@ -369,7 +369,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Split a PDF by page ranges or extract every page into separate PDFs directly in your browser without uploading.",
       canonicalPath: "/split-pdf",
-      ogTitle: "Split PDF | Toolspace",
+      ogTitle: "Split PDF | OmniTools",
       ogDescription: "Extract PDF page ranges or split all pages locally.",
       primaryKeyword: "Split PDF",
       secondaryKeywords: ["extract PDF pages", "PDF splitter", "separate PDF pages"],
@@ -404,7 +404,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert Word (.docx) documents to clean PDF files directly in your browser with no registration or file upload limits.",
       canonicalPath: "/word-to-pdf",
-      ogTitle: "Word to PDF Converter | Toolspace",
+      ogTitle: "Word to PDF Converter | OmniTools",
       ogDescription: "Convert DOCX files to downloadable PDFs locally in your browser.",
       primaryKeyword: "Word to PDF",
       secondaryKeywords: ["DOCX to PDF", "convert Word to PDF"],
@@ -437,7 +437,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert text-based PDF files into editable Word (.docx) documents free in your browser without server uploads.",
       canonicalPath: "/pdf-to-word",
-      ogTitle: "PDF to Word Converter | Toolspace",
+      ogTitle: "PDF to Word Converter | OmniTools",
       ogDescription: "Extract PDF text into an editable .docx Word document locally.",
       primaryKeyword: "PDF to Word",
       secondaryKeywords: ["PDF to DOCX", "convert PDF to Word"],
@@ -472,7 +472,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Compress images locally in your browser with adjustable quality, format options, and instant file size savings.",
       canonicalPath: "/image-compressor",
-      ogTitle: "Image Compressor | Toolspace",
+      ogTitle: "Image Compressor | OmniTools",
       ogDescription: "Compress JPG, PNG, and WebP images privately in your browser.",
       primaryKeyword: "Image Compressor",
       secondaryKeywords: ["compress image", "reduce image size", "optimize photo"],
@@ -505,7 +505,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Resize JPG, PNG, and WebP images to exact pixel dimensions or presets locally in your browser with aspect-ratio lock.",
       canonicalPath: "/image-resizer",
-      ogTitle: "Image Resizer | Toolspace",
+      ogTitle: "Image Resizer | OmniTools",
       ogDescription: "Resize images cleanly to exact dimensions in your browser.",
       primaryKeyword: "Image Resizer",
       secondaryKeywords: ["resize image", "resize photo online", "image dimensions"],
@@ -538,7 +538,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert PNG images to JPG online for free in your browser. Choose background fill color for transparent areas and adjust JPG quality.",
       canonicalPath: "/png-to-jpg",
-      ogTitle: "PNG to JPG Converter | Toolspace",
+      ogTitle: "PNG to JPG Converter | OmniTools",
       ogDescription: "Convert PNG images to JPG locally in your browser.",
       primaryKeyword: "PNG to JPG",
       secondaryKeywords: ["convert PNG to JPG", "PNG to JPEG"],
@@ -571,7 +571,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert JPG and JPEG images to lossless PNG format instantly in your browser with zero uploads.",
       canonicalPath: "/jpg-to-png",
-      ogTitle: "JPG to PNG Converter | Toolspace",
+      ogTitle: "JPG to PNG Converter | OmniTools",
       ogDescription: "Convert JPG images to lossless PNG locally.",
       primaryKeyword: "JPG to PNG",
       secondaryKeywords: ["convert JPG to PNG", "JPEG to PNG"],
@@ -604,7 +604,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert WebP images to standard JPG format quickly and privately in your browser.",
       canonicalPath: "/webp-to-jpg",
-      ogTitle: "WebP to JPG Converter | Toolspace",
+      ogTitle: "WebP to JPG Converter | OmniTools",
       ogDescription: "Convert WebP files to JPG locally in your browser.",
       primaryKeyword: "WebP to JPG",
       secondaryKeywords: ["convert WebP to JPG", "WebP to JPEG"],
@@ -642,7 +642,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Remove solid or clean backgrounds from logos, product shots, and graphics locally in your browser and download transparent PNGs.",
       canonicalPath: "/image-background-remover",
-      ogTitle: "Image Background Remover | Toolspace",
+      ogTitle: "Image Background Remover | OmniTools",
       ogDescription: "Remove image backgrounds locally and export transparent PNGs.",
       primaryKeyword: "Image Background Remover",
       secondaryKeywords: ["remove background", "transparent PNG", "background eraser"],
@@ -682,7 +682,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Brush over timestamps, marks, or blemishes on your own authorized images and blend the area smoothly using local browser inpainting.",
       canonicalPath: "/image-watermark-remover",
-      ogTitle: "Image Watermark Remover | Toolspace",
+      ogTitle: "Image Watermark Remover | OmniTools",
       ogDescription: "Clean unwanted marks on your own authorized images locally.",
       primaryKeyword: "Image Watermark Remover",
       secondaryKeywords: ["remove timestamp from photo", "inpaint image mark"],
@@ -717,7 +717,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Calculate your exact age in years, months, weeks, and days from any date of birth, plus your next birthday countdown.",
       canonicalPath: "/age-calculator",
-      ogTitle: "Age Calculator | Toolspace",
+      ogTitle: "Age Calculator | OmniTools",
       ogDescription: "Compute exact age in years, months, and days instantly.",
       primaryKeyword: "Age Calculator",
       secondaryKeywords: ["calculate age", "date of birth calculator", "birthday countdown"],
@@ -755,7 +755,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Calculate percentages, percentage of a total, and percentage increase or decrease quickly and accurately.",
       canonicalPath: "/percentage-calculator",
-      ogTitle: "Percentage Calculator | Toolspace",
+      ogTitle: "Percentage Calculator | OmniTools",
       ogDescription: "Fast, accurate percentage and percent-change calculations.",
       primaryKeyword: "Percentage Calculator",
       secondaryKeywords: ["calculate percentage", "percentage increase", "percent change"],
@@ -795,7 +795,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Count words, characters, sentences, paragraphs, and reading time in real time with keyword frequency insights.",
       canonicalPath: "/word-counter",
-      ogTitle: "Word Counter | Toolspace",
+      ogTitle: "Word Counter | OmniTools",
       ogDescription: "Real-time word, character, and reading time counter.",
       primaryKeyword: "Word Counter",
       secondaryKeywords: ["character counter", "word count tool", "reading time"],
@@ -835,7 +835,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate custom QR codes for links, text, and Wi-Fi locally in your browser. Download high-resolution PNG or vector SVG files.",
       canonicalPath: "/qr-code-generator",
-      ogTitle: "QR Code Generator | Toolspace",
+      ogTitle: "QR Code Generator | OmniTools",
       ogDescription: "Generate custom PNG and SVG QR codes locally in your browser.",
       primaryKeyword: "QR Code Generator",
       secondaryKeywords: ["create QR code", "QR code maker", "SVG QR code"],
@@ -875,7 +875,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Improve stiff or repetitive drafts by removing clichés, varying sentence flow, and adjusting tone for clearer, more natural writing.",
       canonicalPath: "/ai-text-humanizer",
-      ogTitle: "AI Text Humanizer | Toolspace",
+      ogTitle: "AI Text Humanizer | OmniTools",
       ogDescription: "Refine repetitive drafts into clear, natural-sounding prose.",
       primaryKeyword: "AI Text Humanizer",
       secondaryKeywords: ["humanize text", "humanize AI text", "natural writing tool"],
@@ -913,7 +913,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Paraphrase sentences and paragraphs in Standard, Fluency, Formal, Simple, or Concise modes while keeping your original meaning.",
       canonicalPath: "/paraphrasing-tool",
-      ogTitle: "Paraphrasing Tool | Toolspace",
+      ogTitle: "Paraphrasing Tool | OmniTools",
       ogDescription: "Reword sentences and paragraphs clearly across multiple tones.",
       primaryKeyword: "Paraphrasing Tool",
       secondaryKeywords: ["paraphrase paragraph", "sentence rewriter", "reword text"],
@@ -948,7 +948,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Rotate individual PDF pages or all pages at once in your browser and download the permanently rotated PDF.",
       canonicalPath: "/rotate-pdf",
-      ogTitle: "Rotate PDF | Toolspace",
+      ogTitle: "Rotate PDF | OmniTools",
       ogDescription: "Rotate PDF pages cleanly in your browser.",
       primaryKeyword: "Rotate PDF",
       secondaryKeywords: ["rotate PDF pages", "PDF rotator"],
@@ -981,7 +981,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Rearrange, duplicate, or delete pages inside a PDF file directly in your browser without uploading.",
       canonicalPath: "/organize-pdf",
-      ogTitle: "Organize PDF | Toolspace",
+      ogTitle: "Organize PDF | OmniTools",
       ogDescription: "Reorder and clean up PDF pages locally in your browser.",
       primaryKeyword: "Organize PDF",
       secondaryKeywords: ["reorder PDF pages", "delete PDF pages"],
@@ -1014,7 +1014,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Insert customizable page numbers onto PDF documents in your browser with position, starting number, and font size controls.",
       canonicalPath: "/add-page-numbers",
-      ogTitle: "Add Page Numbers to PDF | Toolspace",
+      ogTitle: "Add Page Numbers to PDF | OmniTools",
       ogDescription: "Add formatted page numbers to PDFs locally.",
       primaryKeyword: "Add Page Numbers",
       secondaryKeywords: ["add page numbers to PDF", "number PDF pages"],
@@ -1047,7 +1047,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Add text, freehand drawings, highlights, and whiteout boxes to PDF documents directly in your browser.",
       canonicalPath: "/pdf-editor",
-      ogTitle: "PDF Editor | Toolspace",
+      ogTitle: "PDF Editor | OmniTools",
       ogDescription: "Annotate and edit PDF pages locally in your browser.",
       primaryKeyword: "PDF Editor",
       secondaryKeywords: ["edit PDF online", "annotate PDF", "add text to PDF"],
@@ -1080,7 +1080,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Lock your PDF with a password and set print or copy permissions directly in your browser without uploading.",
       canonicalPath: "/protect-pdf",
-      ogTitle: "Protect PDF | Toolspace",
+      ogTitle: "Protect PDF | OmniTools",
       ogDescription: "Encrypt a PDF with a password locally in your browser.",
       primaryKeyword: "Protect PDF",
       secondaryKeywords: ["password protect PDF", "encrypt PDF", "lock PDF"],
@@ -1113,7 +1113,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Decrypt a password-protected PDF using its known password locally in your browser and save an unlocked copy.",
       canonicalPath: "/unlock-pdf",
-      ogTitle: "Unlock PDF | Toolspace",
+      ogTitle: "Unlock PDF | OmniTools",
       ogDescription: "Save an unlocked copy of your password-protected PDF.",
       primaryKeyword: "Unlock PDF",
       secondaryKeywords: ["remove PDF password", "decrypt PDF"],
@@ -1146,7 +1146,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert Excel (.xlsx, .xls) and CSV spreadsheets into clean PDF tables directly in your browser without uploads.",
       canonicalPath: "/excel-to-pdf",
-      ogTitle: "Excel to PDF Converter | Toolspace",
+      ogTitle: "Excel to PDF Converter | OmniTools",
       ogDescription: "Convert Excel and CSV spreadsheets to PDF locally.",
       primaryKeyword: "Excel to PDF",
       secondaryKeywords: ["XLSX to PDF", "CSV to PDF", "convert Excel to PDF"],
@@ -1179,7 +1179,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert PowerPoint (.pptx) presentations into portable PDF slide decks directly in your browser.",
       canonicalPath: "/powerpoint-to-pdf",
-      ogTitle: "PowerPoint to PDF Converter | Toolspace",
+      ogTitle: "PowerPoint to PDF Converter | OmniTools",
       ogDescription: "Convert .pptx slides to PDF locally in your browser.",
       primaryKeyword: "PowerPoint to PDF",
       secondaryKeywords: ["PPTX to PDF", "convert PowerPoint to PDF"],
@@ -1214,7 +1214,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Crop JPG, PNG, and WebP images in your browser with freeform or fixed aspect ratios (1:1, 16:9, 4:3) and instant download.",
       canonicalPath: "/image-cropper",
-      ogTitle: "Image Cropper | Toolspace",
+      ogTitle: "Image Cropper | OmniTools",
       ogDescription: "Crop images cleanly to custom dimensions or aspect ratios.",
       primaryKeyword: "Image Cropper",
       secondaryKeywords: ["crop image", "crop photo online"],
@@ -1247,7 +1247,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert JPG and JPEG images to modern WebP format locally in your browser with adjustable quality.",
       canonicalPath: "/jpg-to-webp",
-      ogTitle: "JPG to WebP Converter | Toolspace",
+      ogTitle: "JPG to WebP Converter | OmniTools",
       ogDescription: "Convert JPG images to lightweight WebP locally.",
       primaryKeyword: "JPG to WebP",
       secondaryKeywords: ["convert JPG to WebP", "JPEG to WebP"],
@@ -1280,7 +1280,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert .heic and .heif photos to standard JPG images locally in your browser without uploading your personal photos.",
       canonicalPath: "/heic-to-jpg",
-      ogTitle: "HEIC to JPG Converter | Toolspace",
+      ogTitle: "HEIC to JPG Converter | OmniTools",
       ogDescription: "Convert HEIC/HEIF photos to JPG privately in your browser.",
       primaryKeyword: "HEIC to JPG",
       secondaryKeywords: ["HEIF to JPG", "convert HEIC to JPG"],
@@ -1313,7 +1313,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert SVG files or code into crisp, transparent PNG images at 1x, 2x, 3x, or 4x scale in your browser.",
       canonicalPath: "/svg-to-png",
-      ogTitle: "SVG to PNG Converter | Toolspace",
+      ogTitle: "SVG to PNG Converter | OmniTools",
       ogDescription: "Render SVG vectors to high-resolution PNGs locally.",
       primaryKeyword: "SVG to PNG",
       secondaryKeywords: ["convert SVG to PNG", "SVG to transparent PNG"],
@@ -1346,7 +1346,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Upscale images 2x, 3x, or 4x in your browser with high-quality interpolation and adjustable edge sharpening.",
       canonicalPath: "/image-upscaler",
-      ogTitle: "Image Upscaler | Toolspace",
+      ogTitle: "Image Upscaler | OmniTools",
       ogDescription: "Enlarge and sharpen images locally in your browser.",
       primaryKeyword: "Image Upscaler",
       secondaryKeywords: ["upscale image", "enlarge image", "increase resolution"],
@@ -1379,7 +1379,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Blur an entire photo or selectively brush over faces, text, and sensitive details locally in your browser.",
       canonicalPath: "/blur-image",
-      ogTitle: "Blur Image | Toolspace",
+      ogTitle: "Blur Image | OmniTools",
       ogDescription: "Blur full images or selective areas privately in your browser.",
       primaryKeyword: "Blur Image",
       secondaryKeywords: ["blur photo", "privacy blur", "censor image"],
@@ -1412,7 +1412,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert images to Base64 Data URIs, raw Base64 strings, HTML <img> tags, and CSS snippets locally in your browser.",
       canonicalPath: "/image-to-base64",
-      ogTitle: "Image to Base64 | Toolspace",
+      ogTitle: "Image to Base64 | OmniTools",
       ogDescription: "Encode images to Base64 Data URIs locally.",
       primaryKeyword: "Image to Base64",
       secondaryKeywords: ["PNG to Base64", "Data URI generator"],
@@ -1445,7 +1445,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Pick exact HEX, RGB, and HSL colors from any photo and automatically extract its dominant color palette in your browser.",
       canonicalPath: "/image-color-picker",
-      ogTitle: "Image Color Picker | Toolspace",
+      ogTitle: "Image Color Picker | OmniTools",
       ogDescription: "Inspect pixel colors and extract palettes from any image.",
       primaryKeyword: "Image Color Picker",
       secondaryKeywords: ["color picker from image", "extract palette"],
@@ -1480,7 +1480,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Calculate your BMI in kg/cm or lb/ft and see your WHO weight category and healthy weight range.",
       canonicalPath: "/bmi-calculator",
-      ogTitle: "BMI Calculator | Toolspace",
+      ogTitle: "BMI Calculator | OmniTools",
       ogDescription: "Calculate Body Mass Index in metric or imperial units.",
       primaryKeyword: "BMI Calculator",
       secondaryKeywords: ["body mass index calculator", "healthy weight"],
@@ -1513,7 +1513,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Calculate final sale price, stacked discounts, and sales tax quickly with our free Discount Calculator.",
       canonicalPath: "/discount-calculator",
-      ogTitle: "Discount Calculator | Toolspace",
+      ogTitle: "Discount Calculator | OmniTools",
       ogDescription: "Compute sale prices, stacked discounts, and savings.",
       primaryKeyword: "Discount Calculator",
       secondaryKeywords: ["sale price calculator", "percent off"],
@@ -1546,7 +1546,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Calculate your semester GPA from course credits and letter grades on a standard 4.0 scale.",
       canonicalPath: "/gpa-calculator",
-      ogTitle: "GPA Calculator | Toolspace",
+      ogTitle: "GPA Calculator | OmniTools",
       ogDescription: "Compute semester GPA from course credits and grades.",
       primaryKeyword: "GPA Calculator",
       secondaryKeywords: ["semester GPA", "college GPA calculator"],
@@ -1579,7 +1579,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Calculate your weighted cumulative CGPA across multiple semesters on a 4.0 or 10.0 scale.",
       canonicalPath: "/cgpa-calculator",
-      ogTitle: "CGPA Calculator | Toolspace",
+      ogTitle: "CGPA Calculator | OmniTools",
       ogDescription: "Compute cumulative CGPA across semesters.",
       primaryKeyword: "CGPA Calculator",
       secondaryKeywords: ["cumulative GPA", "CGPA to percentage"],
@@ -1612,7 +1612,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Calculate monthly loan payments, total interest paid, and a repayment schedule in your browser.",
       canonicalPath: "/loan-calculator",
-      ogTitle: "Loan Calculator | Toolspace",
+      ogTitle: "Loan Calculator | OmniTools",
       ogDescription: "Compute monthly loan payments and interest totals.",
       primaryKeyword: "Loan Calculator",
       secondaryKeywords: ["EMI calculator", "monthly loan payment"],
@@ -1645,7 +1645,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert between hourly, daily, weekly, bi-weekly, monthly, and annual salary with optional tax deductions.",
       canonicalPath: "/salary-calculator",
-      ogTitle: "Salary Calculator | Toolspace",
+      ogTitle: "Salary Calculator | OmniTools",
       ogDescription: "Convert pay rates across hourly, monthly, and annual periods.",
       primaryKeyword: "Salary Calculator",
       secondaryKeywords: ["hourly to salary", "annual pay converter"],
@@ -1678,7 +1678,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Calculate net profit, revenue, profit margin percentage, and markup ROI instantly.",
       canonicalPath: "/profit-calculator",
-      ogTitle: "Profit Calculator | Toolspace",
+      ogTitle: "Profit Calculator | OmniTools",
       ogDescription: "Compute net profit, margin %, and markup %.",
       primaryKeyword: "Profit Calculator",
       secondaryKeywords: ["profit margin calculator", "markup calculator"],
@@ -1711,7 +1711,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Add sales tax or VAT to any net price, or reverse-calculate included tax from a gross total.",
       canonicalPath: "/tax-calculator",
-      ogTitle: "Tax Calculator | Toolspace",
+      ogTitle: "Tax Calculator | OmniTools",
       ogDescription: "Calculate sales tax, VAT, net price, and gross total.",
       primaryKeyword: "Tax Calculator",
       secondaryKeywords: ["sales tax calculator", "VAT calculator"],
@@ -1744,7 +1744,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Calculate days and weekdays between two dates or add and subtract days, weeks, and months from any date.",
       canonicalPath: "/date-calculator",
-      ogTitle: "Date Calculator | Toolspace",
+      ogTitle: "Date Calculator | OmniTools",
       ogDescription: "Count days between dates or add/subtract durations.",
       primaryKeyword: "Date Calculator",
       secondaryKeywords: ["days between dates", "add days to date"],
@@ -1777,7 +1777,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Add or subtract time durations in hours, minutes, and seconds with instant totals.",
       canonicalPath: "/time-calculator",
-      ogTitle: "Time Calculator | Toolspace",
+      ogTitle: "Time Calculator | OmniTools",
       ogDescription: "Add or subtract hours, minutes, and seconds easily.",
       primaryKeyword: "Time Calculator",
       secondaryKeywords: ["add hours and minutes", "time duration calculator"],
@@ -1810,7 +1810,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Calculate mean (average), median, mode, sum, range, and standard deviation from any list of numbers.",
       canonicalPath: "/average-calculator",
-      ogTitle: "Average Calculator | Toolspace",
+      ogTitle: "Average Calculator | OmniTools",
       ogDescription: "Compute mean, median, mode, and standard deviation.",
       primaryKeyword: "Average Calculator",
       secondaryKeywords: ["mean median mode", "standard deviation calculator"],
@@ -1843,7 +1843,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Evaluate trigonometric, logarithmic, exponential, and algebraic expressions online with DEG/RAD support.",
       canonicalPath: "/scientific-calculator",
-      ogTitle: "Scientific Calculator | Toolspace",
+      ogTitle: "Scientific Calculator | OmniTools",
       ogDescription: "Online scientific calculator with trig, logs, and powers.",
       primaryKeyword: "Scientific Calculator",
       secondaryKeywords: ["online scientific calculator", "trig calculator"],
@@ -1876,7 +1876,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Estimate your daily calorie needs (TDEE) and BMR using the Mifflin-St Jeor formula for weight maintenance, loss, or gain.",
       canonicalPath: "/calorie-calculator",
-      ogTitle: "Calorie Calculator | Toolspace",
+      ogTitle: "Calorie Calculator | OmniTools",
       ogDescription: "Estimate BMR, TDEE, and daily calorie targets.",
       primaryKeyword: "Calorie Calculator",
       secondaryKeywords: ["TDEE calculator", "BMR calculator"],
@@ -1911,7 +1911,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Check your text for common grammar, article, capitalization, and punctuation errors with one-click fixes.",
       canonicalPath: "/grammar-checker",
-      ogTitle: "Grammar Checker | Toolspace",
+      ogTitle: "Grammar Checker | OmniTools",
       ogDescription: "Scan and fix common grammar and punctuation issues.",
       primaryKeyword: "Grammar Checker",
       secondaryKeywords: ["check grammar online", "punctuation checker"],
@@ -1944,7 +1944,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Spot common English misspellings and typos in your text and fix them with one click.",
       canonicalPath: "/spell-checker",
-      ogTitle: "Spell Checker | Toolspace",
+      ogTitle: "Spell Checker | OmniTools",
       ogDescription: "Detect and fix common spelling errors locally.",
       primaryKeyword: "Spell Checker",
       secondaryKeywords: ["check spelling online", "spell check"],
@@ -1977,7 +1977,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Rewrite individual sentences cleanly in Fluency, Standard, Formal, Simple, or Concise tones.",
       canonicalPath: "/sentence-rewriter",
-      ogTitle: "Sentence Rewriter | Toolspace",
+      ogTitle: "Sentence Rewriter | OmniTools",
       ogDescription: "Rewrite and fine-tune sentences one by one.",
       primaryKeyword: "Sentence Rewriter",
       secondaryKeywords: ["rewrite sentence", "rephrase sentence"],
@@ -2010,7 +2010,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Condense long articles and reports into short paragraphs or bullet points locally in your browser.",
       canonicalPath: "/text-summarizer",
-      ogTitle: "Text Summarizer | Toolspace",
+      ogTitle: "Text Summarizer | OmniTools",
       ogDescription: "Summarize long text into key takeaways or bullet points.",
       primaryKeyword: "Text Summarizer",
       secondaryKeywords: ["summarize text", "article summarizer"],
@@ -2043,7 +2043,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Count characters with or without spaces, UTF-8 bytes, and check SEO and social media character limits.",
       canonicalPath: "/character-counter",
-      ogTitle: "Character Counter | Toolspace",
+      ogTitle: "Character Counter | OmniTools",
       ogDescription: "Real-time character counter with SEO and social limits.",
       primaryKeyword: "Character Counter",
       secondaryKeywords: ["count characters", "letter counter"],
@@ -2076,7 +2076,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case.",
       canonicalPath: "/case-converter",
-      ogTitle: "Case Converter | Toolspace",
+      ogTitle: "Case Converter | OmniTools",
       ogDescription: "Convert text between 8 writing and code cases.",
       primaryKeyword: "Case Converter",
       secondaryKeywords: ["title case converter", "change text case"],
@@ -2109,7 +2109,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Count total sentences, calculate average words per sentence, and inspect each sentence's word count.",
       canonicalPath: "/sentence-counter",
-      ogTitle: "Sentence Counter | Toolspace",
+      ogTitle: "Sentence Counter | OmniTools",
       ogDescription: "Count sentences and check sentence length.",
       primaryKeyword: "Sentence Counter",
       secondaryKeywords: ["count sentences", "sentence length"],
@@ -2142,7 +2142,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Remove duplicate lines from text or lists with case sensitivity, empty-line removal, and sorting options.",
       canonicalPath: "/remove-duplicate-lines",
-      ogTitle: "Remove Duplicate Lines | Toolspace",
+      ogTitle: "Remove Duplicate Lines | OmniTools",
       ogDescription: "Clean and deduplicate text lists locally.",
       primaryKeyword: "Remove Duplicate Lines",
       secondaryKeywords: ["deduplicate list", "unique lines"],
@@ -2175,7 +2175,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Clean copied text by stripping HTML tags, collapsing spaces, removing blank lines, and normalizing smart quotes.",
       canonicalPath: "/text-cleaner",
-      ogTitle: "Text Cleaner | Toolspace",
+      ogTitle: "Text Cleaner | OmniTools",
       ogDescription: "Strip HTML, extra spaces, and messy formatting locally.",
       primaryKeyword: "Text Cleaner",
       secondaryKeywords: ["strip HTML tags", "remove extra spaces"],
@@ -2208,7 +2208,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Estimate reading time and speaking duration for any text with Slow, Average, Fast, and custom WPM speeds.",
       canonicalPath: "/reading-time-calculator",
-      ogTitle: "Reading Time Calculator | Toolspace",
+      ogTitle: "Reading Time Calculator | OmniTools",
       ogDescription: "Calculate reading and speaking time from word count.",
       primaryKeyword: "Reading Time Calculator",
       secondaryKeywords: ["speech time calculator", "read time"],
@@ -2241,7 +2241,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert written text into spoken audio in your browser with voice selection, speed, and pitch controls.",
       canonicalPath: "/text-to-speech",
-      ogTitle: "Text to Speech | Toolspace",
+      ogTitle: "Text to Speech | OmniTools",
       ogDescription: "Listen to any text aloud using browser voices.",
       primaryKeyword: "Text to Speech",
       secondaryKeywords: ["TTS online", "read text aloud"],
@@ -2274,7 +2274,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Transcribe your voice to text in real time using your microphone in supported browsers and export as .txt.",
       canonicalPath: "/speech-to-text",
-      ogTitle: "Speech to Text | Toolspace",
+      ogTitle: "Speech to Text | OmniTools",
       ogDescription: "Live browser voice typing and dictation tool.",
       primaryKeyword: "Speech to Text",
       secondaryKeywords: ["voice typing", "dictation online"],
@@ -2309,7 +2309,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert world currencies using live exchange rates with instant swap and clear rate timestamps.",
       canonicalPath: "/currency-converter",
-      ogTitle: "Currency Converter | Toolspace",
+      ogTitle: "Currency Converter | OmniTools",
       ogDescription: "Convert global currencies with live exchange rates.",
       primaryKeyword: "Currency Converter",
       secondaryKeywords: ["exchange rate calculator", "currency exchange"],
@@ -2346,7 +2346,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert cm to inches, meters to feet, km to miles, and more with instant equivalents.",
       canonicalPath: "/length-converter",
-      ogTitle: "Length Converter | Toolspace",
+      ogTitle: "Length Converter | OmniTools",
       ogDescription: "Convert metric and imperial length units instantly.",
       primaryKeyword: "Length Converter",
       secondaryKeywords: ["meters to feet", "cm to inches"],
@@ -2379,7 +2379,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert kilograms to pounds, grams to ounces, and metric tons instantly in your browser.",
       canonicalPath: "/weight-converter",
-      ogTitle: "Weight Converter | Toolspace",
+      ogTitle: "Weight Converter | OmniTools",
       ogDescription: "Convert kg, lbs, grams, and ounces instantly.",
       primaryKeyword: "Weight Converter",
       secondaryKeywords: ["kg to lbs", "grams to ounces"],
@@ -2412,7 +2412,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert Celsius to Fahrenheit, Fahrenheit to Celsius, and Kelvin instantly.",
       canonicalPath: "/temperature-converter",
-      ogTitle: "Temperature Converter | Toolspace",
+      ogTitle: "Temperature Converter | OmniTools",
       ogDescription: "Convert Celsius, Fahrenheit, and Kelvin.",
       primaryKeyword: "Temperature Converter",
       secondaryKeywords: ["Celsius to Fahrenheit", "Kelvin converter"],
@@ -2445,7 +2445,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert kilometers per hour, miles per hour, meters per second, knots, and Mach instantly.",
       canonicalPath: "/speed-converter",
-      ogTitle: "Speed Converter | Toolspace",
+      ogTitle: "Speed Converter | OmniTools",
       ogDescription: "Convert km/h, mph, m/s, and knots.",
       primaryKeyword: "Speed Converter",
       secondaryKeywords: ["km/h to mph", "knots to mph"],
@@ -2478,7 +2478,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert square meters, square feet, acres, hectares, and square miles instantly.",
       canonicalPath: "/area-converter",
-      ogTitle: "Area Converter | Toolspace",
+      ogTitle: "Area Converter | OmniTools",
       ogDescription: "Convert land and surface area units.",
       primaryKeyword: "Area Converter",
       secondaryKeywords: ["square meters to square feet", "acres to hectares"],
@@ -2511,7 +2511,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert liters to gallons, milliliters to fluid ounces, cups, and cubic meters instantly.",
       canonicalPath: "/volume-converter",
-      ogTitle: "Volume Converter | Toolspace",
+      ogTitle: "Volume Converter | OmniTools",
       ogDescription: "Convert liquid and volume units accurately.",
       primaryKeyword: "Volume Converter",
       secondaryKeywords: ["liters to gallons", "mL to fl oz"],
@@ -2544,7 +2544,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert between milliseconds, seconds, minutes, hours, days, weeks, and years instantly.",
       canonicalPath: "/time-converter",
-      ogTitle: "Time Converter | Toolspace",
+      ogTitle: "Time Converter | OmniTools",
       ogDescription: "Convert time durations across all standard units.",
       primaryKeyword: "Time Converter",
       secondaryKeywords: ["seconds to hours", "hours to days"],
@@ -2577,7 +2577,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert bits, Bytes, KB, MB, GB, TB, PB, and binary KiB/MiB/GiB units instantly.",
       canonicalPath: "/data-storage-converter",
-      ogTitle: "Data Storage Converter | Toolspace",
+      ogTitle: "Data Storage Converter | OmniTools",
       ogDescription: "Convert MB, GB, TB, and binary storage units.",
       primaryKeyword: "Data Storage Converter",
       secondaryKeywords: ["GB to MB", "TB to GB", "bytes converter"],
@@ -2610,7 +2610,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert Joules, kilojoules, calories, kcal, Watt-hours, kWh, and BTU instantly.",
       canonicalPath: "/energy-converter",
-      ogTitle: "Energy Converter | Toolspace",
+      ogTitle: "Energy Converter | OmniTools",
       ogDescription: "Convert Joules, kcal, kWh, and BTU.",
       primaryKeyword: "Energy Converter",
       secondaryKeywords: ["Joules to calories", "kWh to BTU"],
@@ -2643,7 +2643,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert PSI to bar, kilopascals, Pascals, atmospheres, and mmHg instantly.",
       canonicalPath: "/pressure-converter",
-      ogTitle: "Pressure Converter | Toolspace",
+      ogTitle: "Pressure Converter | OmniTools",
       ogDescription: "Convert PSI, bar, kPa, Pa, and atm.",
       primaryKeyword: "Pressure Converter",
       secondaryKeywords: ["PSI to bar", "kPa to PSI"],
@@ -2676,7 +2676,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert integers between Decimal (Base 10), Binary (Base 2), Octal (Base 8), and Hexadecimal (Base 16).",
       canonicalPath: "/number-system-converter",
-      ogTitle: "Number System Converter | Toolspace",
+      ogTitle: "Number System Converter | OmniTools",
       ogDescription: "Convert Binary, Decimal, Octal, and Hexadecimal.",
       primaryKeyword: "Number System Converter",
       secondaryKeywords: ["binary to decimal", "decimal to hex"],
@@ -2711,7 +2711,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Format, indent, sort keys, and minify JSON payloads locally in your browser with syntax error detection.",
       canonicalPath: "/json-formatter",
-      ogTitle: "JSON Formatter | Toolspace",
+      ogTitle: "JSON Formatter | OmniTools",
       ogDescription: "Format, sort keys, and minify JSON locally.",
       primaryKeyword: "JSON Formatter",
       secondaryKeywords: ["format JSON", "JSON beautifier", "pretty print JSON"],
@@ -2744,7 +2744,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Validate JSON syntax in real time and inspect key count, array length, nesting depth, and byte size.",
       canonicalPath: "/json-validator",
-      ogTitle: "JSON Validator | Toolspace",
+      ogTitle: "JSON Validator | OmniTools",
       ogDescription: "Validate JSON syntax and structure locally.",
       primaryKeyword: "JSON Validator",
       secondaryKeywords: ["validate JSON", "JSON syntax checker"],
@@ -2777,7 +2777,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Indent and beautify HTML markup or minify HTML locally in your browser.",
       canonicalPath: "/html-formatter",
-      ogTitle: "HTML Formatter | Toolspace",
+      ogTitle: "HTML Formatter | OmniTools",
       ogDescription: "Beautify or minify HTML markup locally.",
       primaryKeyword: "HTML Formatter",
       secondaryKeywords: ["format HTML", "HTML beautifier"],
@@ -2810,7 +2810,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Minify CSS stylesheets locally in your browser and see exact byte savings.",
       canonicalPath: "/css-minifier",
-      ogTitle: "CSS Minifier | Toolspace",
+      ogTitle: "CSS Minifier | OmniTools",
       ogDescription: "Minify CSS stylesheets and reduce file size locally.",
       primaryKeyword: "CSS Minifier",
       secondaryKeywords: ["minify CSS", "CSS compressor"],
@@ -2843,7 +2843,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Strip comments and extra whitespace from JavaScript snippets locally in your browser.",
       canonicalPath: "/javascript-minifier",
-      ogTitle: "JavaScript Minifier | Toolspace",
+      ogTitle: "JavaScript Minifier | OmniTools",
       ogDescription: "Minify JavaScript snippets cleanly in your browser.",
       primaryKeyword: "JavaScript Minifier",
       secondaryKeywords: ["minify JS", "JS compressor"],
@@ -2876,7 +2876,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Encode plain UTF-8 text to standard or URL-safe Base64 strings locally in your browser.",
       canonicalPath: "/base64-encoder",
-      ogTitle: "Base64 Encoder | Toolspace",
+      ogTitle: "Base64 Encoder | OmniTools",
       ogDescription: "Encode text to standard or URL-safe Base64.",
       primaryKeyword: "Base64 Encoder",
       secondaryKeywords: ["encode Base64", "text to Base64"],
@@ -2909,7 +2909,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Decode standard and URL-safe Base64 strings to readable UTF-8 text in your browser.",
       canonicalPath: "/base64-decoder",
-      ogTitle: "Base64 Decoder | Toolspace",
+      ogTitle: "Base64 Decoder | OmniTools",
       ogDescription: "Decode Base64 strings to UTF-8 text locally.",
       primaryKeyword: "Base64 Decoder",
       secondaryKeywords: ["decode Base64", "Base64 to text"],
@@ -2942,7 +2942,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Encode query parameters and URLs using encodeURIComponent or encodeURI locally in your browser.",
       canonicalPath: "/url-encoder",
-      ogTitle: "URL Encoder | Toolspace",
+      ogTitle: "URL Encoder | OmniTools",
       ogDescription: "Percent-encode URLs and query parameters locally.",
       primaryKeyword: "URL Encoder",
       secondaryKeywords: ["encode URL", "percent encode"],
@@ -2975,7 +2975,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Decode percent-encoded URLs and query parameters into readable text locally in your browser.",
       canonicalPath: "/url-decoder",
-      ogTitle: "URL Decoder | Toolspace",
+      ogTitle: "URL Decoder | OmniTools",
       ogDescription: "Decode percent-encoded URLs and query strings locally.",
       primaryKeyword: "URL Decoder",
       secondaryKeywords: ["decode URL", "URL decode"],
@@ -3008,7 +3008,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate cryptographically random v4 UUIDs in bulk with uppercase and hyphen options.",
       canonicalPath: "/uuid-generator",
-      ogTitle: "UUID Generator | Toolspace",
+      ogTitle: "UUID Generator | OmniTools",
       ogDescription: "Generate bulk v4 UUIDs locally using Web Crypto.",
       primaryKeyword: "UUID Generator",
       secondaryKeywords: ["GUID generator", "UUID v4"],
@@ -3041,7 +3041,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Test JavaScript regular expressions with flags, match indices, and capture group inspection in real time.",
       canonicalPath: "/regex-tester",
-      ogTitle: "Regex Tester | Toolspace",
+      ogTitle: "Regex Tester | OmniTools",
       ogDescription: "Test regular expressions and capture groups in real time.",
       primaryKeyword: "Regex Tester",
       secondaryKeywords: ["regular expression tester", "test regex"],
@@ -3074,7 +3074,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert Unix timestamps in seconds or milliseconds to UTC, ISO 8601, and local dates, or convert dates to Unix epoch.",
       canonicalPath: "/timestamp-converter",
-      ogTitle: "Timestamp Converter | Toolspace",
+      ogTitle: "Timestamp Converter | OmniTools",
       ogDescription: "Convert Unix timestamps to UTC, ISO, and local dates.",
       primaryKeyword: "Timestamp Converter",
       secondaryKeywords: ["Unix timestamp", "epoch converter"],
@@ -3109,7 +3109,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate HTML title, meta description, robots, and canonical link tags with character-count indicators.",
       canonicalPath: "/meta-tag-generator",
-      ogTitle: "Meta Tag Generator | Toolspace",
+      ogTitle: "Meta Tag Generator | OmniTools",
       ogDescription: "Generate clean SEO HTML meta tags.",
       primaryKeyword: "Meta Tag Generator",
       secondaryKeywords: ["HTML meta tags", "SEO meta generator"],
@@ -3142,7 +3142,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate a valid robots.txt file with User-agent, Allow, Disallow, Crawl-delay, and Sitemap directives.",
       canonicalPath: "/robots-txt-generator",
-      ogTitle: "Robots.txt Generator | Toolspace",
+      ogTitle: "Robots.txt Generator | OmniTools",
       ogDescription: "Create and download a valid robots.txt file.",
       primaryKeyword: "Robots.txt Generator",
       secondaryKeywords: ["create robots.txt", "robots.txt builder"],
@@ -3175,7 +3175,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate a valid sitemap.xml file from your URL list with changefreq, priority, and lastmod attributes.",
       canonicalPath: "/xml-sitemap-generator",
-      ogTitle: "XML Sitemap Generator | Toolspace",
+      ogTitle: "XML Sitemap Generator | OmniTools",
       ogDescription: "Build and download sitemap.xml from your URLs.",
       primaryKeyword: "XML Sitemap Generator",
       secondaryKeywords: ["create sitemap.xml", "sitemap builder"],
@@ -3208,7 +3208,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Check keyword frequency and density percentages for 1-word, 2-word, and 3-word phrases in your content.",
       canonicalPath: "/keyword-density-checker",
-      ogTitle: "Keyword Density Checker | Toolspace",
+      ogTitle: "Keyword Density Checker | OmniTools",
       ogDescription: "Inspect keyword frequency and phrase density.",
       primaryKeyword: "Keyword Density Checker",
       secondaryKeywords: ["keyword frequency", "phrase density"],
@@ -3241,7 +3241,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert titles and headlines into clean, SEO-friendly URL slugs with stop-word and separator options.",
       canonicalPath: "/slug-generator",
-      ogTitle: "Slug Generator | Toolspace",
+      ogTitle: "Slug Generator | OmniTools",
       ogDescription: "Convert titles into clean SEO URL slugs.",
       primaryKeyword: "Slug Generator",
       secondaryKeywords: ["URL slug generator", "SEO URL"],
@@ -3274,7 +3274,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate Open Graph and Twitter Card meta tags with a live social preview card.",
       canonicalPath: "/open-graph-generator",
-      ogTitle: "Open Graph Generator | Toolspace",
+      ogTitle: "Open Graph Generator | OmniTools",
       ogDescription: "Generate Open Graph & Twitter Card meta tags.",
       primaryKeyword: "Open Graph Generator",
       secondaryKeywords: ["OG tag generator", "Twitter card generator"],
@@ -3307,7 +3307,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate valid JSON-LD Schema.org markup for Article, WebApplication, Organization, and FAQPage.",
       canonicalPath: "/schema-generator",
-      ogTitle: "Schema Generator | Toolspace",
+      ogTitle: "Schema Generator | OmniTools",
       ogDescription: "Generate valid JSON-LD structured data.",
       primaryKeyword: "Schema Generator",
       secondaryKeywords: ["JSON-LD generator", "structured data"],
@@ -3340,7 +3340,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Preview how your title tag, URL, and meta description look on desktop and mobile search results.",
       canonicalPath: "/serp-preview",
-      ogTitle: "SERP Preview | Toolspace",
+      ogTitle: "SERP Preview | OmniTools",
       ogDescription: "Preview desktop and mobile search result snippets.",
       primaryKeyword: "SERP Preview",
       secondaryKeywords: ["Google snippet preview", "SERP simulator"],
@@ -3373,7 +3373,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Check H1–H6 heading hierarchy in HTML to spot missing H1 tags, duplicate H1s, and skipped levels.",
       canonicalPath: "/heading-checker",
-      ogTitle: "Heading Checker | Toolspace",
+      ogTitle: "Heading Checker | OmniTools",
       ogDescription: "Inspect H1–H6 heading hierarchy in HTML.",
       primaryKeyword: "Heading Checker",
       secondaryKeywords: ["H1 checker", "heading hierarchy"],
@@ -3406,7 +3406,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Inspect HTTP redirect hops (301, 302, 307, 308) and verify the final destination URL safely.",
       canonicalPath: "/redirect-checker",
-      ogTitle: "Redirect Checker | Toolspace",
+      ogTitle: "Redirect Checker | OmniTools",
       ogDescription: "Trace HTTP redirect chains and status codes.",
       primaryKeyword: "Redirect Checker",
       secondaryKeywords: ["301 redirect checker", "redirect chain"],
@@ -3445,7 +3445,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate Code 128 barcodes for SKUs, inventory, and labels locally in your browser and download as PNG or SVG.",
       canonicalPath: "/barcode-generator",
-      ogTitle: "Barcode Generator | Toolspace",
+      ogTitle: "Barcode Generator | OmniTools",
       ogDescription: "Generate Code 128 barcodes in PNG and SVG.",
       primaryKeyword: "Barcode Generator",
       secondaryKeywords: ["Code 128 generator", "create barcode"],
@@ -3478,7 +3478,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate cryptographically random passwords locally in your browser with custom length and character rules.",
       canonicalPath: "/password-generator",
-      ogTitle: "Password Generator | Toolspace",
+      ogTitle: "Password Generator | OmniTools",
       ogDescription: "Generate strong random passwords locally.",
       primaryKeyword: "Password Generator",
       secondaryKeywords: ["random password", "strong password"],
@@ -3511,7 +3511,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate unbiased random integers within any custom range with optional unique-only mode.",
       canonicalPath: "/random-number-generator",
-      ogTitle: "Random Number Generator | Toolspace",
+      ogTitle: "Random Number Generator | OmniTools",
       ogDescription: "Generate random integers using Web Crypto.",
       primaryKeyword: "Random Number Generator",
       secondaryKeywords: ["random integer", "number picker"],
@@ -3544,7 +3544,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Pick one or multiple random names fairly from any list for giveaways, classrooms, and team selection.",
       canonicalPath: "/random-name-picker",
-      ogTitle: "Random Name Picker | Toolspace",
+      ogTitle: "Random Name Picker | OmniTools",
       ogDescription: "Pick random names fairly from any list.",
       primaryKeyword: "Random Name Picker",
       secondaryKeywords: ["raffle picker", "winner picker"],
@@ -3577,7 +3577,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Run a clean online countdown timer with custom hours/minutes/seconds, focus presets, and completion chime.",
       canonicalPath: "/countdown-timer",
-      ogTitle: "Countdown Timer | Toolspace",
+      ogTitle: "Countdown Timer | OmniTools",
       ogDescription: "Clean online countdown timer with focus presets.",
       primaryKeyword: "Countdown Timer",
       secondaryKeywords: ["online timer", "focus timer"],
@@ -3610,7 +3610,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "High-precision online stopwatch with centisecond display and lap split history.",
       canonicalPath: "/stopwatch",
-      ogTitle: "Stopwatch | Toolspace",
+      ogTitle: "Stopwatch | OmniTools",
       ogDescription: "Online stopwatch with lap split tracking.",
       primaryKeyword: "Stopwatch",
       secondaryKeywords: ["online stopwatch", "lap timer"],
@@ -3643,7 +3643,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Generate Lorem Ipsum paragraphs, sentences, or words for web design and layout mockups.",
       canonicalPath: "/lorem-ipsum-generator",
-      ogTitle: "Lorem Ipsum Generator | Toolspace",
+      ogTitle: "Lorem Ipsum Generator | OmniTools",
       ogDescription: "Generate Lorem Ipsum placeholder text.",
       primaryKeyword: "Lorem Ipsum Generator",
       secondaryKeywords: ["dummy text generator", "placeholder text"],
@@ -3676,7 +3676,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Write and save quick notes in your browser with automatic local persistence, word count, and .txt download.",
       canonicalPath: "/online-notepad",
-      ogTitle: "Online Notepad | Toolspace",
+      ogTitle: "Online Notepad | OmniTools",
       ogDescription: "Auto-saving browser notepad with .txt export.",
       primaryKeyword: "Online Notepad",
       secondaryKeywords: ["browser notepad", "plain text editor"],
@@ -3709,7 +3709,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Convert HEX color codes to RGB, HSL, and CMYK with a live color picker and one-click copy.",
       canonicalPath: "/color-converter",
-      ogTitle: "Color Converter | Toolspace",
+      ogTitle: "Color Converter | OmniTools",
       ogDescription: "Convert between HEX, RGB, HSL, and CMYK.",
       primaryKeyword: "Color Converter",
       secondaryKeywords: ["HEX to RGB", "RGB to HSL"],
@@ -3747,7 +3747,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Upload your Pakistani LESCO electricity bill or enter consumed units to see slab status, why the bill increased, and how to reduce it in Urdu or English.",
       canonicalPath: "/lesco-bill-reader",
-      ogTitle: "LESCO Bill Reader & AI Analyzer | Toolspace",
+      ogTitle: "LESCO Bill Reader & AI Analyzer | OmniTools",
       ogDescription:
         "Analyze Pakistani LESCO electricity bills and get a full Urdu/English reduction report.",
       primaryKeyword: "LESCO Bill Reader",
@@ -3783,7 +3783,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Free Online Receipt Generator — Create & Download PDF Receipts",
       description: "Create itemized payment receipts online with business branding, tax calculation, and instant PDF download.",
       canonicalPath: "/receipt-generator",
-      ogTitle: "Receipt Generator | Toolspace",
+      ogTitle: "Receipt Generator | OmniTools",
       ogDescription: "Build and download clean PDF payment receipts in seconds.",
       primaryKeyword: "Receipt Generator",
       secondaryKeywords: ["payment receipt maker", "PDF receipt generator"],
@@ -3813,7 +3813,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Sign PDF Online Free — Draw & Place Signature on PDF",
       description: "Draw your signature and place it anywhere on a PDF document directly in your browser without uploading files.",
       canonicalPath: "/sign-pdf",
-      ogTitle: "Sign PDF | Toolspace",
+      ogTitle: "Sign PDF | OmniTools",
       ogDescription: "Sign PDF files privately in your browser.",
       primaryKeyword: "Sign PDF",
       secondaryKeywords: ["add signature to PDF", "free PDF signer"],
@@ -3843,7 +3843,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Color References — Searchable Named Colors, HEX & RGB",
       description: "Browse standard CSS color names with HEX and RGB codes and copy any value in one click.",
       canonicalPath: "/color-references",
-      ogTitle: "Color References | Toolspace",
+      ogTitle: "Color References | OmniTools",
       ogDescription: "Searchable CSS named colors with HEX and RGB values.",
       primaryKeyword: "Color References",
       secondaryKeywords: ["CSS named colors", "HTML color chart"],
@@ -3873,7 +3873,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Time Zone Converter & World Clock — Free Online Tool",
       description: "Convert times across global time zones and check live world clocks accurately.",
       canonicalPath: "/time-zone-converter",
-      ogTitle: "Time Zone Converter | Toolspace",
+      ogTitle: "Time Zone Converter | OmniTools",
       ogDescription: "Convert dates and times across global time zones.",
       primaryKeyword: "Time Zone Converter",
       secondaryKeywords: ["timezone checker", "world clock converter"],
@@ -3903,7 +3903,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "AI Language Translator — English, Urdu & Global Languages",
       description: "Translate text between English, Urdu, Arabic, Spanish, French, German, and more with Groq AI.",
       canonicalPath: "/language-translator",
-      ogTitle: "Language Translator | Toolspace",
+      ogTitle: "Language Translator | OmniTools",
       ogDescription: "Fast AI language translation for English, Urdu, and global languages.",
       primaryKeyword: "Language Translator",
       secondaryKeywords: ["English to Urdu translator", "AI language converter"],
@@ -3933,7 +3933,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Image to Text (OCR) — Extract Text from Images Free",
       description: "Extract editable text from images, scans, and screenshots directly in your browser.",
       canonicalPath: "/image-to-text",
-      ogTitle: "Image to Text (OCR) | Toolspace",
+      ogTitle: "Image to Text (OCR) | OmniTools",
       ogDescription: "Free browser-based OCR to extract text from images.",
       primaryKeyword: "Image to Text",
       secondaryKeywords: ["online OCR", "extract text from screenshot"],
@@ -3963,7 +3963,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Video Voice Noise Cancellation — Clean Background Noise Online",
       description: "Reduce background hum and hiss from video or audio tracks in your browser and export clean WAV audio.",
       canonicalPath: "/video-noise-cancellation",
-      ogTitle: "Video Voice Noise Cancellation | Toolspace",
+      ogTitle: "Video Voice Noise Cancellation | OmniTools",
       ogDescription: "Clean voice audio from video files in your browser.",
       primaryKeyword: "Video Voice Noise Cancellation",
       secondaryKeywords: ["remove background noise from audio", "voice denoiser"],
@@ -3993,7 +3993,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Working Hours Calculator — Weekly Timesheet & Overtime Pay",
       description: "Calculate daily and weekly working hours minus breaks, plus overtime and gross pay estimates.",
       canonicalPath: "/working-hours-calculator",
-      ogTitle: "Working Hours Calculator | Toolspace",
+      ogTitle: "Working Hours Calculator | OmniTools",
       ogDescription: "Compute weekly work hours, breaks, and overtime.",
       primaryKeyword: "Working Hours Calculator",
       secondaryKeywords: ["timesheet calculator", "overtime calculator"],
@@ -4023,7 +4023,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Data Visuals — Free Online SVG Bar, Line & Pie Chart Maker",
       description: "Create clean Bar, Line, and Pie SVG charts from your data and download them immediately.",
       canonicalPath: "/data-visuals",
-      ogTitle: "Data Visuals | Toolspace",
+      ogTitle: "Data Visuals | OmniTools",
       ogDescription: "Generate downloadable SVG charts in your browser.",
       primaryKeyword: "Data Visuals",
       secondaryKeywords: ["online chart maker", "SVG graph generator"],
@@ -4053,7 +4053,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSV to Excel (.xlsx) Converter — Free Online Tool",
       description: "Convert CSV files or text into .xlsx Excel workbooks locally in your browser.",
       canonicalPath: "/csv-to-excel",
-      ogTitle: "CSV to Excel Converter | Toolspace",
+      ogTitle: "CSV to Excel Converter | OmniTools",
       ogDescription: "Convert CSV data to .xlsx spreadsheets in seconds.",
       primaryKeyword: "CSV to Excel",
       secondaryKeywords: ["CSV to XLSX", "convert CSV to Excel online"],
@@ -4083,7 +4083,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSV Formatter & Validator — Check & Clean CSV Files",
       description: "Validate CSV row column counts and reformat CSV or TSV data cleanly in your browser.",
       canonicalPath: "/csv-formatter-validator",
-      ogTitle: "CSV Formatter & Validator | Toolspace",
+      ogTitle: "CSV Formatter & Validator | OmniTools",
       ogDescription: "Validate and format CSV data online.",
       primaryKeyword: "CSV Formatter & Validator",
       secondaryKeywords: ["CSV validator", "CSV formatter online"],
@@ -4113,7 +4113,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Free Online Invoice Generator — Create & Download PDF Invoices",
       description: "Create itemized business invoices with automatic tax calculation and instant PDF download.",
       canonicalPath: "/invoice-generator",
-      ogTitle: "Invoice Generator | Toolspace",
+      ogTitle: "Invoice Generator | OmniTools",
       ogDescription: "Create and download clean PDF invoices free.",
       primaryKeyword: "Invoice Generator",
       secondaryKeywords: ["free invoice maker", "PDF invoice"],
@@ -4143,7 +4143,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Plumber Invoice Generator — Free Plumbing PDF Invoice Maker",
       description: "Generate itemized plumbing invoices for labor, parts, and call-out fees and download as PDF.",
       canonicalPath: "/plumber-invoice-generator",
-      ogTitle: "Plumber Invoice Generator | Toolspace",
+      ogTitle: "Plumber Invoice Generator | OmniTools",
       ogDescription: "Build and download plumbing service invoices as PDF.",
       primaryKeyword: "Plumber Invoice Generator",
       secondaryKeywords: ["plumbing invoice template", "plumber bill maker"],
@@ -4173,7 +4173,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Electrician Invoice Generator — Free Electrical PDF Invoice",
       description: "Create itemized electrical service invoices for wiring, parts, and labor with instant PDF download.",
       canonicalPath: "/electrician-invoice-generator",
-      ogTitle: "Electrician Invoice Generator | Toolspace",
+      ogTitle: "Electrician Invoice Generator | OmniTools",
       ogDescription: "Generate and download electrician invoices as PDF.",
       primaryKeyword: "Electrician Invoice Generator",
       secondaryKeywords: ["electrical invoice maker", "electrician billing template"],
@@ -4203,7 +4203,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Freelance Invoice Generator — Free PDF Invoices for Freelancers",
       description: "Build freelance invoices for hourly or fixed-price projects and download a clean PDF instantly.",
       canonicalPath: "/freelance-invoice-generator",
-      ogTitle: "Freelance Invoice Generator | Toolspace",
+      ogTitle: "Freelance Invoice Generator | OmniTools",
       ogDescription: "Create and download freelance PDF invoices.",
       primaryKeyword: "Freelance Invoice Generator",
       secondaryKeywords: ["freelancer invoice maker", "freelance PDF invoice"],
@@ -4233,7 +4233,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Contractor Invoice Generator — Free Construction & Trade PDF",
       description: "Create itemized contractor invoices for labor and materials and export as a PDF.",
       canonicalPath: "/contractor-invoice-generator",
-      ogTitle: "Contractor Invoice Generator | Toolspace",
+      ogTitle: "Contractor Invoice Generator | OmniTools",
       ogDescription: "Generate contractor and construction invoices as PDF.",
       primaryKeyword: "Contractor Invoice Generator",
       secondaryKeywords: ["construction invoice maker", "trade billing PDF"],
@@ -4263,7 +4263,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Consulting Invoice Generator — Free Advisory PDF Invoices",
       description: "Generate itemized consulting invoices for retainers, workshops, and billable hours.",
       canonicalPath: "/consulting-invoice-generator",
-      ogTitle: "Consulting Invoice Generator | Toolspace",
+      ogTitle: "Consulting Invoice Generator | OmniTools",
       ogDescription: "Create consulting invoices with instant PDF export.",
       primaryKeyword: "Consulting Invoice Generator",
       secondaryKeywords: ["consultant invoice maker", "retainer billing PDF"],
@@ -4293,7 +4293,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Button Generator — Visual Button Styler & Code Export",
       description: "Design custom CSS buttons interactively and copy production-ready CSS.",
       canonicalPath: "/css-button-generator",
-      ogTitle: "CSS Button Generator | Toolspace",
+      ogTitle: "CSS Button Generator | OmniTools",
       ogDescription: "Interactive CSS button generator with live preview.",
       primaryKeyword: "CSS Button Generator",
       secondaryKeywords: ["CSS button maker", "button style builder"],
@@ -4323,7 +4323,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Card Generator — Design & Export Card Component CSS",
       description: "Build clean CSS card styles with borders, radius, and shadows and copy the generated code.",
       canonicalPath: "/css-card-generator",
-      ogTitle: "CSS Card Generator | Toolspace",
+      ogTitle: "CSS Card Generator | OmniTools",
       ogDescription: "Interactive CSS card generator with live preview.",
       primaryKeyword: "CSS Card Generator",
       secondaryKeywords: ["CSS card builder", "card shadow CSS"],
@@ -4353,7 +4353,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Cursor Gallery — Test & Copy Every CSS Cursor Value",
       description: "Preview standard CSS cursor styles on hover and copy the CSS declaration in one click.",
       canonicalPath: "/css-cursor-gallery",
-      ogTitle: "CSS Cursor Gallery | Toolspace",
+      ogTitle: "CSS Cursor Gallery | OmniTools",
       ogDescription: "Interactive gallery of standard CSS cursor properties.",
       primaryKeyword: "CSS Cursor Gallery",
       secondaryKeywords: ["CSS cursor values", "cursor property preview"],
@@ -4383,7 +4383,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Border Generator — Width, Style, Color & Radius",
       description: "Generate CSS border and border-radius rules interactively with live preview.",
       canonicalPath: "/css-border-generator",
-      ogTitle: "CSS Border Generator | Toolspace",
+      ogTitle: "CSS Border Generator | OmniTools",
       ogDescription: "Interactive CSS border and radius generator.",
       primaryKeyword: "CSS Border Generator",
       secondaryKeywords: ["CSS border radius", "border style generator"],
@@ -4413,7 +4413,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Filter Generator — Blur, Brightness, Contrast & Hue",
       description: "Preview and copy CSS filter rules for blur, brightness, contrast, grayscale, and saturation.",
       canonicalPath: "/css-filter-generator",
-      ogTitle: "CSS Filter Generator | Toolspace",
+      ogTitle: "CSS Filter Generator | OmniTools",
       ogDescription: "Interactive CSS filter effect generator.",
       primaryKeyword: "CSS Filter Generator",
       secondaryKeywords: ["CSS blur generator", "CSS filter builder"],
@@ -4443,7 +4443,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Flexbox Generator — Visual Flexbox Layout Builder",
       description: "Test flex-direction, justify-content, align-items, and gap visually and copy the CSS.",
       canonicalPath: "/css-flexbox-generator",
-      ogTitle: "CSS Flexbox Generator | Toolspace",
+      ogTitle: "CSS Flexbox Generator | OmniTools",
       ogDescription: "Interactive CSS Flexbox layout generator.",
       primaryKeyword: "CSS Flexbox Generator",
       secondaryKeywords: ["flexbox builder", "flexbox playground"],
@@ -4473,7 +4473,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Gradient Generator — Linear & Radial Gradient Maker",
       description: "Design linear and radial CSS gradients interactively and copy the CSS code.",
       canonicalPath: "/css-gradient-generator",
-      ogTitle: "CSS Gradient Generator | Toolspace",
+      ogTitle: "CSS Gradient Generator | OmniTools",
       ogDescription: "Interactive CSS linear and radial gradient generator.",
       primaryKeyword: "CSS Gradient Generator",
       secondaryKeywords: ["linear gradient CSS", "radial gradient generator"],
@@ -4503,7 +4503,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Gradient Text Generator — Background-Clip Text CSS",
       description: "Generate CSS gradient text effects with custom colors and angles and copy the code.",
       canonicalPath: "/css-gradient-text-generator",
-      ogTitle: "CSS Gradient Text Generator | Toolspace",
+      ogTitle: "CSS Gradient Text Generator | OmniTools",
       ogDescription: "Create CSS gradient text with live preview.",
       primaryKeyword: "CSS Gradient Text Generator",
       secondaryKeywords: ["CSS text gradient", "background-clip text"],
@@ -4533,7 +4533,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Table Styler — Clean HTML Table CSS Generator",
       description: "Customize HTML table headers, zebra stripes, padding, and borders and copy the CSS.",
       canonicalPath: "/css-table-styler",
-      ogTitle: "CSS Table Styler | Toolspace",
+      ogTitle: "CSS Table Styler | OmniTools",
       ogDescription: "Interactive CSS table styling generator.",
       primaryKeyword: "CSS Table Styler",
       secondaryKeywords: ["HTML table CSS", "striped table generator"],
@@ -4563,7 +4563,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Pattern Generator — Pure CSS Dots, Grid & Stripes",
       description: "Create pure-CSS repeating background patterns with customizable colors, spacing, and opacity.",
       canonicalPath: "/css-pattern-generator",
-      ogTitle: "CSS Pattern Generator | Toolspace",
+      ogTitle: "CSS Pattern Generator | OmniTools",
       ogDescription: "Pure-CSS background pattern generator.",
       primaryKeyword: "CSS Pattern Generator",
       secondaryKeywords: ["CSS background patterns", "CSS grid background"],
@@ -4593,7 +4593,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Loading Spinner Generator — Pure CSS Keyframe Loaders",
       description: "Design pure-CSS animated loading spinners and copy the keyframes and styles.",
       canonicalPath: "/css-loading-spinner-generator",
-      ogTitle: "CSS Loading Spinner Generator | Toolspace",
+      ogTitle: "CSS Loading Spinner Generator | OmniTools",
       ogDescription: "Pure-CSS loading spinner generator with live animation.",
       primaryKeyword: "CSS Loading Spinner Generator",
       secondaryKeywords: ["CSS loader generator", "CSS spinner animation"],
@@ -4623,7 +4623,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Grid Generator — Visual Grid Layout Builder",
       description: "Design CSS Grid rows, columns, and gaps visually and copy clean CSS.",
       canonicalPath: "/css-grid-generator",
-      ogTitle: "CSS Grid Generator | Toolspace",
+      ogTitle: "CSS Grid Generator | OmniTools",
       ogDescription: "Interactive CSS Grid layout generator.",
       primaryKeyword: "CSS Grid Generator",
       secondaryKeywords: ["CSS grid builder", "grid layout generator"],
@@ -4653,7 +4653,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Text Shadow Generator — Live Preview & CSS Export",
       description: "Customize CSS text-shadow offsets, blur, color, and opacity and copy the code.",
       canonicalPath: "/css-text-shadow-generator",
-      ogTitle: "CSS Text Shadow Generator | Toolspace",
+      ogTitle: "CSS Text Shadow Generator | OmniTools",
       ogDescription: "Interactive CSS text-shadow generator.",
       primaryKeyword: "CSS Text Shadow Generator",
       secondaryKeywords: ["text-shadow CSS", "text shadow builder"],
@@ -4683,7 +4683,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Tooltip Generator — Pure CSS Hover Tooltips",
       description: "Build pure-CSS hover tooltips with customizable placement and styling.",
       canonicalPath: "/css-tooltip-generator",
-      ogTitle: "CSS Tooltip Generator | Toolspace",
+      ogTitle: "CSS Tooltip Generator | OmniTools",
       ogDescription: "Pure-CSS hover tooltip generator.",
       primaryKeyword: "CSS Tooltip Generator",
       secondaryKeywords: ["pure CSS tooltip", "CSS hover tooltip"],
@@ -4713,7 +4713,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Transform Generator — Rotate, Scale, Translate & Skew",
       description: "Preview 2D CSS transforms interactively and copy the generated transform CSS.",
       canonicalPath: "/css-transform-generator",
-      ogTitle: "CSS Transform Generator | Toolspace",
+      ogTitle: "CSS Transform Generator | OmniTools",
       ogDescription: "Interactive 2D CSS transform generator.",
       primaryKeyword: "CSS Transform Generator",
       secondaryKeywords: ["CSS rotate scale", "transform CSS builder"],
@@ -4743,7 +4743,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "CSS Variable Generator — Design Token & :root Custom Properties",
       description: "Create and preview CSS custom properties (:root variables) and copy clean CSS.",
       canonicalPath: "/css-variable-generator",
-      ogTitle: "CSS Variable Generator | Toolspace",
+      ogTitle: "CSS Variable Generator | OmniTools",
       ogDescription: "Generate and preview CSS custom properties.",
       primaryKeyword: "CSS Variable Generator",
       secondaryKeywords: ["CSS custom properties", "CSS design tokens"],
@@ -4781,7 +4781,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Sharpen soft or blurry photos in your browser using unsharp masking and local clarity controls with instant PNG/JPG download.",
       canonicalPath: "/unblur-image",
-      ogTitle: "Unblur & Sharpen Image | Toolspace",
+      ogTitle: "Unblur & Sharpen Image | OmniTools",
       ogDescription: "Clarify and sharpen blurry images directly in your browser.",
       primaryKeyword: "Unblur Image",
       secondaryKeywords: ["sharpen image online", "clear blurry photo"],
@@ -4819,7 +4819,7 @@ export const toolsRegistry: ToolDefinition[] = [
       description:
         "Edit and annotate screenshots online with arrows, boxes, text callouts, sensitive-info blur, and clean frames—no signup required.",
       canonicalPath: "/screenshot-editor",
-      ogTitle: "Screenshot Editor | Toolspace",
+      ogTitle: "Screenshot Editor | OmniTools",
       ogDescription: "Annotate, redact, and frame screenshots directly in your browser.",
       primaryKeyword: "Screenshot Editor",
       secondaryKeywords: ["annotate screenshot online", "redact screenshot"],
@@ -4849,7 +4849,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Gold Price & Zakat Calculator (Tola & Gram) — Free Online Tool",
       description: "Calculate Zakat (2.5%) on gold in Tola or Grams (24K, 22K, 21K, 18K), silver, cash, and investments using Silver or Gold Nisab.",
       canonicalPath: "/gold-zakat-calculator",
-      ogTitle: "Gold & Zakat Calculator | Toolspace",
+      ogTitle: "Gold & Zakat Calculator | OmniTools",
       ogDescription: "Accurate Tola & Gram Gold Zakat calculator with Nisab check.",
       primaryKeyword: "Gold Zakat Calculator",
       secondaryKeywords: ["zakat calculator tola", "gold zakat pakistan"],
@@ -4879,7 +4879,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Marla, Kanal & Sq Ft Converter (225 & 272.25 Sq Ft Standards)",
       description: "Convert Marla, Kanal, Square Feet, Square Yards (Gaz), Square Meters, and Acres instantly.",
       canonicalPath: "/marla-kanal-converter",
-      ogTitle: "Marla & Kanal Converter | Toolspace",
+      ogTitle: "Marla & Kanal Converter | OmniTools",
       ogDescription: "Convert Marla, Kanal, Sq Ft, Gaz, and Acres cleanly.",
       primaryKeyword: "Marla to Sq Ft Converter",
       secondaryKeywords: ["kanal to marla", "225 sq ft marla"],
@@ -4909,7 +4909,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Passport Size Photo Maker Online Free — Single & 4×6 Print Sheet",
       description: "Make 35×45mm or 2×2 inch passport photos with white/blue backgrounds and export a 4×6 printable sheet.",
       canonicalPath: "/passport-photo-maker",
-      ogTitle: "Passport Size Photo Maker | Toolspace",
+      ogTitle: "Passport Size Photo Maker | OmniTools",
       ogDescription: "Create passport photos and 4×6 print sheets in your browser.",
       primaryKeyword: "Passport Size Photo Maker",
       secondaryKeywords: ["35x45mm photo maker", "4x6 passport sheet"],
@@ -4939,7 +4939,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Bijli Bill Calculator Pakistan — Slab & Unit Electricity Estimator",
       description: "Calculate estimated LESCO, IESCO, MEPCO, and K-Electric electricity bills by units, Protected/Unprotected slabs, and taxes.",
       canonicalPath: "/bijli-bill-calculator",
-      ogTitle: "Bijli Bill Calculator | Toolspace",
+      ogTitle: "Bijli Bill Calculator | OmniTools",
       ogDescription: "Slab-by-slab Pakistani electricity bill calculator.",
       primaryKeyword: "Bijli Bill Calculator",
       secondaryKeywords: ["WAPDA bill calculator", "LESCO unit calculator"],
@@ -4969,7 +4969,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "New Year 2027 Countdown & Greeting Card Maker — Free PNG",
       description: "Track the live countdown to 2027 and create personalized Happy New Year 2027 greeting cards to download or share.",
       canonicalPath: "/new-year-countdown-card-maker",
-      ogTitle: "New Year 2027 Countdown & Card Maker | Toolspace",
+      ogTitle: "New Year 2027 Countdown & Card Maker | OmniTools",
       ogDescription: "Live 2027 countdown and custom New Year greeting card maker.",
       primaryKeyword: "New Year 2027 Countdown",
       secondaryKeywords: ["New Year wish card maker", "Happy New Year 2027 card"],
@@ -4999,7 +4999,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "2027 Printable Calendar with Holidays by Country (PDF / Print)",
       description: "View and print the 2027 calendar with public holidays for Pakistan, US, UK, UAE, and India.",
       canonicalPath: "/2027-calendar-holidays",
-      ogTitle: "2027 Printable Calendar with Holidays | Toolspace",
+      ogTitle: "2027 Printable Calendar with Holidays | OmniTools",
       ogDescription: "Printable 2027 calendar with country-specific public holidays.",
       primaryKeyword: "2027 Calendar with Holidays",
       secondaryKeywords: ["printable 2027 calendar", "Pakistan 2027 holidays"],
@@ -5029,7 +5029,7 @@ export const toolsRegistry: ToolDefinition[] = [
       title: "Ramadan 2027 Countdown, Sehri & Iftar Timings & Zakat Calculator",
       description: "Live countdown to Ramadan 2027 (1448 AH), 30-day Sehri & Iftar timetable for Pakistan, UAE, UK & US cities, plus Zakat estimator.",
       canonicalPath: "/ramadan-2027-countdown-timings",
-      ogTitle: "Ramadan 2027 Countdown & Timings | Toolspace",
+      ogTitle: "Ramadan 2027 Countdown & Timings | OmniTools",
       ogDescription: "Ramadan 2027 countdown, Sehri-Iftar schedule, and Zakat calculator.",
       primaryKeyword: "Ramadan 2027 Countdown",
       secondaryKeywords: ["Ramzan 2027 Sehri Iftar timings", "Ramadan 2027 calendar"],
@@ -5071,11 +5071,11 @@ export const toolsRegistry: ToolDefinition[] = [
       "csv email validator",
     ],
     seo: {
-      title: "Free CSV Email List Verifier & Bounce Checker | Toolspace",
+      title: "Free CSV Email List Verifier & Bounce Checker | OmniTools",
       description:
         "Verify CSV email lists for syntax errors, disposable domains, and live DNS MX mail server records. Export clean active emails and bounced lists separately for free.",
       canonicalPath: "/email-list-verifier",
-      ogTitle: "Free CSV Email List Verifier & Bounce Checker | Toolspace",
+      ogTitle: "Free CSV Email List Verifier & Bounce Checker | OmniTools",
       ogDescription:
         "Upload a CSV or paste emails to verify syntax, disposable domains, and DNS MX mail servers, then export active vs. bounced lists.",
       primaryKeyword: "CSV Email List Verifier",
@@ -5110,7 +5110,7 @@ export const toolsRegistry: ToolDefinition[] = [
     shortDescription:
       "Upload a music clip or record from your microphone to identify the song name, artist, lyrics, and open YouTube or Spotify search links.",
     detailedDescription:
-      "Have an unknown audio clip or song stuck in your head? Upload an MP3, WAV, M4A, or record 15 seconds from your microphone. Toolspace transcribes the vocals/lyrics and identifies the song title, artist, album, and direct listen links.",
+      "Have an unknown audio clip or song stuck in your head? Upload an MP3, WAV, M4A, or record 15 seconds from your microphone. OmniTools transcribes the vocals/lyrics and identifies the song title, artist, album, and direct listen links.",
     icon: "music",
     searchKeywords: [
       "song identifier",
@@ -5128,11 +5128,11 @@ export const toolsRegistry: ToolDefinition[] = [
       "identify song by recording",
     ],
     seo: {
-      title: "Free Song Identifier & Music Finder Online | Toolspace",
+      title: "Free Song Identifier & Music Finder Online | OmniTools",
       description:
         "Identify any song by uploading an audio clip or recording from your mic. Get the song name, artist, heard lyrics, and instant YouTube & Spotify links.",
       canonicalPath: "/song-identifier",
-      ogTitle: "Free Song Identifier & Music Finder Online | Toolspace",
+      ogTitle: "Free Song Identifier & Music Finder Online | OmniTools",
       ogDescription:
         "Upload a music file or record from your microphone to identify the song title, artist, and listen links.",
       primaryKeyword: "Song Identifier",
@@ -5185,11 +5185,11 @@ export const toolsRegistry: ToolDefinition[] = [
       "youtube stats checker",
     ],
     seo: {
-      title: "YouTube Channel Views & Earnings Estimator | Toolspace",
+      title: "YouTube Channel Views & Earnings Estimator | OmniTools",
       description:
         "Check any YouTube channel's live stats, monthly & yearly views, average views per video, and estimated AdSense earnings by @username or channel URL.",
       canonicalPath: "/youtube-channel-analyzer",
-      ogTitle: "YouTube Channel Views & Earnings Estimator | Toolspace",
+      ogTitle: "YouTube Channel Views & Earnings Estimator | OmniTools",
       ogDescription:
         "Enter a YouTube @handle or channel URL to analyze monthly views, yearly views, per-video averages, and estimated earnings.",
       primaryKeyword: "YouTube Channel Analyzer",
@@ -5240,11 +5240,11 @@ export const toolsRegistry: ToolDefinition[] = [
       "short form video analyzer",
     ],
     seo: {
-      title: "Reel Analyzer & Instagram Auto DM Tool | Toolspace",
+      title: "Reel Analyzer & Instagram Auto DM Tool | OmniTools",
       description:
         "Analyze Instagram, TikTok, and Facebook Reels with real metrics, formula-based improvement reports, and official Instagram Private Replies Auto DM.",
       canonicalPath: "/reel-analyzer-auto-dm",
-      ogTitle: "Reel Analyzer & Instagram Auto DM | Toolspace",
+      ogTitle: "Reel Analyzer & Instagram Auto DM | OmniTools",
       ogDescription:
         "Official oEmbed & Creator OAuth Reel Analyzer, Improvement Report, and compliant Instagram Auto DM.",
       primaryKeyword: "Reel Analyzer & Auto DM",
@@ -5295,11 +5295,11 @@ export const toolsRegistry: ToolDefinition[] = [
       "roman urdu prompt generator",
     ],
     seo: {
-      title: "PromptCraft — Free AI Image & Video Prompt Generator | Toolspace",
+      title: "PromptCraft — Free AI Image & Video Prompt Generator | OmniTools",
       description:
         "Generate detailed English AI image & video prompts from English, Urdu, Roman Urdu, or Hindi requests. Includes photo identity preservation, templates, and video shot lists.",
       canonicalPath: "/promptcraft",
-      ogTitle: "PromptCraft — AI Image & Video Prompt Generator | Toolspace",
+      ogTitle: "PromptCraft — AI Image & Video Prompt Generator | OmniTools",
       ogDescription:
         "Convert short Urdu, Hindi, Roman Urdu, or English ideas into structured AI image and video prompts.",
       primaryKeyword: "AI Image & Video Prompt Generator",

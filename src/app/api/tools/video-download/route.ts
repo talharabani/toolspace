@@ -56,7 +56,7 @@ export async function GET(request: Request) {
       redirect: "error",
       signal: AbortSignal.timeout(20_000),
       headers: {
-        "User-Agent": "ToolspaceMediaProxy/1.0",
+        "User-Agent": "OmniToolsMediaProxy/1.0",
       },
     });
 

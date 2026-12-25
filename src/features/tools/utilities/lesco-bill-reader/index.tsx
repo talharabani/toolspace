@@ -143,7 +143,7 @@ export default function LescoBillReaderModule() {
 
   function formatReportText(r: LescoAnalysisReport): string {
     const lines = [
-      "LESCO BILL ANALYSIS REPORT (Toolspace)",
+      "LESCO BILL ANALYSIS REPORT (OmniTools)",
       "======================================",
       `Units Consumed: ${r.summary.unitsConsumed ?? "N/A"}`,
       `Slab Status: ${r.summary.slabStatus}`,

@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 export default function SerpPreviewModule() {
-  const [title, setTitle] = useState("Compress PDF — Reduce PDF File Size Online Free | Toolspace");
+  const [title, setTitle] = useState("Compress PDF — Reduce PDF File Size Online Free | OmniTools");
   const [url, setUrl] = useState("https://toolspace.org/compress-pdf");
   const [description, setDescription] = useState(
     "Compress PDF files locally in your browser with lossless structure optimization or image-quality levels and see exact file size savings."

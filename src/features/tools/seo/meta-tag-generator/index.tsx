@@ -9,12 +9,12 @@ function escAttr(s: string): string {
 }
 
 export default function MetaTagGeneratorModule() {
-  const [title, setTitle] = useState("Toolspace — Free Online Utilities");
+  const [title, setTitle] = useState("OmniTools — Free Online Utilities");
   const [description, setDescription] = useState(
     "Fast, free browser-based PDF, image, converter, calculator, and developer tools with no registration."
   );
   const [keywords, setKeywords] = useState("online tools, pdf converter, image compressor");
-  const [author, setAuthor] = useState("Toolspace");
+  const [author, setAuthor] = useState("OmniTools");
   const [canonical, setCanonical] = useState("https://toolspace.org/");
   const [robots, setRobots] = useState("index, follow");
   const [copied, setCopied] = useState(false);

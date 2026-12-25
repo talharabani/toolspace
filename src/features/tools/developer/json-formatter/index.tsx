@@ -18,7 +18,7 @@ function sortKeysDeep(value: unknown): unknown {
 }
 
 export default function JsonFormatterModule() {
-  const [input, setInput] = useState('{"name":"Toolspace","tools":77,"free":true}');
+  const [input, setInput] = useState('{"name":"OmniTools","tools":77,"free":true}');
   const [output, setOutput] = useState("");
   const [indent, setIndent] = useState<"2" | "4" | "tab">("2");
   const [sortKeys, setSortKeys] = useState(false);

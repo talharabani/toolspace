@@ -13,9 +13,9 @@ export default function SchemaGeneratorModule() {
   const [description, setDescription] = useState(
     "A guide to reducing PDF file size in your browser."
   );
-  const [authorOrOrg, setAuthorOrOrg] = useState("Toolspace");
+  const [authorOrOrg, setAuthorOrOrg] = useState("OmniTools");
   const [faqQ, setFaqQ] = useState("Is this tool free?");
-  const [faqA, setFaqA] = useState("Yes, all core tools on Toolspace are free.");
+  const [faqA, setFaqA] = useState("Yes, all core tools on OmniTools are free.");
   const [copied, setCopied] = useState(false);
 
   const jsonLd = useMemo(() => {
