@@ -321,68 +321,35 @@ export function HomeShowcaseClient({
 
   return (
     <div className="space-y-16">
-      {/* 3D Perspective Coverflow Carousel (Auto-advancing one by one) */}
+      {/* 3D Perspective 3-Card Coverflow Stage (Minimal Poster Style) */}
       {marqueeTools.length > 0 ? (
         <section
-          aria-labelledby="marquee-tools-heading"
-          className="overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-subtle)] py-10 sm:py-12"
+          aria-label="Featured Tools Showcase"
+          className="relative overflow-hidden py-6 sm:py-10"
           onMouseEnter={() => setIsCoverPaused(true)}
           onMouseLeave={() => setIsCoverPaused(false)}
         >
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 px-6 sm:px-8">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-                Featured Tools &amp; Skills
-              </p>
-              <h2
-                id="marquee-tools-heading"
-                className="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
-              >
-                Explore utilities one by one
-              </h2>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                aria-label="Previous tool"
-                onClick={() =>
-                  setCoverIndex(
-                    (prev) => (prev - 1 + marqueeTools.length) % marqueeTools.length
-                  )
-                }
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:bg-[#111111] hover:text-white cursor-pointer"
-              >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next tool"
-                onClick={() =>
-                  setCoverIndex((prev) => (prev + 1) % marqueeTools.length)
-                }
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:bg-[#111111] hover:text-white cursor-pointer"
-              >
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          {/* 3D Perspective Stage */}
           <div
-            className="relative mx-auto flex h-[340px] w-full max-w-4xl items-center justify-center sm:h-[370px]"
-            style={{ perspective: "1200px" }}
+            className="relative mx-auto flex h-[340px] w-full max-w-4xl items-center justify-center sm:h-[390px]"
+            style={{ perspective: "1100px" }}
           >
             {marqueeTools.map((tool, idx) => {
               const offset = getCircularOffset(idx);
               const absOffset = Math.abs(offset);
-              if (absOffset > 2) return null;
+              if (absOffset > 1) return null;
 
               const isCenter = offset === 0;
-              const translateX = offset * 215;
-              const scale = isCenter ? 1 : absOffset === 1 ? 0.85 : 0.7;
-              const rotateY = offset === 0 ? 0 : offset < 0 ? 22 : -22;
-              const zIndex = 30 - absOffset * 10;
-              const opacity = isCenter ? 1 : absOffset === 1 ? 0.92 : 0.45;
+              const translateX = offset * 245;
+              const scale = isCenter ? 1 : 0.84;
+              const rotateY = offset === 0 ? 0 : offset < 0 ? 28 : -28;
+              const zIndex = isCenter ? 30 : 10;
+
+              const cardThemes = [
+                "bg-[#FAF8F5] text-[#111111] border-[#E5E2DC]",
+                "bg-[#111111] text-white border-[#111111]",
+                "bg-[#EBF2F7] text-[#111111] border-[#D6E3EE]",
+              ];
+              const themeClass = cardThemes[idx % cardThemes.length];
 
               return (
                 <div
@@ -390,42 +357,29 @@ export function HomeShowcaseClient({
                   style={{
                     transform: `translateX(${translateX}px) scale(${scale}) rotateY(${rotateY}deg)`,
                     zIndex,
-                    opacity,
                     transformStyle: "preserve-3d",
                   }}
-                  className="absolute w-[230px] sm:w-[260px] transition-all duration-500 ease-out"
+                  className="absolute w-[205px] sm:w-[240px] transition-all duration-500 ease-out"
                 >
                   {isCenter ? (
                     <Link
                       href={`/${tool.slug}`}
                       className="group block text-center"
                     >
-                      <div className="flex h-[265px] sm:h-[295px] flex-col justify-between rounded-2xl border border-[#111111]/15 bg-[var(--bg-surface)] p-5 text-left shadow-xl transition-all duration-200 hover:bg-[#111111] hover:text-white">
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-primary)] group-hover:border-white/20 group-hover:bg-white/10 group-hover:text-white">
-                              <ToolIcon name={tool.icon} className="h-5 w-5" />
-                            </span>
-                            <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] group-hover:bg-white/15 group-hover:text-white/90">
-                              {tool.categoryName}
-                            </span>
-                          </div>
-                          <h3 className="mt-5 text-lg font-bold leading-snug text-[var(--text-primary)] group-hover:text-white">
-                            {tool.name}
-                          </h3>
-                          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] line-clamp-3 group-hover:text-white/75">
-                            {tool.shortDescription}
-                          </p>
+                      <div
+                        className={`relative flex h-[265px] sm:h-[310px] flex-col items-center justify-between rounded-3xl border p-6 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1.5 ${themeClass}`}
+                      >
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] opacity-60">
+                          {tool.categoryName}
+                        </span>
+                        <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-current/15 bg-current/[0.06] shadow-inner transition-transform duration-300 group-hover:scale-110">
+                          <ToolIcon name={tool.icon} className="h-9 w-9" />
                         </div>
-                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] group-hover:text-white">
-                          <span>Open Tool</span>
-                          <ArrowRight
-                            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          />
-                        </div>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider opacity-75 group-hover:opacity-100">
+                          Open Tool →
+                        </span>
                       </div>
-                      <p className="mt-3 text-xs font-semibold text-[var(--text-primary)] truncate">
+                      <p className="mt-3.5 text-xs font-semibold text-[var(--text-primary)] truncate">
                         {tool.name}
                       </p>
                     </Link>
@@ -435,28 +389,20 @@ export function HomeShowcaseClient({
                       onClick={() => setCoverIndex(idx)}
                       className="block w-full text-center cursor-pointer"
                     >
-                      <div className="flex h-[265px] sm:h-[295px] flex-col justify-between rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 text-left shadow-md hover:border-[#111111]">
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-                              <ToolIcon name={tool.icon} className="h-5 w-5" />
-                            </span>
-                            <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                              {tool.categoryName}
-                            </span>
-                          </div>
-                          <h3 className="mt-5 text-lg font-bold leading-snug text-[var(--text-primary)]">
-                            {tool.name}
-                          </h3>
-                          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] line-clamp-3">
-                            {tool.shortDescription}
-                          </p>
+                      <div
+                        className={`relative flex h-[265px] sm:h-[310px] flex-col items-center justify-between rounded-3xl border p-6 shadow-lg opacity-90 transition-opacity hover:opacity-100 ${themeClass}`}
+                      >
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] opacity-60">
+                          {tool.categoryName}
+                        </span>
+                        <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-current/15 bg-current/[0.06]">
+                          <ToolIcon name={tool.icon} className="h-9 w-9" />
                         </div>
-                        <div className="text-xs font-medium text-[var(--text-muted)]">
-                          Click to preview
-                        </div>
+                        <span className="text-[10px] font-medium uppercase tracking-wider opacity-50">
+                          Preview
+                        </span>
                       </div>
-                      <p className="mt-3 text-xs font-medium text-[var(--text-muted)] truncate">
+                      <p className="mt-3.5 text-xs font-medium text-[var(--text-muted)] truncate">
                         {tool.name}
                       </p>
                     </button>
@@ -464,6 +410,32 @@ export function HomeShowcaseClient({
                 </div>
               );
             })}
+          </div>
+
+          {/* Subtle Prev/Next Controls */}
+          <div className="mt-2 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              aria-label="Previous tool"
+              onClick={() =>
+                setCoverIndex(
+                  (prev) => (prev - 1 + marqueeTools.length) % marqueeTools.length
+                )
+              }
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:bg-[#111111] hover:text-white cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next tool"
+              onClick={() =>
+                setCoverIndex((prev) => (prev + 1) % marqueeTools.length)
+              }
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:bg-[#111111] hover:text-white cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
         </section>
       ) : null}
