@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { HomeFaqSection } from "@/components/homepage/HomeFaqSection";
 import {
   HeroAnimatedPreview,
   HomeShowcaseClient,
@@ -271,6 +272,9 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      {/* 7. Frequently Asked Questions */}
+      <HomeFaqSection />
     </div>
   );
 }
