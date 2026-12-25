@@ -112,7 +112,7 @@ export function HeaderClient({
               href="/"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/"
-                  ? "bg-[#e6decb] text-[#1a1816] font-semibold"
+                  ? "bg-[#e6d5b8] text-[#091224] font-semibold"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -122,7 +122,7 @@ export function HeaderClient({
               href="/categories"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/categories" || pathname.startsWith("/tools/")
-                  ? "bg-[#e6decb] text-[#1a1816] font-semibold"
+                  ? "bg-[#e6d5b8] text-[#091224] font-semibold"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -132,7 +132,7 @@ export function HeaderClient({
               href="/tools"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/tools"
-                  ? "bg-[#e6decb] text-[#1a1816] font-semibold"
+                  ? "bg-[#e6d5b8] text-[#091224] font-semibold"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -142,7 +142,7 @@ export function HeaderClient({
               href="/blog"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname.startsWith("/blog")
-                  ? "bg-[#e6decb] text-[#1a1816] font-semibold"
+                  ? "bg-[#e6d5b8] text-[#091224] font-semibold"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -152,7 +152,7 @@ export function HeaderClient({
               href="/about"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/about"
-                  ? "bg-[#e6decb] text-[#1a1816] font-semibold"
+                  ? "bg-[#e6d5b8] text-[#091224] font-semibold"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               }`}
             >

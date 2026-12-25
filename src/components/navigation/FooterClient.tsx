@@ -42,7 +42,7 @@ export function FooterClient({
   }
 
   return (
-    <footer className="mt-auto bg-[#111111] text-white">
+    <footer className="mt-auto border-t border-[#1e3258] bg-[#060d1a] text-white">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr]">
           {/* Brand Summary */}
@@ -144,7 +144,7 @@ export function FooterClient({
                 />
                 <button
                   type="submit"
-                  className="h-9 shrink-0 rounded-md bg-white px-4 text-xs font-semibold text-[#111111] transition-colors hover:bg-white/90 cursor-pointer"
+                  className="h-9 shrink-0 rounded-md bg-[#e6d5b8] px-4 text-xs font-semibold text-[#091224] transition-colors hover:bg-[#d8c29d] cursor-pointer"
                 >
                   Subscribe
                 </button>

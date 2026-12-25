@@ -21,9 +21,9 @@ export function Button({
     "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
   const variants = {
     primary:
-      "border border-[#c6bda8] bg-[#e6decb] text-[#1a1816] hover:bg-[#1a1816] hover:text-[#fdfcf9] hover:border-[#1a1816]",
+      "border border-[#e6d5b8] bg-[#e6d5b8] text-[#091224] hover:bg-[#d8c29d] hover:border-[#d8c29d]",
     secondary:
-      "bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-default)] hover:border-[#c6bda8] hover:bg-[#ebe5d8]",
+      "bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-default)] hover:border-[#e6d5b8] hover:bg-[#e6d5b8] hover:text-[#091224]",
     ghost:
       "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]",
   };

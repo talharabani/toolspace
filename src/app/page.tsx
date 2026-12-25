@@ -144,7 +144,7 @@ export default function HomePage() {
               <Link
                 key={tool.id}
                 href={`/${tool.slug}`}
-                className="rounded-md border border-[#c6bda8] bg-[#e6decb] px-2.5 py-1 font-medium text-[#1a1816] hover:bg-[#d8ccb2] transition-all duration-200"
+                className="rounded-md border border-[#e6d5b8] bg-[#e6d5b8] px-2.5 py-1 font-semibold text-[#091224] hover:bg-[#d8c29d] transition-all duration-200"
               >
                 {tool.name}
               </Link>
@@ -161,14 +161,14 @@ export default function HomePage() {
         marqueeTools={marqueeTools}
       />
 
-      {/* 5. Compact Visual CTA + Open Full Directory (Replaces long 154-tool grid) */}
+      {/* 5. Compact Visual CTA + Open Full Directory */}
       <section
         aria-labelledby="directory-cta-heading"
-        className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white sm:p-10"
+        className="rounded-2xl border border-[#1e3258] bg-[#101d36] p-6 text-white sm:p-10"
       >
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/90">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6d5b8]/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#e6d5b8]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               All-in-One Utility Suite
             </span>
@@ -178,7 +178,7 @@ export default function HomePage() {
             >
               Ready to launch any tool in one click?
             </h2>
-            <p className="text-sm leading-relaxed text-white/75 max-w-xl">
+            <p className="text-sm leading-relaxed text-slate-300 max-w-xl">
               Explore our complete collection of {allPublished.length} free browser
               utilities—from AI background removal and YouTube analytics to PDF
               compression and CSV email verification.
@@ -186,14 +186,14 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/tools"
-                className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-5 py-2.5 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-transparent hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md border border-[#e6d5b8] bg-[#e6d5b8] px-5 py-2.5 text-xs font-semibold text-[#091224] transition-all duration-200 hover:bg-[#d8c29d]"
               >
                 <span>Open Full Directory</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/categories"
-                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#2d487a] bg-[#162747] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:border-[#e6d5b8] hover:bg-[#e6d5b8] hover:text-[#091224]"
               >
                 <span>Browse by Category</span>
               </Link>
@@ -201,29 +201,29 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
-              <Zap className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+            <div className="flex items-center gap-3 rounded-xl border border-[#1e3258] bg-[#091224]/70 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <Zap className="h-5 w-5 shrink-0 text-[#e6d5b8]" aria-hidden="true" />
               <div>
                 <div className="text-xs font-semibold">Instant Execution</div>
-                <div className="text-[11px] text-white/65">
+                <div className="text-[11px] text-slate-300">
                   No sign-up, no queues, no paywalls
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+            <div className="flex items-center gap-3 rounded-xl border border-[#1e3258] bg-[#091224]/70 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-[#e6d5b8]" aria-hidden="true" />
               <div>
                 <div className="text-xs font-semibold">Privacy-First</div>
-                <div className="text-[11px] text-white/65">
+                <div className="text-[11px] text-slate-300">
                   Browser-side processing where possible
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
-              <Layers className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+            <div className="flex items-center gap-3 rounded-xl border border-[#1e3258] bg-[#091224]/70 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <Layers className="h-5 w-5 shrink-0 text-[#e6d5b8]" aria-hidden="true" />
               <div>
                 <div className="text-xs font-semibold">{allPublished.length} Modular Tools</div>
-                <div className="text-[11px] text-white/65">
+                <div className="text-[11px] text-slate-300">
                   Engineered by DevelopSuit
                 </div>
               </div>
@@ -255,15 +255,15 @@ export default function HomePage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:border-[#c6bda8] hover:bg-[#ebe5d8]"
+                className="group rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:border-[#e6d5b8] hover:bg-[#e6d5b8] hover:text-[#091224]"
               >
-                <p className="text-xs font-medium text-[var(--text-muted)]">
+                <p className="text-xs font-medium text-[var(--text-muted)] transition-colors group-hover:text-[#091224]/70">
                   {post.publishedAt}
                 </p>
-                <h3 className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
+                <h3 className="mt-1.5 text-base font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[#091224]">
                   {post.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2 transition-colors group-hover:text-[#091224]/80">
                   {post.excerpt}
                 </p>
               </Link>
