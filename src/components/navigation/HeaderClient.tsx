@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { ChevronDown, Menu, Search, X, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
 import { GlobalSearch } from "@/components/search/GlobalSearch";
@@ -38,6 +38,25 @@ interface HeaderClientProps {
   searchableTools: SearchableToolItem[];
 }
 
+const CATEGORY_MEGA_GROUPS: { title: string; ids: string[] }[] = [
+  { title: "Media & Video", ids: ["video", "audio"] },
+  { title: "Images & Design", ids: ["images", "watermark"] },
+  { title: "PDF & Docs", ids: ["pdf", "documents"] },
+  { title: "AI, Writing & SEO", ids: ["ai", "writing", "text", "seo"] },
+  {
+    title: "Dev & Utilities",
+    ids: [
+      "developer",
+      "calculators",
+      "converters",
+      "currency",
+      "productivity",
+      "educational",
+      "utilities",
+    ],
+  },
+];
+
 export function HeaderClient({
   siteName,
   categories,
@@ -55,6 +74,24 @@ export function HeaderClient({
   );
 
   const navRef = useRef<HTMLDivElement>(null);
+  const hoverCloseTimer = useRef<number | null>(null);
+
+  function openCategoriesMenu() {
+    if (hoverCloseTimer.current !== null) {
+      window.clearTimeout(hoverCloseTimer.current);
+      hoverCloseTimer.current = null;
+    }
+    setOpenMenu("categories");
+  }
+
+  function scheduleCloseCategoriesMenu() {
+    if (hoverCloseTimer.current !== null) {
+      window.clearTimeout(hoverCloseTimer.current);
+    }
+    hoverCloseTimer.current = window.setTimeout(() => {
+      setOpenMenu(null);
+    }, 120);
+  }
 
   useEffect(() => {
     function onDocClick(e: MouseEvent) {
@@ -78,15 +115,14 @@ export function HeaderClient({
   }, []);
 
   useEffect(() => {
-    const shouldLock = openMenu !== null || mobileDrawerOpen;
-    if (shouldLock) {
+    if (mobileDrawerOpen) {
       const prev = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       return () => {
         document.body.style.overflow = prev;
       };
     }
-  }, [openMenu, mobileDrawerOpen]);
+  }, [mobileDrawerOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-xs">
@@ -130,16 +166,108 @@ export function HeaderClient({
             >
               Home
             </Link>
-            <Link
-              href="/categories"
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                pathname === "/categories" || pathname.startsWith("/tools/")
-                  ? "bg-[#111111] text-white font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[#111111] hover:text-white"
-              }`}
+            <div
+              className="relative"
+              onMouseEnter={openCategoriesMenu}
+              onMouseLeave={scheduleCloseCategoriesMenu}
             >
-              {dict.nav.categories}
-            </Link>
+              <button
+                type="button"
+                aria-expanded={openMenu === "categories"}
+                aria-haspopup="true"
+                onClick={() =>
+                  setOpenMenu((prev) =>
+                    prev === "categories" ? null : "categories"
+                  )
+                }
+                className={`inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                  openMenu === "categories" ||
+                  pathname === "/categories" ||
+                  pathname.startsWith("/tools/")
+                    ? "bg-[#111111] text-white font-semibold"
+                    : "text-[var(--text-secondary)] hover:bg-[#111111] hover:text-white"
+                }`}
+              >
+                <span>{dict.nav.categories}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    openMenu === "categories" ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {openMenu === "categories" && (
+                <div
+                  role="region"
+                  aria-label="Tool categories"
+                  className="fixed left-1/2 top-16 z-50 w-[min(94vw,960px)] -translate-x-1/2 pt-2"
+                >
+                  <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 shadow-xl">
+                    <div className="grid grid-cols-5 gap-5">
+                      {CATEGORY_MEGA_GROUPS.map((group) => {
+                        const groupItems = categories.filter((c) =>
+                          group.ids.includes(c.id)
+                        );
+                        if (groupItems.length === 0) return null;
+                        return (
+                          <div key={group.title} className="space-y-2.5">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-2">
+                              {group.title}
+                            </p>
+                            <ul className="space-y-1">
+                              {groupItems.map((cat) => (
+                                <li key={cat.id}>
+                                  <Link
+                                    href={`/tools/${cat.slug}`}
+                                    onClick={() => setOpenMenu(null)}
+                                    className="group flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[#111111] hover:text-white"
+                                  >
+                                    <span className="flex items-center gap-2 min-w-0">
+                                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[#111111] transition-colors group-hover:border-white/20 group-hover:bg-white/10 group-hover:text-white">
+                                        <ToolIcon name={cat.icon} className="h-3.5 w-3.5" />
+                                      </span>
+                                      <span className="truncate">{cat.name}</span>
+                                    </span>
+                                    <span className="text-[10px] text-[var(--text-muted)] group-hover:text-white/70">
+                                      {cat.toolCount}
+                                    </span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between border-t border-[var(--border-default)] pt-4 text-xs">
+                      <span className="text-[var(--text-muted)]">
+                        Organized across {categories.length} active categories
+                      </span>
+                      <div className="flex items-center gap-3">
+                        <Link
+                          href="/categories"
+                          onClick={() => setOpenMenu(null)}
+                          className="inline-flex items-center gap-1 font-semibold text-[var(--text-primary)] hover:underline underline-offset-4"
+                        >
+                          <span>All categories</span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                        <Link
+                          href="/tools"
+                          onClick={() => setOpenMenu(null)}
+                          className="inline-flex items-center gap-1 rounded-md bg-[#111111] px-3 py-1.5 font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+                        >
+                          <span>All tools</span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
             <Link
               href="/tools"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
