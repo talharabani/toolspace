@@ -458,7 +458,7 @@ export function HomeShowcaseClient({
                 <img
                   src={suite.image}
                   alt={suite.alt}
-                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-[50%_72%] transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
               <div className="flex flex-1 flex-col justify-between px-4 pt-3.5 pb-3 space-y-2">
