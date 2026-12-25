@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { HomeFaqSection } from "@/components/homepage/HomeFaqSection";
 import { AnimatedWorkflowSection } from "@/components/homepage/AnimatedWorkflowSection";
+import { TopToolsOrbitSection } from "@/components/homepage/TopToolsOrbitSection";
 import {
   HeroAnimatedPreview,
   HomeShowcaseClient,
@@ -377,6 +378,9 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      {/* 6B. Top Tools Rotating Orbit (Right Above FAQ) */}
+      <TopToolsOrbitSection />
 
       {/* 7. Frequently Asked Questions */}
       <HomeFaqSection />
