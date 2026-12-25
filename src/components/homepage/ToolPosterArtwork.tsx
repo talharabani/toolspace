@@ -206,21 +206,38 @@ function renderPlatformEmblem(id: string, icon: ToolIconName) {
   );
 }
 
+function getPosterBackgroundImage(tool: ToolPosterProps): string {
+  const id = tool.id;
+  if (id.includes("background-remover") || id.includes("unblur") || id.includes("screenshot") || tool.category === "images") {
+    return id.includes("background-remover")
+      ? "/samples/demo-before.jpg"
+      : "/images/showcase/ai-vision.jpg";
+  }
+  if (id.includes("song-identifier") || tool.category === "audio") {
+    return "/images/showcase/audio-wave.jpg";
+  }
+  return "/images/showcase/media-core.jpg";
+}
+
 export function ToolPosterArtwork({ tool }: { tool: ToolPosterProps }) {
   const style = getPosterVisual(tool);
+  const bgImage = getPosterBackgroundImage(tool);
 
   return (
     <div
       className={`relative flex h-full w-full flex-col items-center justify-between overflow-hidden p-5 ${style.bgClass}`}
     >
-      {/* Subtle decorative radial highlight */}
-      <div
+      {/* Real visual background picture with subtle blend */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={bgImage}
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-current opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-luminosity"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-current opacity-[0.05]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/45"
       />
 
       <span className="relative z-10 text-[10px] font-bold uppercase tracking-[0.2em] opacity-75">

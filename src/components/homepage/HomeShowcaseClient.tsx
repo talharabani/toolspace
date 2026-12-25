@@ -630,16 +630,18 @@ export function HomeShowcaseClient({
                   <span className="h-3.5 w-3.5 rounded-full border border-[var(--border-strong)]" />
                   <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
-                {/* Central visual frame */}
-                <div className="flex-1 rounded-lg bg-[#111111] p-5 text-white flex flex-col items-center justify-center min-h-[180px] text-center">
-                  <span className="text-[10px] font-semibold uppercase tracking-widest text-white/60">
-                    Studio Canvas
-                  </span>
-                  <div className="mt-1 text-2xl font-bold tracking-tight">
-                    100% FREE
-                  </div>
-                  <div className="mt-2 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#111111]">
-                    Instant Cutout
+                {/* Central visual frame with real sample photo */}
+                <div className="relative flex-1 overflow-hidden rounded-lg bg-[#0a0a0c] min-h-[190px]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/samples/demo-before.jpg"
+                    alt="Original photo preview inside Image Studio"
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3 text-center">
+                    <span className="inline-block rounded-full bg-white px-3 py-0.5 text-[10px] font-bold text-[#111111]">
+                      Instant Cutout &amp; Edit
+                    </span>
                   </div>
                 </div>
               </div>
@@ -685,14 +687,21 @@ export function HomeShowcaseClient({
             {/* Overlapping Transparent Checkerboard Cutout Badge (Bottom) */}
             <div className="hidden sm:flex items-center gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 shadow-md sm:absolute sm:bottom-1 sm:right-12">
               <div
-                className="h-8 w-8 rounded border border-[var(--border-default)]"
+                className="h-10 w-10 overflow-hidden rounded border border-[var(--border-default)]"
                 style={{
                   backgroundImage:
-                    "linear-gradient(45deg, #e5e5e0 25%, transparent 25%), linear-gradient(-45deg, #e5e5e0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e5e5e0 75%), linear-gradient(-45deg, transparent 75%, #e5e5e0 75%)",
+                    "linear-gradient(45deg, #2a2a32 25%, transparent 25%), linear-gradient(-45deg, #2a2a32 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #2a2a32 75%), linear-gradient(-45deg, transparent 75%, #2a2a32 75%)",
                   backgroundSize: "8px 8px",
                   backgroundPosition: "0 0, 0 4px, 4px -4px, -4px 0",
                 }}
-              />
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/samples/demo-cutout.png"
+                  alt="Transparent cutout preview"
+                  className="h-full w-full object-cover"
+                />
+              </div>
               <div>
                 <div className="text-[11px] font-semibold text-[var(--text-primary)]">
                   Transparent PNG
