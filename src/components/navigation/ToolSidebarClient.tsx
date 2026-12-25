@@ -56,6 +56,9 @@ export function ToolSidebarClient({
   const activeCategoryFromPath = pathname.startsWith("/tools/")
     ? pathname.replace("/tools/", "").split("/")[0]
     : undefined;
+  const isCategoriesRoute =
+    pathname === "/categories" || Boolean(activeCategoryFromPath);
+  const shouldShowSidebar = isCategoriesRoute || Boolean(activeToolEntry);
 
   const [expandedCat, setExpandedCat] = useState<string | null>(
     activeToolEntry?.categoryId ?? activeCategoryFromPath ?? categories[0]?.id ?? null
@@ -96,6 +99,10 @@ export function ToolSidebarClient({
       .map((s) => toolBySlug.get(s)?.tool)
       .filter((t): t is SidebarTool => Boolean(t));
   }, [recentSlugs, toolBySlug]);
+
+  if (!shouldShowSidebar) {
+    return null;
+  }
 
   return (
     <aside

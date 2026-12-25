@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
@@ -40,10 +41,10 @@ interface HeaderClientProps {
 export function HeaderClient({
   siteName,
   categories,
-  popularTools,
   searchableTools,
 }: HeaderClientProps) {
   const { dict } = useLanguage();
+  const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<"categories" | "popular" | null>(
     null
   );
@@ -109,25 +110,51 @@ export function HeaderClient({
           <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
             <Link
               href="/"
-              className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors"
+              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                pathname === "/"
+                  ? "bg-[#111111] text-white"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+              }`}
             >
               Home
             </Link>
             <Link
+              href="/categories"
+              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                pathname === "/categories" || pathname.startsWith("/tools/")
+                  ? "bg-[#111111] text-white"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {dict.nav.categories}
+            </Link>
+            <Link
               href="/tools"
-              className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors"
+              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                pathname === "/tools"
+                  ? "bg-[#111111] text-white"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+              }`}
             >
               {dict.nav.allTools}
             </Link>
             <Link
               href="/blog"
-              className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors"
+              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                pathname.startsWith("/blog")
+                  ? "bg-[#111111] text-white"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+              }`}
             >
               {dict.nav.guides}
             </Link>
             <Link
               href="/about"
-              className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors"
+              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                pathname === "/about"
+                  ? "bg-[#111111] text-white"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+              }`}
             >
               {dict.nav.about}
             </Link>
@@ -197,12 +224,28 @@ export function HeaderClient({
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-4 lg:hidden"
         >
           <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href="/"
+                onClick={() => setMobileDrawerOpen(false)}
+                className="rounded-md border border-[var(--border-default)] px-3 py-2.5 text-center text-sm font-medium text-[var(--text-primary)] hover:bg-[#111111] hover:text-white"
+              >
+                Home
+              </Link>
+              <Link
+                href="/categories"
+                onClick={() => setMobileDrawerOpen(false)}
+                className="rounded-md border border-[var(--border-default)] px-3 py-2.5 text-center text-sm font-medium text-[var(--text-primary)] hover:bg-[#111111] hover:text-white"
+              >
+                {dict.nav.categories}
+              </Link>
+            </div>
             <Link
               href="/tools"
               onClick={() => setMobileDrawerOpen(false)}
-              className="block rounded-md px-3 py-2.5 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+              className="block rounded-md border border-[var(--border-default)] px-3 py-2.5 text-center text-sm font-medium text-[var(--text-primary)] hover:bg-[#111111] hover:text-white"
             >
-              All Tools Directory
+              {dict.nav.allTools}
             </Link>
 
             <div className="border-t border-[var(--border-default)] pt-2">

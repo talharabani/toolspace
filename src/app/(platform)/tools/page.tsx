@@ -38,22 +38,23 @@ export default function AllToolsPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "All Tools" }]} />
 
-      <header className="mb-8 max-w-2xl">
+      <header className="mb-6 max-w-2xl">
         <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-          All Tools Directory
+          All Tools
         </h1>
-        <p className="mt-2 text-base text-[var(--text-secondary)]">
-          Every published utility on {siteConfig.name}, organized by category and
-          free to use without registration.
+        <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">
+          Search across every utility on {siteConfig.name} and launch any tool in
+          one click.
         </p>
       </header>
 
       <ToolsDirectoryClient
         tools={directoryTools}
         categories={directoryCategories}
+        showCategoryFilters={false}
       />
     </div>
   );
