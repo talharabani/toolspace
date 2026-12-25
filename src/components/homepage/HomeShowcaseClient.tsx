@@ -461,7 +461,7 @@ export function HomeShowcaseClient({
                   className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-between p-4 space-y-2.5">
+              <div className="flex flex-1 flex-col justify-between px-4 pt-3.5 pb-3 space-y-2">
                 <div className="space-y-1.5">
                   <span className="inline-block rounded bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] transition-colors group-hover:bg-white/15 group-hover:text-white/90">
                     {suite.badge}
