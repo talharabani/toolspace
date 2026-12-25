@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { HomeFaqSection } from "@/components/homepage/HomeFaqSection";
+import { AnimatedWorkflowSection } from "@/components/homepage/AnimatedWorkflowSection";
 import {
   HeroAnimatedPreview,
   HomeShowcaseClient,
@@ -249,6 +250,9 @@ export default function HomePage() {
         scenarioGroups={scenarioGroups}
         marqueeTools={marqueeTools}
       />
+
+      {/* 4B. Animated 3-Step Workflow Showcase */}
+      <AnimatedWorkflowSection />
 
       {/* 5. Compact Visual CTA + Open Full Directory */}
       <section
