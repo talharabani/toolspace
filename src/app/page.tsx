@@ -1,14 +1,12 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import {
   HeroAnimatedPreview,
   HomeShowcaseClient,
   type ScenarioGroup,
 } from "@/components/homepage/HomeShowcaseClient";
 import { GlobalSearch } from "@/components/search/GlobalSearch";
-import { ToolsDirectoryClient } from "@/components/tools/ToolsDirectoryClient";
 import { getCategoryById } from "@/config/categories.registry";
-import { getActiveCategoryGroups } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { getPopularTools, getPublishedTools } from "@/config/tools.registry";
 import { blogPosts } from "@/content/blog/posts";
@@ -74,7 +72,6 @@ const SCENARIO_DEFINITIONS: Array<{
 export default function HomePage() {
   const searchableTools = getSearchableTools();
   const popularTools = getPopularTools(4);
-  const activeCategories = getActiveCategoryGroups();
   const allPublished = getPublishedTools();
 
   const scenarioGroups: ScenarioGroup[] = SCENARIO_DEFINITIONS.map((def) => {
@@ -97,24 +94,6 @@ export default function HomePage() {
       tools: matching,
     };
   }).filter((g) => g.tools.length > 0);
-
-  const directoryTools = allPublished.map((tool) => ({
-    id: tool.id,
-    name: tool.name,
-    slug: tool.slug,
-    category: tool.category,
-    categoryName: getCategoryById(tool.category)?.name ?? tool.category,
-    shortDescription: tool.shortDescription,
-    icon: tool.icon,
-    searchKeywords: tool.searchKeywords,
-    searchAliases: tool.searchAliases,
-  }));
-
-  const directoryCategories = activeCategories.map((group) => ({
-    id: group.category.id,
-    name: group.category.name,
-    count: group.tools.length,
-  }));
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-16">
@@ -154,7 +133,7 @@ export default function HomePage() {
               <Link
                 key={tool.id}
                 href={`/${tool.slug}`}
-                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 font-medium text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
+                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 font-medium text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-200"
               >
                 {tool.name}
               </Link>
@@ -168,33 +147,75 @@ export default function HomePage() {
       {/* 2, 3, 4: Interactive Scenarios, Feature Spotlights & Persona Tabs */}
       <HomeShowcaseClient scenarioGroups={scenarioGroups} />
 
-      {/* 5. Full Searchable Directory */}
-      <section aria-labelledby="directory-heading" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+      {/* 5. Compact Visual CTA + Open Full Directory (Replaces long 154-tool grid) */}
+      <section
+        aria-labelledby="directory-cta-heading"
+        className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white sm:p-10"
+      >
+        <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="space-y-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/90">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              All-in-One Utility Suite
+            </span>
             <h2
-              id="directory-heading"
-              className="text-2xl font-bold tracking-tight text-[var(--text-primary)]"
+              id="directory-cta-heading"
+              className="text-2xl font-bold tracking-tight sm:text-3xl"
             >
-              Use any tool in one click
+              Ready to launch any tool in one click?
             </h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              Search or filter our complete collection of free online utilities.
+            <p className="text-sm leading-relaxed text-white/75 max-w-xl">
+              Explore our complete collection of {allPublished.length} free browser
+              utilities—from AI background removal and YouTube analytics to PDF
+              compression and CSV email verification.
             </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/tools"
+                className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-5 py-2.5 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-transparent hover:text-white"
+              >
+                <span>Open Full Directory</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/categories"
+                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
+              >
+                <span>Browse by Category</span>
+              </Link>
+            </div>
           </div>
-          <Link
-            href="/tools"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#111111] bg-[#111111] px-4 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
-          >
-            <span>Open Full Directory</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
 
-        <ToolsDirectoryClient
-          tools={directoryTools}
-          categories={directoryCategories}
-        />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
+            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <Zap className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+              <div>
+                <div className="text-xs font-semibold">Instant Execution</div>
+                <div className="text-[11px] text-white/65">
+                  No sign-up, no queues, no paywalls
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+              <div>
+                <div className="text-xs font-semibold">Privacy-First</div>
+                <div className="text-[11px] text-white/65">
+                  Browser-side processing where possible
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <Layers className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+              <div>
+                <div className="text-xs font-semibold">{allPublished.length} Modular Tools</div>
+                <div className="text-[11px] text-white/65">
+                  Engineered by DevelopSuit
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* 6. Educational Guides */}
@@ -220,7 +241,7 @@ export default function HomePage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                className="group rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
               >
                 <p className="text-xs font-medium text-[var(--text-muted)] group-hover:text-white/65">
                   {post.publishedAt}
