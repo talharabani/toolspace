@@ -453,7 +453,7 @@ export function HomeShowcaseClient({
               className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
             >
               {/* Clean full-frame image with zero text overlay so face & artwork stay 100% visible */}
-              <div className="h-48 sm:h-52 w-full overflow-hidden bg-[#0a0a0a]">
+              <div className="h-64 sm:h-72 w-full overflow-hidden bg-[#050505]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={suite.image}
