@@ -36,7 +36,7 @@
   --color-border: var(--border-default);
   --color-border-strong: var(--border-strong);
   --font-sans: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-display-ui), var(--font-sans-ui), system-ui, sans-serif;
+  --font-display: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-mono-ui), ui-monospace, SFMono-Regular, monospace;
 }
 
