@@ -8,11 +8,22 @@ import {
 } from "@/components/homepage/HomeShowcaseClient";
 import { GlobalSearch } from "@/components/search/GlobalSearch";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ToolIcon } from "@/components/ui/ToolIcon";
 import { getCategoryById } from "@/config/categories.registry";
 import { FEATURED_SITELINK_SLUGS, siteConfig } from "@/config/site";
 import { getPublishedTools, getToolBySlug } from "@/config/tools.registry";
 import { blogPosts } from "@/content/blog/posts";
 import { getSearchableTools } from "@/lib/utilities/search";
+
+const POPULAR_PILL_LABELS: Record<string, string> = {
+  "currency-converter": "Currency",
+  "image-background-remover": "Remove BG",
+  "youtube-channel-analyzer": "YouTube",
+  promptcraft: "PromptCraft",
+  "compress-pdf": "PDF",
+  "word-counter": "Word counter",
+  "json-formatter": "JSON",
+};
 
 const SCENARIO_DEFINITIONS: Array<{
   id: string;
@@ -210,17 +221,21 @@ export default function HomePage() {
             />
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-medium text-[var(--text-muted)]">
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-[var(--text-muted)] mr-1">
               Popular tools:
             </span>
             {flagshipTools.map((tool) => (
               <Link
                 key={tool.id}
                 href={`/${tool.slug}`}
-                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 font-semibold text-[var(--text-primary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-200"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-xs transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
               >
-                {tool.name}
+                <ToolIcon
+                  name={tool.icon}
+                  className="h-3.5 w-3.5 text-[var(--text-primary)] transition-colors group-hover:text-white"
+                />
+                <span>{POPULAR_PILL_LABELS[tool.slug] ?? tool.name}</span>
               </Link>
             ))}
           </div>
