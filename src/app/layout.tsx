@@ -61,10 +61,18 @@ export const metadata: Metadata = {
     url: siteConfig.url,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
   verification: siteConfig.gscVerification
     ? { google: siteConfig.gscVerification }
     : undefined,
@@ -75,8 +83,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.organization.name,
+    alternateName: siteConfig.alternateName,
     legalName: siteConfig.organization.legalName,
     url: siteConfig.url,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}${siteConfig.logoPath}`,
+      width: 512,
+      height: 512,
+    },
     contactPoint: {
       "@type": "ContactPoint",
       email: siteConfig.supportEmail,
@@ -88,10 +103,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteConfig.name,
+    alternateName: siteConfig.alternateName,
     url: siteConfig.url,
+    inLanguage: siteConfig.language,
     potentialAction: {
       "@type": "SearchAction",
-      target: `${siteConfig.url}/tools?q={search_term_string}`,
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${siteConfig.url}/tools?q={search_term_string}`,
+      },
       "query-input": "required name=search_term_string",
     },
   };

@@ -7,9 +7,10 @@ import {
   type ScenarioGroup,
 } from "@/components/homepage/HomeShowcaseClient";
 import { GlobalSearch } from "@/components/search/GlobalSearch";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getCategoryById } from "@/config/categories.registry";
-import { siteConfig } from "@/config/site";
-import { getPopularTools, getPublishedTools } from "@/config/tools.registry";
+import { FEATURED_SITELINK_SLUGS, siteConfig } from "@/config/site";
+import { getPublishedTools, getToolBySlug } from "@/config/tools.registry";
 import { blogPosts } from "@/content/blog/posts";
 import { getSearchableTools } from "@/lib/utilities/search";
 
@@ -72,8 +73,36 @@ const SCENARIO_DEFINITIONS: Array<{
 
 export default function HomePage() {
   const searchableTools = getSearchableTools();
-  const popularTools = getPopularTools(4);
   const allPublished = getPublishedTools();
+  const flagshipTools = FEATURED_SITELINK_SLUGS.map((slug) =>
+    getToolBySlug(slug)
+  ).filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+  const sitelinkNavJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${siteConfig.name} Popular Online Tools`,
+    itemListElement: [
+      ...flagshipTools.map((tool, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: tool.name,
+        url: `${siteConfig.url}/${tool.slug}`,
+      })),
+      {
+        "@type": "ListItem",
+        position: flagshipTools.length + 1,
+        name: "All Tools Directory",
+        url: `${siteConfig.url}/tools`,
+      },
+      {
+        "@type": "ListItem",
+        position: flagshipTools.length + 2,
+        name: "Tool Categories",
+        url: `${siteConfig.url}/categories`,
+      },
+    ],
+  };
 
   const marqueeTools = allPublished.map((t) => ({
     id: t.id,
@@ -109,6 +138,7 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-16">
+      <JsonLd data={sitelinkNavJsonLd} />
       {/* 1. Centered High-Impact Hero Section (Top) */}
       <section
         aria-labelledby="hero-heading"
@@ -182,9 +212,9 @@ export default function HomePage() {
 
           <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
             <span className="font-medium text-[var(--text-muted)]">
-              Try now:
+              Popular tools:
             </span>
-            {popularTools.map((tool) => (
+            {flagshipTools.map((tool) => (
               <Link
                 key={tool.id}
                 href={`/${tool.slug}`}

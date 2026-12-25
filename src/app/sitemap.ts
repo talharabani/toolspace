@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getActiveCategoryGroups } from "@/config/navigation";
-import { siteConfig } from "@/config/site";
+import { FEATURED_SITELINK_SLUGS, siteConfig } from "@/config/site";
 import { getPublishedTools } from "@/config/tools.registry";
 import { blogPosts } from "@/content/blog/posts";
 
@@ -80,12 +80,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   );
 
-  // Only published tools
+  // Only published tools (prioritize flagship sitelink tools)
+  const flagshipSet = new Set<string>(FEATURED_SITELINK_SLUGS);
   const toolPages: MetadataRoute.Sitemap = getPublishedTools().map((tool) => ({
     url: `${baseUrl}${tool.seo.canonicalPath}`,
     lastModified: new Date(tool.updatedAt),
     changeFrequency: "weekly",
-    priority: 0.9,
+    priority: flagshipSet.has(tool.slug) ? 0.95 : 0.85,
   }));
 
   const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({

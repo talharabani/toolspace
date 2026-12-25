@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { ToolIcon } from "@/components/ui/ToolIcon";
@@ -40,6 +40,13 @@ export function ToolsDirectoryClient({
     "all"
   );
   const [filterText, setFilterText] = useState("");
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) {
+      setFilterText(q);
+    }
+  }, []);
 
   const filteredTools = useMemo(() => {
     const q = filterText.trim().toLowerCase();

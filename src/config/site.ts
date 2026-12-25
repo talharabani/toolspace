@@ -25,12 +25,22 @@ const resolvedSiteUrl = (
       : "http://localhost:3000")
 ).replace(/\/+$/, "");
 
+export const FEATURED_SITELINK_SLUGS = [
+  "currency-converter",
+  "image-background-remover",
+  "youtube-channel-analyzer",
+  "promptcraft",
+  "compress-pdf",
+] as const;
+
 export const siteConfig = {
   name: "Toolspace",
+  alternateName: "Toolspace by DevelopSuit",
   tagline: "Free, Fast Online Utilities Built for Everyday Work",
   description:
-    "Toolspace offers 140+ free, fast, privacy-conscious online tools—including AI background remover, PDF editor & converters, image tools, invoice & receipt generators, calculators, CSS generators, and developer & SEO utilities with zero login or paywalls.",
+    "Toolspace offers 155+ free, fast, privacy-conscious online tools—including currency converter, AI background remover, YouTube channel analyzer, PromptCraft, PDF editor & converters, image tools, calculators, and developer & SEO utilities with zero login or paywalls.",
   url: resolvedSiteUrl,
+  logoPath: "/brand/logo.svg",
   supportEmail: "support@toolspace.org",
   copyrightEmail: "copyright@toolspace.org",
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
