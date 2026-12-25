@@ -35,12 +35,22 @@ export async function generateMetadata({
       title: tool.seo.ogTitle,
       description: tool.seo.ogDescription,
       url: canonical,
+      siteName: siteConfig.name,
       type: "website",
+      images: [
+        {
+          url: `${siteConfig.url}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: tool.seo.ogTitle,
+        },
+      ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: tool.seo.ogTitle,
       description: tool.seo.ogDescription,
+      images: [`${siteConfig.url}/opengraph-image`],
     },
   };
 }

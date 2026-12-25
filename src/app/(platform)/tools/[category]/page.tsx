@@ -29,11 +29,34 @@ export async function generateMetadata({
     return { title: "Category Not Found" };
   }
 
+  const canonical = `${siteConfig.url}/tools/${category.slug}`;
+
   return {
     title: category.seoTitle,
     description: category.seoDescription,
     alternates: {
-      canonical: `${siteConfig.url}/tools/${category.slug}`,
+      canonical,
+    },
+    openGraph: {
+      type: "website",
+      siteName: siteConfig.name,
+      title: category.seoTitle,
+      description: category.seoDescription,
+      url: canonical,
+      images: [
+        {
+          url: `${siteConfig.url}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: category.seoTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: category.seoTitle,
+      description: category.seoDescription,
+      images: [`${siteConfig.url}/opengraph-image`],
     },
   };
 }
