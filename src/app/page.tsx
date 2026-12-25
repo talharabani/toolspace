@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { HomeFaqSection } from "@/components/homepage/HomeFaqSection";
 import {
+  HeroAnimatedPreview,
   HomeShowcaseClient,
   type ScenarioGroup,
 } from "@/components/homepage/HomeShowcaseClient";
@@ -108,10 +109,10 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-16">
-      {/* 1. Centered High-Impact Hero Section */}
+      {/* 1. Centered High-Impact Hero Section (Top) */}
       <section
         aria-labelledby="hero-heading"
-        className="mx-auto max-w-3xl py-6 text-center sm:py-10"
+        className="mx-auto max-w-3xl pt-4 pb-2 text-center sm:pt-8"
       >
         <div className="inline-flex items-center gap-2 rounded-full border border-[#1e3258] bg-[#101d36] px-3.5 py-1 text-xs font-semibold text-[#60a5fa]">
           <span>{allPublished.length} Free Browser Tools</span>
@@ -152,29 +153,50 @@ export default function HomePage() {
         <p className="mt-4 text-xs text-[var(--text-muted)]">
           No sign-up &middot; No credit card &middot; 100% Free
         </p>
+      </section>
 
-        <div className="mx-auto mt-7 max-w-xl text-left">
-          <GlobalSearch
-            items={searchableTools}
-            size="hero"
-            placeholder="Search any tool (e.g. YouTube analyzer, song finder, email verifier, PDF)..."
-          />
+      {/* 1B. Split Search & Animated Tool Preview Section */}
+      <section
+        aria-label="Search tools and live preview"
+        className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]"
+      >
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+            {siteConfig.name} &bull; Instant Search
+          </p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            Find the exact tool you need in seconds
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            {siteConfig.description} Search across {allPublished.length} free
+            utilities or jump straight into a popular tool.
+          </p>
+
+          <div className="mt-5">
+            <GlobalSearch
+              items={searchableTools}
+              size="hero"
+              placeholder="Search any tool (e.g. YouTube analyzer, song finder, email verifier, PDF)..."
+            />
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-medium text-[var(--text-muted)]">
+              Try now:
+            </span>
+            {popularTools.map((tool) => (
+              <Link
+                key={tool.id}
+                href={`/${tool.slug}`}
+                className="rounded-md border border-white/20 bg-[#060608] px-2.5 py-1 font-semibold text-white hover:bg-[#1a1a20] hover:border-white/40 transition-all duration-200"
+              >
+                {tool.name}
+              </Link>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
-          <span className="font-medium text-[var(--text-muted)]">
-            Try now:
-          </span>
-          {popularTools.map((tool) => (
-            <Link
-              key={tool.id}
-              href={`/${tool.slug}`}
-              className="rounded-md border border-white/20 bg-[#060608] px-2.5 py-1 font-semibold text-white hover:bg-[#1a1a20] hover:border-white/40 transition-all duration-200"
-            >
-              {tool.name}
-            </Link>
-          ))}
-        </div>
+        <HeroAnimatedPreview />
       </section>
 
       {/* 2, 3, 4: Horizontal Marquee, Visual Suites, Scenarios & Persona Tabs */}
