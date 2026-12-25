@@ -114,10 +114,10 @@ export default function HomePage() {
         aria-labelledby="hero-heading"
         className="mx-auto max-w-3xl pt-4 pb-2 text-center sm:pt-8"
       >
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#1e3258] bg-[#101d36] px-3.5 py-1 text-xs font-semibold text-[#60a5fa]">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-1 text-xs font-semibold text-[var(--text-primary)]">
           <span>{allPublished.length} Free Browser Tools</span>
-          <span className="text-white/40">&bull;</span>
-          <span className="text-slate-200">Built by DevelopSuit</span>
+          <span className="text-[var(--text-muted)]">&bull;</span>
+          <span className="text-[var(--text-secondary)]">Built by DevelopSuit</span>
         </div>
 
         <h1
@@ -125,7 +125,7 @@ export default function HomePage() {
           className="mt-5 text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[54px] lg:leading-[1.08]"
         >
           Use everyday online tools{" "}
-          <span className="block text-[#60a5fa]">faster than ever before</span>
+          <span className="block text-[#555552]">faster than ever before</span>
         </h1>
 
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
@@ -137,14 +137,14 @@ export default function HomePage() {
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/tools"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#060608] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#111111] bg-[#111111] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#2a2a2a]"
           >
             <span>Start for free</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             href="/categories"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#060608] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
+            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
           >
             <span>Browse categories</span>
           </Link>
@@ -188,7 +188,7 @@ export default function HomePage() {
               <Link
                 key={tool.id}
                 href={`/${tool.slug}`}
-                className="rounded-md border border-white/20 bg-[#060608] px-2.5 py-1 font-semibold text-white hover:bg-[#1a1a20] hover:border-white/40 transition-all duration-200"
+                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 font-semibold text-[var(--text-primary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-200"
               >
                 {tool.name}
               </Link>
@@ -208,11 +208,11 @@ export default function HomePage() {
       {/* 5. Compact Visual CTA + Open Full Directory */}
       <section
         aria-labelledby="directory-cta-heading"
-        className="rounded-2xl border border-[#1e3258] bg-[#101d36] p-6 text-white sm:p-10"
+        className="rounded-2xl border border-[#222222] bg-[#0e0e0e] p-6 text-white sm:p-10"
       >
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#60a5fa]/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#60a5fa]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               All-in-One Utility Suite
             </span>
@@ -222,7 +222,7 @@ export default function HomePage() {
             >
               Ready to launch any tool in one click?
             </h2>
-            <p className="text-sm leading-relaxed text-slate-300 max-w-xl">
+            <p className="text-sm leading-relaxed text-white/75 max-w-xl">
               Explore our complete collection of {allPublished.length} free browser
               utilities—from AI background removal and YouTube analytics to PDF
               compression and CSV email verification.
@@ -230,14 +230,14 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/tools"
-                className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-[#060608] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
+                className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-5 py-2.5 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-[#e5e5e2]"
               >
                 <span>Open Full Directory</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/categories"
-                className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-[#060608] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
+                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-transparent px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
               >
                 <span>Browse by Category</span>
               </Link>
@@ -245,29 +245,29 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            <div className="flex items-center gap-3 rounded-xl border border-[#1e3258] bg-[#091224]/70 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
-              <Zap className="h-5 w-5 shrink-0 text-[#60a5fa]" aria-hidden="true" />
+            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <Zap className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
               <div>
                 <div className="text-xs font-semibold">Instant Execution</div>
-                <div className="text-[11px] text-slate-300">
+                <div className="text-[11px] text-white/65">
                   No sign-up, no queues, no paywalls
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-xl border border-[#1e3258] bg-[#091224]/70 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-[#60a5fa]" aria-hidden="true" />
+            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
               <div>
                 <div className="text-xs font-semibold">Privacy-First</div>
-                <div className="text-[11px] text-slate-300">
+                <div className="text-[11px] text-white/65">
                   Browser-side processing where possible
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-xl border border-[#1e3258] bg-[#091224]/70 p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
-              <Layers className="h-5 w-5 shrink-0 text-[#60a5fa]" aria-hidden="true" />
+            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <Layers className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
               <div>
                 <div className="text-xs font-semibold">{allPublished.length} Modular Tools</div>
-                <div className="text-[11px] text-slate-300">
+                <div className="text-[11px] text-white/65">
                   Engineered by DevelopSuit
                 </div>
               </div>
@@ -299,15 +299,15 @@ export default function HomePage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:border-[#60a5fa] hover:bg-[#162747]"
+                className="group rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:border-[#111111] hover:bg-[#111111]"
               >
-                <p className="text-xs font-medium text-[var(--text-muted)]">
+                <p className="text-xs font-medium text-[var(--text-muted)] group-hover:text-white/65">
                   {post.publishedAt}
                 </p>
-                <h3 className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
+                <h3 className="mt-1.5 text-base font-semibold text-[var(--text-primary)] group-hover:text-white">
                   {post.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2 group-hover:text-white/75">
                   {post.excerpt}
                 </p>
               </Link>

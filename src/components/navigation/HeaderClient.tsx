@@ -112,8 +112,8 @@ export function HeaderClient({
               href="/"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/"
-                  ? "border border-white/20 bg-[#060608] text-white font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[#060608] hover:text-white"
+                  ? "bg-[#111111] text-white font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#111111] hover:text-white"
               }`}
             >
               Home
@@ -122,8 +122,8 @@ export function HeaderClient({
               href="/categories"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/categories" || pathname.startsWith("/tools/")
-                  ? "border border-white/20 bg-[#060608] text-white font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[#060608] hover:text-white"
+                  ? "bg-[#111111] text-white font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#111111] hover:text-white"
               }`}
             >
               {dict.nav.categories}
@@ -132,8 +132,8 @@ export function HeaderClient({
               href="/tools"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/tools"
-                  ? "border border-white/20 bg-[#060608] text-white font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[#060608] hover:text-white"
+                  ? "bg-[#111111] text-white font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#111111] hover:text-white"
               }`}
             >
               {dict.nav.allTools}
@@ -142,8 +142,8 @@ export function HeaderClient({
               href="/blog"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname.startsWith("/blog")
-                  ? "border border-white/20 bg-[#060608] text-white font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[#060608] hover:text-white"
+                  ? "bg-[#111111] text-white font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#111111] hover:text-white"
               }`}
             >
               {dict.nav.guides}
@@ -152,8 +152,8 @@ export function HeaderClient({
               href="/about"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/about"
-                  ? "border border-white/20 bg-[#060608] text-white font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[#060608] hover:text-white"
+                  ? "bg-[#111111] text-white font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#111111] hover:text-white"
               }`}
             >
               {dict.nav.about}

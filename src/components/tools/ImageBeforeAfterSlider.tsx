@@ -255,7 +255,7 @@ export function ImageBeforeAfterSlider({
           className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-sm"
           style={{ left: `${position}%` }}
         >
-          <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#52664D] text-white shadow-md">
+          <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#111111] text-white shadow-md">
             <MoveHorizontal className="h-4 w-4" aria-hidden="true" />
           </div>
         </div>

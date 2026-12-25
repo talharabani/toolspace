@@ -64,8 +64,8 @@ export function HomeFaqSection() {
               key={item.q}
               className={`rounded-xl border transition-colors duration-200 ${
                 isOpen
-                  ? "border-[#60a5fa] bg-[#162747]"
-                  : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[#60a5fa]"
+                  ? "border-[#111111] bg-[var(--bg-surface)]"
+                  : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[#111111]"
               }`}
             >
               <button
@@ -77,7 +77,7 @@ export function HomeFaqSection() {
                 <span className="text-sm font-semibold text-[var(--text-primary)]">
                   {item.q}
                 </span>
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/15 bg-[#060608] text-white">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#111111] text-white">
                   {isOpen ? (
                     <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                   ) : (

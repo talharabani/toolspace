@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #091224;
-  --bg-surface: #101d36;
-  --bg-subtle: #162747;
-  --bg-accent-soft: #1d3258;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --accent-primary: #60a5fa;
-  --accent-hover: #3b82f6;
+  --bg-canvas: #f3f3f0;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaeae6;
+  --bg-accent-soft: #e2e2dd;
+  --text-primary: #111111;
+  --text-secondary: #4a4a47;
+  --text-muted: #767672;
+  --accent-primary: #111111;
+  --accent-hover: #2a2a2a;
   --accent-contrast: #ffffff;
-  --border-default: #1e3258;
-  --border-strong: #2d487a;
-  --status-success: #2f6b43;
-  --status-success-bg: #edf5ef;
-  --status-warning: #8a6116;
-  --status-warning-bg: #fbf6ea;
-  --status-error: #9e2a2b;
-  --status-error-bg: #fdf1f1;
-  --status-info: #355c7d;
-  --status-info-bg: #eff4f8;
+  --border-default: #dfdfd9;
+  --border-strong: #c2c2bc;
+  --status-success: #166534;
+  --status-success-bg: #f0fdf4;
+  --status-warning: #854d0e;
+  --status-warning-bg: #fefce8;
+  --status-error: #991b1b;
+  --status-error-bg: #fef2f2;
+  --status-info: #111111;
+  --status-info-bg: #eaeae6;
 }
 
 @theme inline {

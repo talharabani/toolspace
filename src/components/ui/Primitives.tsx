@@ -21,11 +21,11 @@ export function Button({
     "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
   const variants = {
     primary:
-      "border border-white/20 bg-[#060608] text-white hover:bg-[#1a1a20] hover:border-white/40",
+      "border border-[#111111] bg-[#111111] text-white hover:bg-[#2a2a2a] hover:border-[#2a2a2a]",
     secondary:
-      "border border-white/15 bg-[#0a0a0d] text-white hover:bg-[#1a1a20] hover:border-white/35",
+      "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[#111111] hover:text-white hover:border-[#111111]",
     ghost:
-      "bg-transparent text-[var(--text-secondary)] hover:text-white hover:bg-[#0a0a0d]",
+      "bg-transparent text-[var(--text-secondary)] hover:text-[#111111] hover:bg-[var(--bg-subtle)]",
   };
   const sizes = {
     sm: "h-9 px-3 text-sm",
