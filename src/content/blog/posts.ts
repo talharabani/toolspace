@@ -104,6 +104,90 @@ export const blogPosts: BlogPost[] = [
       "image-compressor",
     ],
   },
+  {
+    slug: "how-to-estimate-youtube-channel-views-and-adsense-earnings",
+    title: "How to Estimate YouTube Channel Views, RPM, and AdSense Earnings",
+    excerpt:
+      "Learn how monthly views, yearly projections, per-video averages, and niche RPM rates determine a YouTube channel's estimated AdSense income.",
+    publishedAt: "2026-12-24",
+    updatedAt: "2026-12-24",
+    readTime: "5 min read",
+    sections: [
+      {
+        heading: "Understanding public YouTube channel metrics",
+        paragraphs: [
+          "Every public YouTube channel exposes lifetime views, total video count, subscriber count, and recent video view counts. Dividing lifetime views by total uploads gives the overall per-video average, while tracking the latest 15 uploads reveals current momentum.",
+        ],
+      },
+      {
+        heading: "Why RPM varies by niche and country",
+        paragraphs: [
+          "YouTube RPM (Revenue Per Mille, or earnings per 1,000 views) depends heavily on viewer geography and advertiser demand. General entertainment channels in South Asia typically average $0.50-$1.50 RPM, whereas finance, SaaS, and US/UK tech channels can earn $4.00-$15.00+ RPM.",
+        ],
+      },
+    ],
+    relatedToolSlugs: [
+      "youtube-channel-analyzer",
+      "youtube-video-downloader",
+      "video-noise-cancellation",
+    ],
+  },
+  {
+    slug: "how-to-identify-unknown-songs-from-audio-clips",
+    title: "How to Identify Unknown Songs from an Audio Clip or Mic Recording",
+    excerpt:
+      "Find the title, artist, and streaming links of an unknown song saved as an MP3, voice note, or playing nearby.",
+    publishedAt: "2026-12-24",
+    updatedAt: "2026-12-24",
+    readTime: "3 min read",
+    sections: [
+      {
+        heading: "Matching vocals and lyrics across languages",
+        paragraphs: [
+          "When you have an unnamed MP3 or WhatsApp audio clip, transcribing the sung lyrics and matching them against known tracks is one of the fastest ways to uncover the song title and artist—even for Urdu, Hindi, Arabic, Spanish, or English songs.",
+        ],
+      },
+      {
+        heading: "Tips for cleaner recognition",
+        paragraphs: [
+          "Record or upload a 10-15 second section with clear vocals (such as the chorus) and add a short hint like the language or era if the background music is loud.",
+        ],
+      },
+    ],
+    relatedToolSlugs: [
+      "song-identifier",
+      "speech-to-text",
+      "video-noise-cancellation",
+    ],
+  },
+  {
+    slug: "how-to-clean-csv-email-lists-and-reduce-bounces",
+    title: "How to Clean CSV Email Lists and Prevent Campaign Bounces",
+    excerpt:
+      "Verify email syntax, catch typos like gmial.com, filter disposable domains, and check live DNS MX mail servers before sending.",
+    publishedAt: "2026-12-24",
+    updatedAt: "2026-12-24",
+    readTime: "4 min read",
+    sections: [
+      {
+        heading: "Why email bounce rates hurt sender reputation",
+        paragraphs: [
+          "Sending campaigns to misspelled domains, throwaway addresses, or domains without active MX mail servers triggers hard bounces and damages your domain's deliverability.",
+        ],
+      },
+      {
+        heading: "Separating active and bounced addresses",
+        paragraphs: [
+          "Upload your CSV list to check syntax, disposable domains, and live DNS MX records, then export separate Active and Inactive/Bounced CSV files so your mailing list stays clean.",
+        ],
+      },
+    ],
+    relatedToolSlugs: [
+      "email-list-verifier",
+      "csv-formatter-validator",
+      "remove-duplicate-lines",
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

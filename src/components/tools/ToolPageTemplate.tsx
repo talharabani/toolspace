@@ -138,9 +138,9 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
           </section>
         )}
 
-        {/* 9. Tool Features */}
+        {/* 9. Tool Features (hidden on mobile, shown on laptop/desktop) */}
         {content.features.length > 0 && (
-          <section aria-labelledby="features-heading">
+          <section aria-labelledby="features-heading" className="hidden lg:block">
             <h2
               id="features-heading"
               className="text-xl font-semibold text-[var(--text-primary)]"
@@ -182,9 +182,9 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
           </section>
         )}
 
-        {/* 11. Limitations and Important Information */}
+        {/* 11. Limitations and Important Information (hidden on mobile, shown on laptop/desktop) */}
         {(content.limitations.length > 0 || content.complianceNotice) && (
-          <section aria-labelledby="limitations-heading" className="space-y-4">
+          <section aria-labelledby="limitations-heading" className="hidden lg:block space-y-4">
             <h2
               id="limitations-heading"
               className="text-xl font-semibold text-[var(--text-primary)]"
