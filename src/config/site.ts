@@ -1,5 +1,7 @@
 export const RESERVED_ROUTES = new Set<string>([
   "tools",
+  "categories",
+  "resources",
   "blog",
   "about",
   "contact",

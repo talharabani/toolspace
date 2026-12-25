@@ -279,6 +279,16 @@ export function HeaderClient({
               {dict.nav.allTools}
             </Link>
             <Link
+              href="/resources"
+              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                pathname.startsWith("/resources")
+                  ? "bg-[#f1f1ef] text-[#111111] font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#f1f1ef] hover:text-[#111111]"
+              }`}
+            >
+              Resources
+            </Link>
+            <Link
               href="/blog"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname.startsWith("/blog")
@@ -439,6 +449,13 @@ export function HeaderClient({
             </div>
 
             <div className="border-t border-[var(--border-default)] pt-2 space-y-1">
+              <Link
+                href="/resources"
+                onClick={() => setMobileDrawerOpen(false)}
+                className="block rounded-md px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+              >
+                Resources
+              </Link>
               <Link
                 href="/blog"
                 onClick={() => setMobileDrawerOpen(false)}

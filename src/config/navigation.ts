@@ -24,6 +24,7 @@ export function getNavigationData() {
   return {
     primaryLinks: [
       { label: "All Tools", href: "/tools" },
+      { label: "Resources", href: "/resources" },
       { label: "Guides", href: "/blog" },
       { label: "About", href: "/about" },
     ],
@@ -32,6 +33,7 @@ export function getNavigationData() {
     footerInfoLinks: [
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
+      { label: "Resources", href: "/resources" },
       { label: "Guides & Blog", href: "/blog" },
     ],
     footerLegalLinks: [

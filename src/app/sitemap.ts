@@ -3,6 +3,7 @@ import { getActiveCategoryGroups } from "@/config/navigation";
 import { FEATURED_SITELINK_SLUGS, siteConfig } from "@/config/site";
 import { getPublishedTools } from "@/config/tools.registry";
 import { blogPosts } from "@/content/blog/posts";
+import { resourceEntries } from "@/content/resources/entries";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
@@ -17,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/tools`,
       lastModified: new Date("2026-12-22"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/resources`,
+      lastModified: new Date("2026-12-25"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -96,5 +103,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...categoryPages, ...toolPages, ...blogEntries];
+  const resourcePages: MetadataRoute.Sitemap = resourceEntries.map((entry) => ({
+    url: `${baseUrl}/resources/${entry.slug}`,
+    lastModified: new Date(entry.updatedAt),
+    changeFrequency: "weekly",
+    priority: 0.75,
+  }));
+
+  return [...staticPages, ...categoryPages, ...toolPages, ...blogEntries, ...resourcePages];
 }
