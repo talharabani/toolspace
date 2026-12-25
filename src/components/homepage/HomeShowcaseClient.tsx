@@ -20,7 +20,8 @@ import {
   Video,
 } from "lucide-react";
 import { ToolIcon } from "@/components/ui/ToolIcon";
-import type { ToolIconName } from "@/types/tools";
+import { ToolPosterArtwork } from "@/components/homepage/ToolPosterArtwork";
+import type { CategoryId, ToolIconName } from "@/types/tools";
 
 export interface ShowcaseToolItem {
   id: string;
@@ -28,6 +29,7 @@ export interface ShowcaseToolItem {
   slug: string;
   shortDescription: string;
   icon: ToolIconName;
+  category: CategoryId;
   categoryName: string;
 }
 
@@ -344,13 +346,6 @@ export function HomeShowcaseClient({
               const rotateY = offset === 0 ? 0 : offset < 0 ? 28 : -28;
               const zIndex = isCenter ? 30 : 10;
 
-              const cardThemes = [
-                "bg-[#FAF8F5] text-[#111111] border-[#E5E2DC]",
-                "bg-[#111111] text-white border-[#111111]",
-                "bg-[#EBF2F7] text-[#111111] border-[#D6E3EE]",
-              ];
-              const themeClass = cardThemes[idx % cardThemes.length];
-
               return (
                 <div
                   key={tool.id}
@@ -366,18 +361,8 @@ export function HomeShowcaseClient({
                       href={`/${tool.slug}`}
                       className="group block text-center"
                     >
-                      <div
-                        className={`relative flex h-[265px] sm:h-[310px] flex-col items-center justify-between rounded-3xl border p-6 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1.5 ${themeClass}`}
-                      >
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] opacity-60">
-                          {tool.categoryName}
-                        </span>
-                        <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-current/15 bg-current/[0.06] shadow-inner transition-transform duration-300 group-hover:scale-110">
-                          <ToolIcon name={tool.icon} className="h-9 w-9" />
-                        </div>
-                        <span className="text-[11px] font-semibold uppercase tracking-wider opacity-75 group-hover:opacity-100">
-                          Open Tool →
-                        </span>
+                      <div className="h-[265px] sm:h-[310px] overflow-hidden rounded-3xl border border-black/10 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1.5">
+                        <ToolPosterArtwork tool={tool} />
                       </div>
                       <p className="mt-3.5 text-xs font-semibold text-[var(--text-primary)] truncate">
                         {tool.name}
@@ -389,18 +374,8 @@ export function HomeShowcaseClient({
                       onClick={() => setCoverIndex(idx)}
                       className="block w-full text-center cursor-pointer"
                     >
-                      <div
-                        className={`relative flex h-[265px] sm:h-[310px] flex-col items-center justify-between rounded-3xl border p-6 shadow-lg opacity-90 transition-opacity hover:opacity-100 ${themeClass}`}
-                      >
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] opacity-60">
-                          {tool.categoryName}
-                        </span>
-                        <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-current/15 bg-current/[0.06]">
-                          <ToolIcon name={tool.icon} className="h-9 w-9" />
-                        </div>
-                        <span className="text-[10px] font-medium uppercase tracking-wider opacity-50">
-                          Preview
-                        </span>
+                      <div className="h-[265px] sm:h-[310px] overflow-hidden rounded-3xl border border-black/10 shadow-lg opacity-90 transition-opacity hover:opacity-100">
+                        <ToolPosterArtwork tool={tool} />
                       </div>
                       <p className="mt-3.5 text-xs font-medium text-[var(--text-muted)] truncate">
                         {tool.name}
@@ -412,7 +387,7 @@ export function HomeShowcaseClient({
             })}
           </div>
 
-          {/* Subtle Prev/Next Controls */}
+          {/* Subtle Prev/Next Controls + Counter */}
           <div className="mt-2 flex items-center justify-center gap-3">
             <button
               type="button"
@@ -426,6 +401,9 @@ export function HomeShowcaseClient({
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
+            <span className="text-xs font-medium text-[var(--text-muted)] tabular-nums">
+              {coverIndex + 1} / {marqueeTools.length}
+            </span>
             <button
               type="button"
               aria-label="Next tool"

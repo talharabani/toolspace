@@ -74,12 +74,13 @@ export default function HomePage() {
   const popularTools = getPopularTools(4);
   const allPublished = getPublishedTools();
 
-  const marqueeTools = allPublished.slice(0, 14).map((t) => ({
+  const marqueeTools = allPublished.map((t) => ({
     id: t.id,
     name: t.name,
     slug: t.slug,
     shortDescription: t.shortDescription,
     icon: t.icon,
+    category: t.category,
     categoryName: getCategoryById(t.category)?.name ?? t.category,
   }));
 
@@ -93,6 +94,7 @@ export default function HomePage() {
         slug: t.slug,
         shortDescription: t.shortDescription,
         icon: t.icon,
+        category: t.category,
         categoryName: getCategoryById(t.category)?.name ?? t.category,
       }));
     return {
