@@ -1,0 +1,596 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Briefcase,
+  Check,
+  Code2,
+  FileText,
+  GraduationCap,
+  Image as ImageIcon,
+  Megaphone,
+  Music,
+  Palette,
+  Sparkles,
+  UserCheck,
+  Video,
+} from "lucide-react";
+import { ToolIcon } from "@/components/ui/ToolIcon";
+import type { ToolIconName } from "@/types/tools";
+
+export interface ShowcaseToolItem {
+  id: string;
+  name: string;
+  slug: string;
+  shortDescription: string;
+  icon: ToolIconName;
+  categoryName: string;
+}
+
+export interface ScenarioGroup {
+  id: string;
+  label: string;
+  categorySlug: string;
+  description: string;
+  tools: ShowcaseToolItem[];
+}
+
+interface HomeShowcaseClientProps {
+  scenarioGroups: ScenarioGroup[];
+}
+
+const HERO_SLIDES = [
+  {
+    badge: "Image Studio",
+    title: "AI Background Remover",
+    subtitle: "Isolate subjects with clean transparent cutouts directly in your browser.",
+    href: "/image-background-remover",
+    cta: "Use Background Remover",
+    stats: ["100% Browser-Side", "PNG Transparent", "No Sign-Up"],
+  },
+  {
+    badge: "Creator Analytics",
+    title: "YouTube Channel Analyzer",
+    subtitle: "Check monthly views, yearly projections, per-video averages & RPM earnings.",
+    href: "/youtube-channel-analyzer",
+    cta: "Analyze YouTube Channel",
+    stats: ["Live Channel Stats", "RPM Presets", "Recent 15 Videos"],
+  },
+  {
+    badge: "Audio Recognition",
+    title: "Song Identifier & Finder",
+    subtitle: "Upload an MP3 or record 15s from your mic to find the song name & artist.",
+    href: "/song-identifier",
+    cta: "Identify a Song",
+    stats: ["MP3 / WAV / Mic", "Lyrics + AI Match", "YouTube & Spotify"],
+  },
+  {
+    badge: "Email & CSV",
+    title: "CSV Email List Verifier",
+    subtitle: "Check syntax, disposable domains & live DNS MX records, then export split CSVs.",
+    href: "/email-list-verifier",
+    cta: "Verify Email List",
+    stats: ["Live DNS MX", "Active vs Bounced", "Instant CSV Export"],
+  },
+];
+
+const PERSONAS = [
+  {
+    id: "creators",
+    label: "Creators & YouTubers",
+    icon: Video,
+    title: "Creators & Video Producers",
+    description:
+      "Research YouTube channel monthly views and AdSense RPM estimates, remove background noise from videos, identify music tracks, and export thumbnails or clips cleanly.",
+    href: "/youtube-channel-analyzer",
+    cta: "Open YouTube Analyzer",
+    tools: [
+      { name: "YouTube Channel Analyzer", href: "/youtube-channel-analyzer" },
+      { name: "Song Identifier", href: "/song-identifier" },
+      { name: "Video Noise Cancellation", href: "/video-noise-cancellation" },
+    ],
+  },
+  {
+    id: "designers",
+    label: "Designers & Editors",
+    icon: Palette,
+    title: "Designers & Visual Editors",
+    description:
+      "Remove image backgrounds in one click, unblur photos, crop or resize assets for social platforms, convert HEIC/WebP/SVG, and edit screenshots visually.",
+    href: "/image-background-remover",
+    cta: "Open Background Remover",
+    tools: [
+      { name: "AI Background Remover", href: "/image-background-remover" },
+      { name: "Unblur & Sharpen Image", href: "/unblur-image" },
+      { name: "Screenshot Editor", href: "/screenshot-editor" },
+    ],
+  },
+  {
+    id: "marketers",
+    label: "Marketers & SEO",
+    icon: Megaphone,
+    title: "Marketers & SEO Specialists",
+    description:
+      "Clean CSV email lists to reduce bounce rates, inspect HTTP redirect chains, generate schema markup, preview Google SERPs, and write cleaner copy.",
+    href: "/email-list-verifier",
+    cta: "Open Email Verifier",
+    tools: [
+      { name: "CSV Email List Verifier", href: "/email-list-verifier" },
+      { name: "Redirect Checker", href: "/redirect-checker" },
+      { name: "Schema Generator", href: "/schema-generator" },
+    ],
+  },
+  {
+    id: "developers",
+    label: "Developers",
+    icon: Code2,
+    title: "Web & Software Developers",
+    description:
+      "Format and validate JSON, test regular expressions safely, generate CSS Grid/Flexbox/Gradients, encode Base64, and convert timestamps in seconds.",
+    href: "/json-formatter",
+    cta: "Open JSON Formatter",
+    tools: [
+      { name: "JSON Formatter", href: "/json-formatter" },
+      { name: "Regex Tester", href: "/regex-tester" },
+      { name: "CSS Grid Generator", href: "/css-grid-generator" },
+    ],
+  },
+  {
+    id: "students",
+    label: "Students & Educators",
+    icon: GraduationCap,
+    title: "Students & Researchers",
+    description:
+      "Merge and compress PDFs, convert Word or Excel files to PDF, calculate GPA/CGPA, summarize long readings, and translate across 12+ languages.",
+    href: "/merge-pdf",
+    cta: "Open Merge PDF",
+    tools: [
+      { name: "Merge PDF", href: "/merge-pdf" },
+      { name: "Word to PDF", href: "/word-to-pdf" },
+      { name: "GPA Calculator", href: "/gpa-calculator" },
+    ],
+  },
+  {
+    id: "business",
+    label: "Small Businesses",
+    icon: Briefcase,
+    title: "Small Businesses & Freelancers",
+    description:
+      "Generate professional invoices and receipts, verify client email lists, calculate profit margins and taxes, and convert currencies with live rates.",
+    href: "/invoice-generator",
+    cta: "Open Invoice Generator",
+    tools: [
+      { name: "Invoice Generator", href: "/invoice-generator" },
+      { name: "Receipt Generator", href: "/receipt-generator" },
+      { name: "Currency Converter", href: "/currency-converter" },
+    ],
+  },
+];
+
+export function HeroAnimatedPreview() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4200);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const slide = HERO_SLIDES[activeIndex];
+
+  return (
+    <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-sm">
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/90">
+          <Sparkles className="h-3 w-3" aria-hidden="true" />
+          {slide.badge}
+        </span>
+        <div className="flex items-center gap-1.5">
+          {HERO_SLIDES.map((s, idx) => (
+            <button
+              key={s.title}
+              type="button"
+              aria-label={`Preview ${s.title}`}
+              onClick={() => setActiveIndex(idx)}
+              className={`h-2 rounded-full transition-all cursor-pointer ${
+                idx === activeIndex ? "w-6 bg-white" : "w-2 bg-white/30 hover:bg-white/55"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 min-h-[132px] transition-opacity duration-300">
+        <h2 className="text-2xl font-bold tracking-tight text-white">
+          {slide.title}
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-white/75">
+          {slide.subtitle}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {slide.stats.map((stat) => (
+            <span
+              key={stat}
+              className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/85"
+            >
+              {stat}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
+        <Link
+          href={slide.href}
+          className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-colors hover:bg-white/90"
+        >
+          <span>{slide.cta}</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+        <span className="text-[11px] text-white/55">Instant • Free</span>
+      </div>
+    </div>
+  );
+}
+
+export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) {
+  const [selectedScenarioId, setSelectedScenarioId] = useState(
+    scenarioGroups[0]?.id ?? ""
+  );
+  const [selectedPersonaId, setSelectedPersonaId] = useState(PERSONAS[0].id);
+
+  const activeScenario =
+    scenarioGroups.find((g) => g.id === selectedScenarioId) ?? scenarioGroups[0];
+  const activePersona =
+    PERSONAS.find((p) => p.id === selectedPersonaId) ?? PERSONAS[0];
+
+  return (
+    <div className="space-y-16">
+      {/* Section 2: Tools for Various Scenarios (Category Tabs) */}
+      {activeScenario ? (
+        <section aria-labelledby="scenarios-heading" className="space-y-6">
+          <div className="text-center max-w-2xl mx-auto">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+              Explore by Workflow
+            </p>
+            <h2
+              id="scenarios-heading"
+              className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+            >
+              Built for every online task and scenario
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {activeScenario.description}
+            </p>
+          </div>
+
+          {/* Scenario / Category Tabs */}
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {scenarioGroups.map((group) => {
+              const active = group.id === activeScenario.id;
+              return (
+                <button
+                  key={group.id}
+                  type="button"
+                  onClick={() => setSelectedScenarioId(group.id)}
+                  className={`rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "border-[#111111] bg-[#111111] text-white"
+                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:text-[#111111]"
+                  }`}
+                >
+                  {group.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* 4 Scenario Tool Cards (Black/White Hover-Invert) */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {activeScenario.tools.map((tool) => (
+              <Link
+                key={tool.id}
+                href={`/${tool.slug}`}
+                className="group flex flex-col justify-between rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-all duration-150 hover:border-[#111111] hover:bg-[#111111] hover:text-white active:bg-[#111111] active:text-white"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-primary)] group-hover:border-white/20 group-hover:bg-white/10 group-hover:text-white">
+                      <ToolIcon name={tool.icon} className="h-4 w-4" />
+                    </span>
+                    <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] group-hover:bg-white/15 group-hover:text-white/90">
+                      {tool.categoryName}
+                    </span>
+                  </div>
+                  <h3 className="mt-3.5 text-base font-semibold text-[var(--text-primary)] group-hover:text-white">
+                    {tool.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] line-clamp-2 group-hover:text-white/75">
+                    {tool.shortDescription}
+                  </p>
+                </div>
+                <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] group-hover:text-white">
+                  <span>Use Tool</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Link
+              href={`/tools/${activeScenario.categorySlug}`}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] hover:underline underline-offset-4"
+            >
+              <span>Browse all {activeScenario.label} tools</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Section 3: Alternating Feature Spotlight Rows */}
+      <section aria-label="Featured tool workflows" className="space-y-12">
+        {/* Row 1: Visual Left, Text Right */}
+        <div className="grid items-center gap-8 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:grid-cols-2">
+          <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)] p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
+                <ImageIcon className="h-4 w-4" aria-hidden="true" />
+                Browser-Based AI Image Studio
+              </span>
+              <span className="rounded bg-[#111111] px-2 py-0.5 text-[10px] font-semibold text-white">
+                FREE
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 text-center">
+                <div className="text-xs font-semibold text-[var(--text-primary)]">
+                  Original Photo
+                </div>
+                <div className="mt-1 text-[11px] text-[var(--text-muted)]">
+                  JPG / PNG / WebP
+                </div>
+              </div>
+              <div className="rounded-lg border border-[#111111] bg-[#111111] p-4 text-center text-white">
+                <div className="text-xs font-semibold">Clean Cutout</div>
+                <div className="mt-1 text-[11px] text-white/70">
+                  Transparent PNG
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Use every tool in one click — try our free AI Background Remover
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+              Upload any product photo, portrait, or graphic and remove the
+              background directly in your browser. No watermarks, no account
+              required, and full-resolution PNG export.
+            </p>
+            <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-[#111111]" aria-hidden="true" />
+                <span>Automatic subject detection with smooth edges</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-[#111111]" aria-hidden="true" />
+                <span>Drag &amp; drop or Ctrl+V paste support across all tools</span>
+              </li>
+            </ul>
+            <Link
+              href="/image-background-remover"
+              className="inline-flex items-center gap-2 rounded-md bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#262626]"
+            >
+              <span>Use Background Remover</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Row 2: Text Left, Visual Right */}
+        <div className="grid items-center gap-8 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:grid-cols-2">
+          <div className="space-y-4 order-2 lg:order-1">
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Analyze YouTube channels, identify songs &amp; clean email lists
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+              Go beyond basic converters. Check live YouTube channel monthly
+              and yearly views with RPM earnings estimates, identify unknown songs
+              from MP3 or mic recordings, and verify CSV email lists via live
+              DNS MX checks.
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                href="/youtube-channel-analyzer"
+                className="inline-flex items-center gap-2 rounded-md bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#262626]"
+              >
+                <span>YouTube Channel Analyzer</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/song-identifier"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[#111111]"
+              >
+                <Music className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Song Identifier</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white space-y-3 order-1 lg:order-2">
+            <div className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              Live Creator &amp; Marketing Intelligence
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-lg border border-white/15 bg-white/5 p-3.5">
+                <div className="text-[11px] text-white/65">YouTube Metrics</div>
+                <div className="mt-1 text-sm font-bold">Monthly &amp; Yearly Views</div>
+              </div>
+              <div className="rounded-lg border border-white/15 bg-white/5 p-3.5">
+                <div className="text-[11px] text-white/65">Email Hygiene</div>
+                <div className="mt-1 text-sm font-bold">Active vs Bounced CSV</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Row 3: Visual Left, Text Right */}
+        <div className="grid items-center gap-8 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:grid-cols-2">
+          <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)] p-6 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              PDF &amp; Document Suite
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center text-xs">
+              <Link
+                href="/merge-pdf"
+                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] py-3 font-medium hover:bg-[#111111] hover:text-white transition-colors"
+              >
+                Merge PDF
+              </Link>
+              <Link
+                href="/compress-pdf"
+                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] py-3 font-medium hover:bg-[#111111] hover:text-white transition-colors"
+              >
+                Compress PDF
+              </Link>
+              <Link
+                href="/word-to-pdf"
+                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] py-3 font-medium hover:bg-[#111111] hover:text-white transition-colors"
+              >
+                Word to PDF
+              </Link>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Fast PDF, Document &amp; Converter tools without server uploads
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+              Merge, split, compress, rotate, or convert documents and spreadsheets
+              right inside your browser. Engineered by DevelopSuit for speed,
+              privacy, and mobile compatibility.
+            </p>
+            <Link
+              href="/tools/pdf"
+              className="inline-flex items-center gap-2 rounded-md bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#262626]"
+            >
+              <span>Open PDF Tools</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Who Is It Made For? */}
+      <section aria-labelledby="who-for-heading" className="space-y-6">
+        <div className="text-center max-w-2xl mx-auto">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+            Designed for Everyone
+          </p>
+          <h2
+            id="who-for-heading"
+            className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+          >
+            Who is it made for?
+          </h2>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            Whether you are a creator, designer, developer, marketer, student, or
+            business owner, every utility is built to save you time.
+          </p>
+        </div>
+
+        <div className="grid items-center gap-4 lg:grid-cols-[240px_1fr_240px]">
+          {/* Left 3 Personas */}
+          <div className="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
+            {PERSONAS.slice(0, 3).map((persona) => {
+              const Icon = persona.icon;
+              const active = persona.id === activePersona.id;
+              return (
+                <button
+                  key={persona.id}
+                  type="button"
+                  onClick={() => setSelectedPersonaId(persona.id)}
+                  className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-3 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "border-[#111111] bg-[#111111] text-white"
+                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:text-[#111111]"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{persona.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Center Persona Detail Card */}
+          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/90">
+              <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{activePersona.label}</span>
+            </div>
+            <h3 className="text-xl font-bold">{activePersona.title}</h3>
+            <p className="text-sm leading-relaxed text-white/75">
+              {activePersona.description}
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {activePersona.tools.map((t) => (
+                <Link
+                  key={t.href}
+                  href={t.href}
+                  className="rounded-md border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-white hover:text-[#111111] transition-colors"
+                >
+                  {t.name}
+                </Link>
+              ))}
+            </div>
+            <div className="pt-2">
+              <Link
+                href={activePersona.href}
+                className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-xs font-semibold text-[#111111] hover:bg-white/90"
+              >
+                <span>{activePersona.cta}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right 3 Personas */}
+          <div className="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
+            {PERSONAS.slice(3, 6).map((persona) => {
+              const Icon = persona.icon;
+              const active = persona.id === activePersona.id;
+              return (
+                <button
+                  key={persona.id}
+                  type="button"
+                  onClick={() => setSelectedPersonaId(persona.id)}
+                  className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-3 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "border-[#111111] bg-[#111111] text-white"
+                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:text-[#111111]"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{persona.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
