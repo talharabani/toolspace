@@ -35,13 +35,13 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 26,
-              fontWeight: 800,
+              fontSize: 30,
+              fontWeight: 900,
             }}
           >
-            TS
+            T
           </div>
-          <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: "-0.02em" }}>
+          <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.02em" }}>
             {siteConfig.name}
           </div>
         </div>

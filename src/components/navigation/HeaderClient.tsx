@@ -98,12 +98,15 @@ export function HeaderClient({
         <div className="flex items-center gap-6">
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[var(--text-primary)]"
+            aria-label={siteName}
+            className="flex items-center shrink-0"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[var(--accent-primary)] text-xs font-bold text-white">
-              TS
-            </span>
-            <span>{siteName}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/header-logo.svg"
+              alt={siteName}
+              className="h-7 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}

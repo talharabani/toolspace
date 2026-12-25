@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="96" fill="#111111" />
-  <text
-    x="256"
-    y="318"
-    text-anchor="middle"
-    fill="#ffffff"
-    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    font-size="220"
-    font-weight="800"
-    letter-spacing="-10"
-  >
-    TS
-  </text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#101114"/><path fill="#FFFFFF" fill-rule="evenodd" d="M45 5 Q50 2 55 5 L87 23 Q94 27 94 35 L94 65 Q94 73 87 77 L55 95 Q50 98 45 95 L13 77 Q6 73 6 65 L6 35 Q6 27 13 23 Z M25 30 Q25 27 29 27 H71 Q75 27 75 30 V40 Q75 44 71 44 H59 V69 Q59 73 55 73 H45 Q41 73 41 69 V44 H29 Q25 44 25 40 Z" transform="translate(6 6) scale(0.52)"/></svg>

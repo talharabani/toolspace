@@ -34,21 +34,21 @@ export const FEATURED_SITELINK_SLUGS = [
 ] as const;
 
 export const siteConfig = {
-  name: "Toolspace",
-  alternateName: "Toolspace by DevelopSuit",
-  tagline: "Free, Fast Online Utilities Built for Everyday Work",
+  name: "OmniTools",
+  alternateName: "OmniTools by DevelopSuit",
+  tagline: "Every tool. One destination.",
   description:
-    "Toolspace offers 155+ free, fast, privacy-conscious online tools—including currency converter, AI background remover, YouTube channel analyzer, PromptCraft, PDF editor & converters, image tools, calculators, and developer & SEO utilities with zero login or paywalls.",
+    "OmniTools offers 155+ free, fast, privacy-conscious online tools—including currency converter, AI background remover, YouTube channel analyzer, PromptCraft, PDF editor & converters, image tools, calculators, and developer & SEO utilities with zero login or paywalls.",
   url: resolvedSiteUrl,
-  logoPath: "/brand/logo.svg",
+  logoPath: "/brand/logo.png",
   supportEmail: "support@toolspace.org",
   copyrightEmail: "copyright@toolspace.org",
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
   locale: "en_US",
   language: "en",
   organization: {
-    name: "Toolspace",
-    legalName: "Toolspace Utilities",
+    name: "OmniTools",
+    legalName: "OmniTools Utilities",
     foundingYear: 2026,
   },
 } as const;

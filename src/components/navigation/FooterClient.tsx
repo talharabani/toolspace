@@ -49,12 +49,15 @@ export function FooterClient({
           <div className="space-y-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-base font-semibold text-white"
+              aria-label={siteName}
+              className="inline-flex items-center"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white text-xs font-bold text-[#111111]">
-                TS
-              </span>
-              <span>{siteName}</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/footer-logo.svg"
+                alt={siteName}
+                className="h-7 w-auto"
+              />
             </Link>
             <p className="text-xs leading-relaxed text-white/70">
               {dict.footer.tagline}
