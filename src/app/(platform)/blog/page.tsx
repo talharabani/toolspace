@@ -30,27 +30,23 @@ export default function BlogIndexPage() {
 
       <div className="space-y-4">
         {blogPosts.map((post) => (
-          <article
+          <Link
             key={post.slug}
-            className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6"
+            href={`/blog/${post.slug}`}
+            className="group block rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
           >
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)] group-hover:text-white/65">
               <time dateTime={post.publishedAt}>{post.publishedAt}</time>
               <span>&middot;</span>
               <span>{post.readTime}</span>
             </div>
-            <h2 className="mt-2 text-lg font-semibold text-[var(--text-primary)]">
-              <Link
-                href={`/blog/${post.slug}`}
-                className="hover:text-[var(--accent-primary)] hover:underline underline-offset-4"
-              >
-                {post.title}
-              </Link>
+            <h2 className="mt-2 text-lg font-semibold text-[var(--text-primary)] group-hover:text-white">
+              {post.title}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] group-hover:text-white/75">
               {post.excerpt}
             </p>
-          </article>
+          </Link>
         ))}
       </div>
     </div>

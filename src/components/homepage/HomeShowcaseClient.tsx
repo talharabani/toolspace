@@ -226,7 +226,7 @@ export function HeroAnimatedPreview() {
       <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
         <Link
           href={slide.href}
-          className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-colors hover:bg-white/90"
+          className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-transparent hover:text-white"
         >
           <span>{slide.cta}</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -277,10 +277,10 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
                   key={group.id}
                   type="button"
                   onClick={() => setSelectedScenarioId(group.id)}
-                  className={`rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`rounded-md border px-3.5 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                     active
                       ? "border-[#111111] bg-[#111111] text-white"
-                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:text-[#111111]"
+                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
                   }`}
                 >
                   {group.label}
@@ -389,7 +389,7 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
             </ul>
             <Link
               href="/image-background-remover"
-              className="inline-flex items-center gap-2 rounded-md bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#262626]"
+              className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
             >
               <span>Use Background Remover</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -412,14 +412,14 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
             <div className="flex flex-wrap gap-2.5">
               <Link
                 href="/youtube-channel-analyzer"
-                className="inline-flex items-center gap-2 rounded-md bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#262626]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
               >
                 <span>YouTube Channel Analyzer</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/song-identifier"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[#111111]"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
               >
                 <Music className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Song Identifier</span>
@@ -484,7 +484,7 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
             </p>
             <Link
               href="/tools/pdf"
-              className="inline-flex items-center gap-2 rounded-md bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#262626]"
+              className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
             >
               <span>Open PDF Tools</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -525,7 +525,7 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
                   className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-3 text-left text-xs font-semibold transition-colors cursor-pointer ${
                     active
                       ? "border-[#111111] bg-[#111111] text-white"
-                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:text-[#111111]"
+                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -559,7 +559,7 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
             <div className="pt-2">
               <Link
                 href={activePersona.href}
-                className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-xs font-semibold text-[#111111] hover:bg-white/90"
+                className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-transparent hover:text-white"
               >
                 <span>{activePersona.cta}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -580,7 +580,7 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
                   className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-3 text-left text-xs font-semibold transition-colors cursor-pointer ${
                     active
                       ? "border-[#111111] bg-[#111111] text-white"
-                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:text-[#111111]"
+                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />

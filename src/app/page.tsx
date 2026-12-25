@@ -184,7 +184,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/tools"
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#262626]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#111111] bg-[#111111] px-4 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
           >
             <span>Open Full Directory</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

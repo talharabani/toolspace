@@ -124,12 +124,12 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
               {content.howToUse.map((step, index) => (
                 <li
                   key={index}
-                  className="flex items-start gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4"
+                  className="group flex items-start gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--bg-accent-soft)] text-xs font-semibold text-[var(--accent-primary)]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--bg-accent-soft)] text-xs font-semibold text-[var(--accent-primary)] transition-colors group-hover:bg-white/15 group-hover:text-white">
                     {index + 1}
                   </span>
-                  <span className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <span className="text-sm leading-relaxed text-[var(--text-secondary)] transition-colors group-hover:text-white/85">
                     {step}
                   </span>
                 </li>
@@ -151,12 +151,12 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
               {content.features.map((feature) => (
                 <div
                   key={feature.title}
-                  className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4"
+                  className="group rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
                 >
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)] transition-colors group-hover:text-white">
                     {feature.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] transition-colors group-hover:text-white/75">
                     {feature.description}
                   </p>
                 </div>
