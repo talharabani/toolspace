@@ -38,10 +38,43 @@ export default function PrivacyPolicyPage() {
         </h2>
         <p>
           We temporarily process request IP addresses in memory to enforce rate
-          limits and prevent abuse of public API endpoints.
+          limits and protect the platform from abuse.
         </p>
+
+        <h2
+          id="data-deletion"
+          className="text-lg font-semibold text-[var(--text-primary)]"
+        >
+          3. Creator OAuth Connections (Instagram, Meta &amp; TikTok) &amp; Data Deletion
+        </h2>
+        <p>
+          When you voluntarily connect a professional Instagram (Business/Creator)
+          or TikTok account in our Reel Analyzer &amp; Auto DM tool, we request
+          only the minimum official OAuth permissions needed to display your
+          insights and send automated comment replies you configure.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong>Token Encryption:</strong> All OAuth access and refresh
+            tokens are encrypted at rest using AES-256-GCM before storage and
+            never exposed to browser JavaScript.
+          </li>
+          <li>
+            <strong>Disconnect &amp; Instant Deletion:</strong> You can click{" "}
+            <strong>Disconnect</strong> inside the tool at any time to
+            immediately delete your stored OAuth tokens, Auto DM rules, and
+            comment event logs from our database.
+          </li>
+          <li>
+            <strong>Meta Data Deletion Callback:</strong> You may also remove
+            app access directly from your Facebook/Instagram Settings &rarr; Apps
+            and Websites, which triggers our automated data deletion endpoint
+            at{" "}
+            <code>/api/webhooks/meta/data-deletion</code>.
+          </li>
+        </ul>
         <h2 className="text-lg font-semibold text-[var(--text-primary)]">
-          3. Advertising &amp; Consent
+          4. Advertising &amp; Consent
         </h2>
         <p>
           If display advertising (such as Google AdSense) is enabled in the

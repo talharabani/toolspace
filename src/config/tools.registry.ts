@@ -5216,6 +5216,60 @@ export const toolsRegistry: ToolDefinition[] = [
     publishedAt: "2026-12-24",
     updatedAt: "2026-12-24",
   },
+  {
+    id: "reel-analyzer-auto-dm",
+    name: "Reel Analyzer & Auto DM",
+    slug: "reel-analyzer-auto-dm",
+    category: "video",
+    shortDescription:
+      "Analyze TikTok, Instagram, and Facebook Reels using official oEmbed/OAuth Insights, generate improvement reports, and automate Instagram comment DMs.",
+    detailedDescription:
+      "Inspect public Reel links, extract metrics from Insights screenshots via local OCR or official Creator OAuth, calculate Engagement/Share/Save/Comment rates with Improvement Reports, and configure compliant Instagram Private Replies Auto DM rules.",
+    icon: "video",
+    searchKeywords: [
+      "reel analyzer",
+      "instagram auto dm",
+      "comment to dm instagram",
+      "reel engagement calculator",
+      "tiktok video insights",
+      "instagram insights analyzer",
+    ],
+    searchAliases: [
+      "instagram comment auto reply",
+      "reel performance analyzer",
+      "short form video analyzer",
+    ],
+    seo: {
+      title: "Reel Analyzer & Instagram Auto DM Tool | Toolspace",
+      description:
+        "Analyze Instagram, TikTok, and Facebook Reels with real metrics, formula-based improvement reports, and official Instagram Private Replies Auto DM.",
+      canonicalPath: "/reel-analyzer-auto-dm",
+      ogTitle: "Reel Analyzer & Instagram Auto DM | Toolspace",
+      ogDescription:
+        "Official oEmbed & Creator OAuth Reel Analyzer, Improvement Report, and compliant Instagram Auto DM.",
+      primaryKeyword: "Reel Analyzer & Auto DM",
+      secondaryKeywords: [
+        "Instagram Auto DM Tool",
+        "Reel Engagement Rate Calculator",
+      ],
+      searchIntent:
+        "Transactional utility — analyze short-form video performance and automate compliant Instagram comment replies",
+    },
+    status: "published",
+    featured: true,
+    popularityRank: 155,
+    relatedToolIds: [
+      "youtube-channel-analyzer",
+      "instagram-video-downloader",
+      "tiktok-video-downloader",
+      "song-identifier",
+    ],
+    componentKey: "reel-analyzer-auto-dm",
+    backendRequirements: { requiresServerApi: true, supportsClientFallback: false },
+    contentKey: "reel-analyzer-auto-dm",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+  },
 ];
 
 export function validateToolRegistry(tools: ToolDefinition[] = toolsRegistry): void {

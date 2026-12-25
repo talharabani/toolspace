@@ -1704,6 +1704,52 @@ const additionalToolContent: Record<string, ToolContentData> = {
       },
     ],
   },
+  "reel-analyzer-auto-dm": {
+    howToUse: [
+      "Paste a TikTok, Instagram, or Facebook Reel URL in the Analyzer tab, upload an Insights screenshot for OCR extraction, or connect your Creator OAuth account.",
+      "Click Save Snapshot & Generate Improvement Report to view Engagement, Share, Save, and Comment rates with formulas and specific fixes.",
+      "In the Auto DM tab, connect your Instagram Business/Creator account, pick a post, and set keyword triggers for official Private Replies.",
+    ],
+    features: [
+      {
+        title: "Honest Public, OCR & OAuth Modes",
+        description:
+          "Never invents metrics: shows official oEmbed metadata in public mode, local OCR confirmation, or full official API Insights when connected.",
+      },
+      {
+        title: "Formula-Backed Improvement Report",
+        description:
+          "Calculates Engagement, Share, Save, and Comment rates, compares against recent videos, and diagnoses weak areas only when data exists.",
+      },
+      {
+        title: "Official Instagram Auto DM",
+        description:
+          "Uses Meta webhooks and the official Private Replies API (1 DM per comment within 7 days) with AES-256-GCM encrypted tokens.",
+      },
+    ],
+    useCases: [
+      "Auditing Instagram Reels, TikToks, and Facebook Reels without scraping or sharing passwords",
+      "Comparing a new Reel's engagement and save rates against your recent uploads",
+      "Sending automated guide or product links via Instagram Private Replies when viewers comment a keyword",
+    ],
+    limitations: [
+      "TikTok Auto DM is not offered because TikTok's official public API does not permit automated DM replies to comments. OAuth and Auto DM require PostgreSQL and Meta/TikTok app credentials configured on the server.",
+    ],
+    complianceNotice:
+      "Uses only official Meta Graph API, TikTok Login Kit/Display API, and oEmbed endpoints with encrypted token storage and instant Disconnect/Data Deletion.",
+    faqs: [
+      {
+        question: "Why do public links show 'Not available' for views or saves?",
+        answer:
+          "Official public oEmbed endpoints do not expose private creator analytics like reach, saves, or watch time. You can connect Creator OAuth, upload an Insights screenshot, or enter numbers manually.",
+      },
+      {
+        question: "How does Instagram Auto DM comply with Meta rules?",
+        answer:
+          "It uses Meta's official Private Replies API via verified webhooks, deduplicates every comment ID, enforces the 7-day reply window, and sends at most 1 DM per comment.",
+      },
+    ],
+  },
 };
 
 export function getToolContent(contentKey: string): ToolContentData {

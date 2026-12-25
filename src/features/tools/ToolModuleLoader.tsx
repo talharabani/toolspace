@@ -626,6 +626,10 @@ const COMPONENT_MAP: Record<ToolComponentKey, React.ComponentType> = {
     () => import("@/features/tools/video/youtube-channel-analyzer"),
     { loading: () => TOOL_LOADING }
   ),
+  "reel-analyzer-auto-dm": dynamic(
+    () => import("@/features/tools/video/reel-analyzer-auto-dm"),
+    { loading: () => TOOL_LOADING }
+  ),
 };
 
 export function ToolModuleLoader({

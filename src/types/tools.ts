@@ -229,7 +229,8 @@ export type ToolComponentKey =
   | "ramadan-2027-countdown-timings"
   | "email-list-verifier"
   | "song-identifier"
-  | "youtube-channel-analyzer";
+  | "youtube-channel-analyzer"
+  | "reel-analyzer-auto-dm";
 
 export interface CategoryDefinition {
   id: CategoryId;

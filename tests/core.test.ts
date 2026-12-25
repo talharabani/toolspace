@@ -8,6 +8,12 @@ import {
   safeFetchWithRedirects,
 } from "../src/lib/security/url-validator";
 import { parseJsonBody } from "../src/lib/security/request-guard";
+import {
+  encryptToken,
+  decryptToken,
+  verifyMetaWebhookSignature,
+} from "../src/lib/security/token-crypto";
+import { buildReelImprovementReport } from "../src/lib/utilities/reel-report";
 import { proxy } from "../src/proxy";
 import { NextRequest } from "next/server";
 import { checkRateLimit, getClientIp } from "../src/lib/security/rate-limiter";
@@ -19,7 +25,7 @@ import { detectLocaleFromHeaders } from "../src/config/i18n";
 describe("Tool Registry", () => {
   it("validates all registered tools without collisions", () => {
     assert.doesNotThrow(() => validateToolRegistry(toolsRegistry));
-    assert.equal(toolsRegistry.length, 154);
+    assert.equal(toolsRegistry.length, 155);
   });
 });
 
@@ -192,5 +198,45 @@ describe("OWASP ASVS Security Controls", () => {
     });
     const okRes = proxy(sameOriginGet);
     assert.equal(okRes.headers.get("Cross-Origin-Resource-Policy"), "same-origin");
+  });
+});
+
+describe("Reel Analyzer & Auto DM Security + Report", () => {
+  it("encrypts and decrypts OAuth tokens via AES-256-GCM and verifies Meta HMAC signatures", () => {
+    process.env.TOKEN_ENCRYPTION_KEY = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+    const encrypted = encryptToken("secret-ig-token-123");
+    assert.equal(encrypted.startsWith("v1:"), true);
+    assert.equal(decryptToken(encrypted), "secret-ig-token-123");
+
+    const body = JSON.stringify({ object: "instagram" });
+    const cryptoNode = require("node:crypto") as typeof import("node:crypto");
+    const sig =
+      "sha256=" +
+      cryptoNode.createHmac("sha256", "app-secret").update(body).digest("hex");
+    assert.equal(verifyMetaWebhookSignature(body, sig, "app-secret"), true);
+    assert.equal(verifyMetaWebhookSignature(body, "sha256=bad", "app-secret"), false);
+  });
+
+  it("computes reel rates and refuses to judge retention when watch time is missing", () => {
+    const report = buildReelImprovementReport(
+      {
+        id: "r1",
+        platform: "instagram",
+        views: 10000,
+        likes: 500,
+        comments: 20,
+        shares: 20,
+        reach: 9500,
+        saves: 100,
+        avgWatchTimeSec: null,
+        durationSec: null,
+      },
+      []
+    );
+    assert.equal(report.rates.engagementRate.valuePct, 6.4);
+    assert.equal(report.rates.shareRate.valuePct, 0.2);
+    assert.equal(report.rates.saveRate.valuePct, 1);
+    const retention = report.findings.find((f) => f.area === "Retention");
+    assert.equal(retention?.status, "insufficient_data");
   });
 });
