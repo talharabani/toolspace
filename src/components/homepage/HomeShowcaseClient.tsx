@@ -523,51 +523,137 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
           </div>
         </div>
 
-        {/* Row 3: Visual Left, Text Right */}
+        {/* Row 3: Layered Floating Calculators & Converters Mockup Left, Text Right */}
         <div className="grid items-center gap-8 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:grid-cols-2">
-          <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)] p-6 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              PDF &amp; Document Suite
+          {/* Layered Multi-Card Workspace Mockup */}
+          <div className="relative mx-auto w-full max-w-md py-6">
+            {/* Top floating URL/tab pill */}
+            <div className="mb-2 inline-flex items-center gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-primary)] shadow-sm sm:ml-4">
+              <span className="h-2 w-2 rounded-full bg-[#111111]" />
+              <span>toolspace / calculators &amp; converters</span>
             </div>
-            <div className="grid grid-cols-3 gap-2 text-center text-xs">
-              <Link
-                href="/merge-pdf"
-                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] py-3 font-medium hover:bg-[#111111] hover:text-white transition-colors"
-              >
-                Merge PDF
-              </Link>
-              <Link
-                href="/compress-pdf"
-                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] py-3 font-medium hover:bg-[#111111] hover:text-white transition-colors"
-              >
-                Compress PDF
-              </Link>
-              <Link
-                href="/word-to-pdf"
-                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] py-3 font-medium hover:bg-[#111111] hover:text-white transition-colors"
-              >
-                Word to PDF
-              </Link>
+
+            {/* Main Card with Left Mini Rail */}
+            <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 shadow-sm sm:mr-10">
+              <div className="flex gap-3">
+                {/* Left Mini Rail */}
+                <div className="flex flex-col items-center gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2 py-3 text-[10px] font-bold text-[var(--text-secondary)]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded bg-[#111111] text-white">
+                    %
+                  </span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-surface)]">
+                    $
+                  </span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-surface)]">
+                    kg
+                  </span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-surface)]">
+                    km
+                  </span>
+                </div>
+
+                {/* Main Calculation Preview */}
+                <div className="flex-1 space-y-2.5 font-mono text-xs">
+                  <div className="flex items-center justify-between border-b border-[var(--border-default)] pb-2">
+                    <span className="font-sans text-[11px] font-semibold text-[var(--text-muted)]">
+                      Loan &amp; Profit Estimator
+                    </span>
+                    <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-primary)]">
+                      INSTANT
+                    </span>
+                  </div>
+                  <div className="space-y-1.5 text-[11px] text-[var(--text-secondary)]">
+                    <div className="flex justify-between">
+                      <span>Principal Amount</span>
+                      <span className="font-semibold text-[var(--text-primary)]">$25,000</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Interest / Margin</span>
+                      <span className="font-semibold text-[var(--text-primary)]">6.5% / yr</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Term Duration</span>
+                      <span className="font-semibold text-[var(--text-primary)]">36 months</span>
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-[#111111] p-2.5 text-white flex items-center justify-between">
+                    <span className="font-sans text-[11px] text-white/75">Monthly Payment</span>
+                    <span className="text-sm font-bold">$766.23</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Top-Right Overlapping Unit/Currency Card */}
+            <div className="mt-3 rounded-xl border border-[#111111] bg-[#111111] p-3 text-white shadow-md sm:mt-0 sm:absolute sm:right-0 sm:top-6 sm:w-44">
+              <div className="text-[10px] uppercase tracking-wider text-white/60">
+                Live Currency
+              </div>
+              <div className="mt-1 text-sm font-bold">1 USD → 278.5 PKR</div>
+              <div className="mt-0.5 text-[10px] text-white/70">
+                18+ global currencies
+              </div>
+            </div>
+
+            {/* Bottom Overlapping Quick Badge */}
+            <div className="hidden sm:flex items-center gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 shadow-md sm:absolute sm:bottom-1 sm:right-8">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111111] text-[11px] font-bold text-white">
+                ✓
+              </span>
+              <div>
+                <div className="text-[11px] font-semibold text-[var(--text-primary)]">
+                  Gold, Zakat &amp; Bill Slabs
+                </div>
+                <div className="text-[10px] text-[var(--text-muted)]">
+                  Accurate formula presets
+                </div>
+              </div>
             </div>
           </div>
 
+          {/* Right Text + Bullet Points + CTA */}
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-              Fast PDF, Document &amp; Converter tools without server uploads
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              Smart calculators &amp; converters for everyday decisions
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-              Merge, split, compress, rotate, or convert documents and spreadsheets
-              right inside your browser. Engineered by DevelopSuit for speed,
-              privacy, and mobile compatibility.
+              Calculate loans, taxes, profit margins, Zakat, electricity bills,
+              GPA, BMI, and convert currencies or units instantly—right in your
+              browser with zero sign-up.
             </p>
-            <Link
-              href="/tools/pdf"
-              className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
-            >
-              <span>Open PDF Tools</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                <span>16+ financial, health, academic &amp; utility calculators</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                <span>Live currency exchange rates &amp; 12 unit converters</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                <span>Gold/Zakat, Marla/Kanal &amp; electricity slab estimators</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                <span>100% free, mobile-responsive, and instant results</span>
+              </li>
+            </ul>
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <Link
+                href="/tools/calculators"
+                className="inline-flex items-center gap-2 rounded-md border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
+              >
+                <span>Explore Calculators</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/currency-converter"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+              >
+                <span>Currency Converter</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
