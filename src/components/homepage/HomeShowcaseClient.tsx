@@ -49,6 +49,7 @@ const HERO_SLIDES = [
     href: "/image-background-remover",
     cta: "Use Background Remover",
     stats: ["100% Browser-Side", "PNG Transparent", "No Sign-Up"],
+    image: "/images/showcase/ai-vision.jpg",
   },
   {
     badge: "Creator Analytics",
@@ -57,6 +58,7 @@ const HERO_SLIDES = [
     href: "/youtube-channel-analyzer",
     cta: "Analyze YouTube Channel",
     stats: ["Live Channel Stats", "RPM Presets", "Recent 15 Videos"],
+    image: "/images/showcase/media-core.jpg",
   },
   {
     badge: "Audio Recognition",
@@ -65,6 +67,7 @@ const HERO_SLIDES = [
     href: "/song-identifier",
     cta: "Identify a Song",
     stats: ["MP3 / WAV / Mic", "Lyrics + AI Match", "YouTube & Spotify"],
+    image: "/images/showcase/audio-wave.jpg",
   },
   {
     badge: "Email & CSV",
@@ -73,6 +76,40 @@ const HERO_SLIDES = [
     href: "/email-list-verifier",
     cta: "Verify Email List",
     stats: ["Live DNS MX", "Active vs Bounced", "Instant CSV Export"],
+    image: "/images/showcase/media-core.jpg",
+  },
+];
+
+const VISUAL_SUITES = [
+  {
+    badge: "AI & Image Studio",
+    title: "Background Removal, Unblur & Visual Editing",
+    description:
+      "Remove backgrounds, sharpen blurry photos, and edit screenshots directly in your browser.",
+    href: "/image-background-remover",
+    cta: "Open Image Studio",
+    image: "/images/showcase/ai-vision.jpg",
+    alt: "Futuristic AI visual editing illustration",
+  },
+  {
+    badge: "Audio & Song Finder",
+    title: "Identify Songs & Clean Audio Tracks",
+    description:
+      "Upload any MP3 or record from your mic to identify the song title, artist, and lyrics links.",
+    href: "/song-identifier",
+    cta: "Try Song Identifier",
+    image: "/images/showcase/audio-wave.jpg",
+    alt: "3D sound wave particle sphere illustration",
+  },
+  {
+    badge: "Video & Analytics",
+    title: "YouTube Channel Views & Revenue Insights",
+    description:
+      "Inspect any YouTube channel's monthly views, yearly projections, and estimated RPM earnings.",
+    href: "/youtube-channel-analyzer",
+    cta: "Analyze a Channel",
+    image: "/images/showcase/media-core.jpg",
+    alt: "Dark 3D geometric media core illustration",
   },
 ];
 
@@ -182,56 +219,66 @@ export function HeroAnimatedPreview() {
   const slide = HERO_SLIDES[activeIndex];
 
   return (
-    <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-sm">
-      <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/90">
-          <Sparkles className="h-3 w-3" aria-hidden="true" />
-          {slide.badge}
-        </span>
-        <div className="flex items-center gap-1.5">
-          {HERO_SLIDES.map((s, idx) => (
-            <button
-              key={s.title}
-              type="button"
-              aria-label={`Preview ${s.title}`}
-              onClick={() => setActiveIndex(idx)}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                idx === activeIndex ? "w-6 bg-white" : "w-2 bg-white/30 hover:bg-white/55"
-              }`}
-            />
-          ))}
+    <div className="relative overflow-hidden rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-sm">
+      {/* Subtle animated backdrop image */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={slide.image}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 transition-opacity duration-500"
+      />
+      <div className="relative z-10">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-xs">
+            <Sparkles className="h-3 w-3" aria-hidden="true" />
+            {slide.badge}
+          </span>
+          <div className="flex items-center gap-1.5">
+            {HERO_SLIDES.map((s, idx) => (
+              <button
+                key={s.title}
+                type="button"
+                aria-label={`Preview ${s.title}`}
+                onClick={() => setActiveIndex(idx)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  idx === activeIndex ? "w-6 bg-white" : "w-2 bg-white/30 hover:bg-white/55"
+                }`}
+              />
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="mt-6 min-h-[132px] transition-opacity duration-300">
-        <h2 className="text-2xl font-bold tracking-tight text-white">
-          {slide.title}
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-white/75">
-          {slide.subtitle}
-        </p>
+        <div className="mt-6 min-h-[132px] transition-opacity duration-300">
+          <h2 className="text-2xl font-bold tracking-tight text-white">
+            {slide.title}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-white/80">
+            {slide.subtitle}
+          </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          {slide.stats.map((stat) => (
-            <span
-              key={stat}
-              className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/85"
-            >
-              {stat}
-            </span>
-          ))}
+          <div className="mt-4 flex flex-wrap gap-2">
+            {slide.stats.map((stat) => (
+              <span
+                key={stat}
+                className="rounded-md border border-white/20 bg-black/40 px-2.5 py-1 text-[11px] font-medium text-white/90"
+              >
+                {stat}
+              </span>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
-        <Link
-          href={slide.href}
-          className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-transparent hover:text-white"
-        >
-          <span>{slide.cta}</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
-        <span className="text-[11px] text-white/55">Instant • Free</span>
+        <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
+          <Link
+            href={slide.href}
+            className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-transparent hover:text-white"
+          >
+            <span>{slide.cta}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+          <span className="text-[11px] text-white/65">Instant • Free</span>
+        </div>
       </div>
     </div>
   );
@@ -250,6 +297,65 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
 
   return (
     <div className="space-y-16">
+      {/* Visual 3D Flagship Suites Strip */}
+      <section aria-labelledby="visual-suites-heading" className="space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+              Featured Suites
+            </p>
+            <h2
+              id="visual-suites-heading"
+              className="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)]"
+            >
+              Next-generation browser utilities
+            </h2>
+          </div>
+          <Link
+            href="/categories"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] hover:underline underline-offset-4"
+          >
+            <span>Explore all categories</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {VISUAL_SUITES.map((suite) => (
+            <Link
+              key={suite.href}
+              href={suite.href}
+              className="group relative overflow-hidden rounded-2xl border border-[#111111] bg-[#111111] text-white shadow-sm"
+            >
+              <div className="aspect-[4/3] w-full overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={suite.image}
+                  alt={suite.alt}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15" />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-5 space-y-2">
+                <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-xs">
+                  {suite.badge}
+                </span>
+                <h3 className="text-lg font-bold leading-snug text-white">
+                  {suite.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-white/75 line-clamp-2">
+                  {suite.description}
+                </p>
+                <div className="pt-1 inline-flex items-center gap-1.5 rounded-md border border-white bg-white px-3 py-1.5 text-[11px] font-semibold text-[#111111] transition-all duration-200 group-hover:bg-transparent group-hover:text-white">
+                  <span>{suite.cta}</span>
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Section 2: Tools for Various Scenarios (Category Tabs) */}
       {activeScenario ? (
         <section aria-labelledby="scenarios-heading" className="space-y-6">
