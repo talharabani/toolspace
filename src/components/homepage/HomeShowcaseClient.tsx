@@ -220,17 +220,14 @@ export function HeroAnimatedPreview() {
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-sm">
-      {/* Subtle animated backdrop image */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={slide.image}
-        alt=""
+      {/* Subtle animated geometric pulse in corner (no image behind text) */}
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 transition-opacity duration-500"
+        className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-white/10 bg-white/[0.03] animate-pulse"
       />
       <div className="relative z-10">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
             <Sparkles className="h-3 w-3" aria-hidden="true" />
             {slide.badge}
           </span>
@@ -241,7 +238,7 @@ export function HeroAnimatedPreview() {
                 type="button"
                 aria-label={`Preview ${s.title}`}
                 onClick={() => setActiveIndex(idx)}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                   idx === activeIndex ? "w-6 bg-white" : "w-2 bg-white/30 hover:bg-white/55"
                 }`}
               />
@@ -249,7 +246,10 @@ export function HeroAnimatedPreview() {
           </div>
         </div>
 
-        <div className="mt-6 min-h-[132px] transition-opacity duration-300">
+        <div
+          key={slide.title}
+          className="mt-6 min-h-[132px] transition-all duration-300"
+        >
           <h2 className="text-2xl font-bold tracking-tight text-white">
             {slide.title}
           </h2>
@@ -261,7 +261,7 @@ export function HeroAnimatedPreview() {
             {slide.stats.map((stat) => (
               <span
                 key={stat}
-                className="rounded-md border border-white/20 bg-black/40 px-2.5 py-1 text-[11px] font-medium text-white/90"
+                className="rounded-md border border-white/20 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/90"
               >
                 {stat}
               </span>
@@ -325,30 +325,32 @@ export function HomeShowcaseClient({ scenarioGroups }: HomeShowcaseClientProps) 
             <Link
               key={suite.href}
               href={suite.href}
-              className="group relative overflow-hidden rounded-2xl border border-[#111111] bg-[#111111] text-white shadow-sm"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden">
+              {/* Clean full-frame image with zero text overlay so face & artwork stay 100% visible */}
+              <div className="aspect-[3/4] w-full overflow-hidden bg-[#0d0d0d]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={suite.image}
                   alt={suite.alt}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15" />
               </div>
-              <div className="absolute inset-x-0 bottom-0 p-5 space-y-2">
-                <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-xs">
-                  {suite.badge}
-                </span>
-                <h3 className="text-lg font-bold leading-snug text-white">
-                  {suite.title}
-                </h3>
-                <p className="text-xs leading-relaxed text-white/75 line-clamp-2">
-                  {suite.description}
-                </p>
-                <div className="pt-1 inline-flex items-center gap-1.5 rounded-md border border-white bg-white px-3 py-1.5 text-[11px] font-semibold text-[#111111] transition-all duration-200 group-hover:bg-transparent group-hover:text-white">
+              <div className="flex flex-1 flex-col justify-between p-5 space-y-3">
+                <div className="space-y-1.5">
+                  <span className="inline-block rounded bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] transition-colors group-hover:bg-white/15 group-hover:text-white/90">
+                    {suite.badge}
+                  </span>
+                  <h3 className="text-base font-bold leading-snug text-[var(--text-primary)] group-hover:text-white">
+                    {suite.title}
+                  </h3>
+                </div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] group-hover:text-white">
                   <span>{suite.cta}</span>
-                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </div>
               </div>
             </Link>
