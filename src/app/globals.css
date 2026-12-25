@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f3f3f0;
+  --bg-canvas: #fafafa;
   --bg-surface: #ffffff;
-  --bg-subtle: #eaeae6;
-  --bg-accent-soft: #e2e2dd;
+  --bg-subtle: #f1f1ef;
+  --bg-accent-soft: #e6e6e2;
   --text-primary: #111111;
   --text-secondary: #4a4a47;
   --text-muted: #767672;
   --accent-primary: #111111;
   --accent-hover: #2a2a2a;
   --accent-contrast: #ffffff;
-  --border-default: #dfdfd9;
-  --border-strong: #c2c2bc;
+  --border-default: #e4e4e0;
+  --border-strong: #c8c8c2;
   --status-success: #166534;
   --status-success-bg: #f0fdf4;
   --status-warning: #854d0e;
@@ -36,7 +36,14 @@
   --color-border: var(--border-default);
   --color-border-strong: var(--border-strong);
   --font-sans: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display-ui), var(--font-sans-ui), system-ui, sans-serif;
   --font-mono: var(--font-mono-ui), ui-monospace, SFMono-Regular, monospace;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 html {

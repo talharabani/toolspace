@@ -25,6 +25,7 @@ export function GlobalSearch({
   const inputId = useId();
   const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -42,9 +43,33 @@ export function GlobalSearch({
         setIsOpen(false);
       }
     }
+    function handleShortcut(event: KeyboardEvent) {
+      if (size === "hero" && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        inputRef.current?.focus();
+      }
+    }
     document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
-  }, []);
+    document.addEventListener("keydown", handleShortcut);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleShortcut);
+    };
+  }, [size]);
+
+  function handleFindSubmit() {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      router.push("/tools");
+      return;
+    }
+    if (results.length > 0) {
+      navigateTo(results[0].slug);
+      return;
+    }
+    setIsOpen(false);
+    router.push(`/tools?q=${encodeURIComponent(trimmed)}`);
+  }
 
   function navigateTo(slug: string) {
     setIsOpen(false);
@@ -90,14 +115,21 @@ export function GlobalSearch({
       <label htmlFor={inputId} className="sr-only">
         Search tools
       </label>
-      <div className="relative flex items-center">
+      <div
+        className={`relative flex items-center ${
+          size === "hero"
+            ? "rounded-2xl border border-[var(--border-default)] bg-white p-1.5 shadow-sm transition-shadow focus-within:border-[#111111] focus-within:shadow-md"
+            : ""
+        }`}
+      >
         <Search
-          className={`pointer-events-none absolute left-3 text-[var(--text-muted)] ${
-            size === "hero" ? "h-5 w-5" : "h-4 w-4"
+          className={`pointer-events-none shrink-0 text-[var(--text-muted)] ${
+            size === "hero" ? "ml-3 h-5 w-5" : "absolute left-3 h-4 w-4"
           }`}
           aria-hidden="true"
         />
         <input
+          ref={inputRef}
           id={inputId}
           type="search"
           role="combobox"
@@ -119,9 +151,11 @@ export function GlobalSearch({
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className={`w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] focus:outline-none ${inputHeight} ${
-            size === "hero" ? "pl-10 pr-10" : "pl-9 pr-8"
-          }`}
+          className={
+            size === "hero"
+              ? "h-12 min-w-0 flex-1 bg-transparent px-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+              : `w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] focus:outline-none ${inputHeight} pl-9 pr-8`
+          }
         />
         {query.length > 0 && (
           <button
@@ -131,10 +165,28 @@ export function GlobalSearch({
               setActiveIndex(-1);
             }}
             aria-label="Clear search"
-            className="absolute right-2.5 rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            className={
+              size === "hero"
+                ? "mr-1.5 rounded-md p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                : "absolute right-2.5 rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            }
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
+        )}
+        {size === "hero" && (
+          <div className="flex items-center gap-2 shrink-0">
+            <kbd className="hidden sm:inline-flex items-center rounded-md border border-[var(--border-default)] bg-[#fafafa] px-2 py-1 font-sans text-[11px] font-medium text-[var(--text-muted)]">
+              Ctrl K
+            </kbd>
+            <button
+              type="button"
+              onClick={handleFindSubmit}
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-[#111111] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#2a2a2a] cursor-pointer"
+            >
+              Find a tool
+            </button>
+          </div>
         )}
       </div>
 

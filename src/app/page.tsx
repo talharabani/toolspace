@@ -153,42 +153,69 @@ export default function HomePage() {
       {/* 1. Centered High-Impact Hero Section (Top) */}
       <section
         aria-labelledby="hero-heading"
-        className="mx-auto max-w-3xl pt-4 pb-2 text-center sm:pt-8"
+        className="mx-auto max-w-4xl pt-4 pb-2 text-center sm:pt-8"
       >
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-1 text-xs font-semibold text-[var(--text-primary)]">
-          <span>{allPublished.length} Free Browser Tools</span>
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs">
+          <span className="h-2 w-2 rounded-full bg-[#111111]" aria-hidden="true" />
+          <span>{allPublished.length} free browser tools</span>
           <span className="text-[var(--text-muted)]">&bull;</span>
           <span className="text-[var(--text-secondary)]">Built by DevelopSuit</span>
         </div>
 
         <h1
           id="hero-heading"
-          className="mt-5 text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[54px] lg:leading-[1.08]"
+          className="mt-6 text-4xl font-bold tracking-[-0.03em] text-[var(--text-primary)] sm:text-6xl lg:text-[64px] lg:leading-[1.05]"
         >
           Use everyday online tools{" "}
-          <span className="block text-[#555552]">faster than ever before</span>
+          <span className="block text-[#555552]">faster than ever before.</span>
         </h1>
 
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-          Everything you need for video, audio, PDF, images, AI writing, SEO, and
-          calculators in one place. Launch any tool in seconds directly in your
-          browser.
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          Convert, edit, create and calculate in seconds. Your everyday online
+          tools for video, audio, PDF, images, and AI — all in one place.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/tools"
-            className="inline-flex items-center gap-2 rounded-lg border border-[#111111] bg-[#111111] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#2a2a2a]"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#111111] bg-[#111111] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#2a2a2a]"
           >
             <span>Start for free</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             href="/categories"
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
           >
             <span>Browse categories</span>
           </Link>
+        </div>
+
+        <div className="mx-auto mt-8 max-w-2xl text-left">
+          <GlobalSearch
+            items={searchableTools}
+            size="hero"
+            placeholder="Search for a tool..."
+          />
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <span className="text-xs font-medium text-[var(--text-muted)] mr-1">
+            Popular tools:
+          </span>
+          {flagshipTools.map((tool) => (
+            <Link
+              key={tool.id}
+              href={`/${tool.slug}`}
+              className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-xs transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+            >
+              <ToolIcon
+                name={tool.icon}
+                className="h-3.5 w-3.5 text-[var(--text-primary)] transition-colors group-hover:text-white"
+              />
+              <span>{POPULAR_PILL_LABELS[tool.slug] ?? tool.name}</span>
+            </Link>
+          ))}
         </div>
 
         <p className="mt-4 text-xs text-[var(--text-muted)]">
@@ -196,51 +223,11 @@ export default function HomePage() {
         </p>
       </section>
 
-      {/* 1B. Split Search & Animated Tool Preview Section */}
+      {/* 1B. Live Preview Spotlight */}
       <section
-        aria-label="Search tools and live preview"
-        className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]"
+        aria-label="Featured tool preview"
+        className="mx-auto max-w-4xl"
       >
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-            {siteConfig.name} &bull; Instant Search
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-            Find the exact tool you need in seconds
-          </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            {siteConfig.description} Search across {allPublished.length} free
-            utilities or jump straight into a popular tool.
-          </p>
-
-          <div className="mt-5">
-            <GlobalSearch
-              items={searchableTools}
-              size="hero"
-              placeholder="Search any tool (e.g. YouTube analyzer, song finder, email verifier, PDF)..."
-            />
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[var(--text-muted)] mr-1">
-              Popular tools:
-            </span>
-            {flagshipTools.map((tool) => (
-              <Link
-                key={tool.id}
-                href={`/${tool.slug}`}
-                className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-xs transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
-              >
-                <ToolIcon
-                  name={tool.icon}
-                  className="h-3.5 w-3.5 text-[var(--text-primary)] transition-colors group-hover:text-white"
-                />
-                <span>{POPULAR_PILL_LABELS[tool.slug] ?? tool.name}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-
         <HeroAnimatedPreview />
       </section>
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/navigation/Footer";
 import { Header } from "@/components/navigation/Header";
 import { ToolSidebar } from "@/components/navigation/ToolSidebar";
@@ -8,7 +8,14 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const sansUi = Plus_Jakarta_Sans({
+const displayUi = Space_Grotesk({
+  variable: "--font-display-ui",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const sansUi = Inter({
   variable: "--font-sans-ui",
   subsets: ["latin"],
   display: "swap",
@@ -119,7 +126,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={siteConfig.language}
-      className={`${sansUi.variable} ${monoUi.variable} h-full`}
+      className={`${displayUi.variable} ${sansUi.variable} ${monoUi.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
         <a

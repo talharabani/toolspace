@@ -99,7 +99,7 @@ export function HeaderClient({
           <Link
             href="/"
             aria-label={siteName}
-            className="flex items-center shrink-0"
+            className="flex items-center gap-2 shrink-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -107,6 +107,9 @@ export function HeaderClient({
               alt={siteName}
               className="h-7 w-auto"
             />
+            <span className="hidden sm:inline text-xs font-medium text-[var(--text-muted)]">
+              by DevelopSuit
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
