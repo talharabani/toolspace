@@ -2,6 +2,10 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
+  category: string;
+  coverImage: string;
+  coverCaption: string;
+  author: string;
   publishedAt: string;
   updatedAt: string;
   readTime: string;
@@ -18,6 +22,11 @@ export const blogPosts: BlogPost[] = [
     title: "How to Export Your Own Videos Safely from Major Platforms",
     excerpt:
       "A practical reference for creators who want to back up their original uploads from YouTube, Instagram, TikTok, and Pinterest using official tools.",
+    category: "Creator Workflows",
+    coverImage: "/images/showcase/creators-camera.jpg",
+    coverCaption:
+      "Creators can safely back up original uploads using official studio exports and platform archive tools.",
+    author: "OmniTools Editorial",
     publishedAt: "2026-12-10",
     updatedAt: "2026-12-22",
     readTime: "4 min read",
@@ -53,6 +62,11 @@ export const blogPosts: BlogPost[] = [
     title: "Understanding Web Video Formats: MP4, WebM, and Streaming",
     excerpt:
       "Learn why some platforms serve direct MP4 files while others use adaptive streaming playlists, and what that means for compatibility.",
+    category: "Media Formats",
+    coverImage: "/images/showcase/cta-ribbon.jpg",
+    coverCaption:
+      "MP4 remains the most portable container across browsers, phones, and desktop editors.",
+    author: "OmniTools Editorial",
     publishedAt: "2026-12-15",
     updatedAt: "2026-12-22",
     readTime: "3 min read",
@@ -80,6 +94,11 @@ export const blogPosts: BlogPost[] = [
     title: "How to Optimize Images and PDFs for Fast Web Loading and Email",
     excerpt:
       "Practical steps to compress PDFs without losing text clarity, remove photo backgrounds cleanly, and convert HEIC or WebP images.",
+    category: "Image & PDF",
+    coverImage: "/images/showcase/suite-image.jpg",
+    coverCaption:
+      "Browser-side image segmentation and lossless PDF compression keep private files on your device.",
+    author: "OmniTools Editorial",
     publishedAt: "2026-12-20",
     updatedAt: "2026-12-22",
     readTime: "4 min read",
@@ -109,6 +128,11 @@ export const blogPosts: BlogPost[] = [
     title: "How to Estimate YouTube Channel Views, RPM, and AdSense Earnings",
     excerpt:
       "Learn how monthly views, yearly projections, per-video averages, and niche RPM rates determine a YouTube channel's estimated AdSense income.",
+    category: "YouTube Analytics",
+    coverImage: "/images/showcase/suite-video.jpg",
+    coverCaption:
+      "Analyzing recent upload momentum alongside niche RPM presets gives a realistic channel projection.",
+    author: "OmniTools Editorial",
     publishedAt: "2026-12-24",
     updatedAt: "2026-12-24",
     readTime: "5 min read",
@@ -137,6 +161,11 @@ export const blogPosts: BlogPost[] = [
     title: "How to Identify Unknown Songs from an Audio Clip or Mic Recording",
     excerpt:
       "Find the title, artist, and streaming links of an unknown song saved as an MP3, voice note, or playing nearby.",
+    category: "Audio Recognition",
+    coverImage: "/images/showcase/suite-audio.jpg",
+    coverCaption:
+      "Clean vocal sections and lyric matching help uncover unknown tracks in seconds.",
+    author: "OmniTools Editorial",
     publishedAt: "2026-12-24",
     updatedAt: "2026-12-24",
     readTime: "3 min read",
@@ -165,6 +194,11 @@ export const blogPosts: BlogPost[] = [
     title: "How to Clean CSV Email Lists and Prevent Campaign Bounces",
     excerpt:
       "Verify email syntax, catch typos like gmial.com, filter disposable domains, and check live DNS MX mail servers before sending.",
+    category: "Email & Deliverability",
+    coverImage: "/images/showcase/cta-ribbon.jpg",
+    coverCaption:
+      "Checking DNS MX records before launching a campaign protects sender reputation and cuts hard bounces.",
+    author: "OmniTools Editorial",
     publishedAt: "2026-12-24",
     updatedAt: "2026-12-24",
     readTime: "4 min read",
