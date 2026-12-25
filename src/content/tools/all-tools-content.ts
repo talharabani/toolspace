@@ -1750,6 +1750,52 @@ const additionalToolContent: Record<string, ToolContentData> = {
       },
     ],
   },
+  promptcraft: {
+    howToUse: [
+      "Type a short request in English, Urdu, Roman Urdu, or Hindi (for example: 'mujhe doctor bana do' or 'passport size photo').",
+      "Adjust optional settings like Aspect Ratio, Style, Lighting, Colors, or exact Text on Image, and keep 'Attaching my own photo' checked if you will upload your face.",
+      "Click Generate Prompt, then copy the detailed English prompt into any AI image or video generator.",
+    ],
+    features: [
+      {
+        title: "Multilingual Intent Detection",
+        description:
+          "Understands English, Urdu, Roman Urdu, and Hindi requests and maps them into Photo, Outfit & Role, Social, Design, Scenes, Video, or Custom.",
+      },
+      {
+        title: "Face & Age Preservation",
+        description:
+          "Automatically adds identity-lock instructions so AI tools preserve your exact face, features, skin tone, and age.",
+      },
+      {
+        title: "Templates, Variations & Local History",
+        description:
+          "Includes a searchable template gallery, 'Make Another Version' variations, and browser-local prompt history.",
+      },
+    ],
+    useCases: [
+      "Creating passport-size or studio LinkedIn portrait prompts while keeping your real face",
+      "Generating YouTube thumbnails, Instagram stories, logos, flyers, and product ad prompts",
+      "Writing 8–10s AI video prompts with shot lists, camera movement, and audio cues",
+    ],
+    limitations: [
+      "Safety filters strictly block sexual/NSFW prompts involving real people or minors, as well as fake IDs, forged passports, or counterfeit documents.",
+    ],
+    complianceNotice:
+      "Prompts are generated for creative and productivity workflows; safety checks run server-side and local history stays in your browser.",
+    faqs: [
+      {
+        question: "Can I type in Roman Urdu or Urdu script?",
+        answer:
+          "Yes. You can write in English, Roman Urdu (e.g. 'mujhe pilot bana do'), Urdu script, or Hindi, and PromptCraft will output a clean English prompt.",
+      },
+      {
+        question: "Does it still work if the AI API is busy?",
+        answer:
+          "Yes. PromptCraft includes built-in structured templates as an automatic fallback whenever the AI API is unavailable.",
+      },
+    ],
+  },
 };
 
 export function getToolContent(contentKey: string): ToolContentData {

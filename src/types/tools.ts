@@ -230,7 +230,8 @@ export type ToolComponentKey =
   | "email-list-verifier"
   | "song-identifier"
   | "youtube-channel-analyzer"
-  | "reel-analyzer-auto-dm";
+  | "reel-analyzer-auto-dm"
+  | "promptcraft";
 
 export interface CategoryDefinition {
   id: CategoryId;

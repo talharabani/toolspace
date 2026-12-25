@@ -5270,6 +5270,62 @@ export const toolsRegistry: ToolDefinition[] = [
     publishedAt: "2026-12-25",
     updatedAt: "2026-12-25",
   },
+  {
+    id: "promptcraft",
+    name: "PromptCraft — AI Image & Video Prompt Generator",
+    slug: "promptcraft",
+    category: "ai",
+    shortDescription:
+      "Write a short request in English, Urdu, Roman Urdu, or Hindi and get a detailed, structured English prompt for any AI image or video tool.",
+    detailedDescription:
+      "Turn simple ideas in English, Urdu, Roman Urdu, or Hindi (like 'mujhe doctor bana do' or 'passport size photo') into structured, production-ready AI image and video prompts with face-preservation rules, aspect ratios, exact text spelling, and video shot lists.",
+    icon: "cpu",
+    searchKeywords: [
+      "promptcraft",
+      "ai image prompt generator",
+      "ai video prompt generator",
+      "urdu to english ai prompt",
+      "passport photo ai prompt",
+      "chatgpt image prompt",
+    ],
+    searchAliases: [
+      "prompt generator",
+      "image prompt writer",
+      "video prompt maker",
+      "roman urdu prompt generator",
+    ],
+    seo: {
+      title: "PromptCraft — Free AI Image & Video Prompt Generator | Toolspace",
+      description:
+        "Generate detailed English AI image & video prompts from English, Urdu, Roman Urdu, or Hindi requests. Includes photo identity preservation, templates, and video shot lists.",
+      canonicalPath: "/promptcraft",
+      ogTitle: "PromptCraft — AI Image & Video Prompt Generator | Toolspace",
+      ogDescription:
+        "Convert short Urdu, Hindi, Roman Urdu, or English ideas into structured AI image and video prompts.",
+      primaryKeyword: "AI Image & Video Prompt Generator",
+      secondaryKeywords: [
+        "PromptCraft",
+        "AI Photo Prompt Maker",
+        "AI Video Prompt Writer",
+      ],
+      searchIntent:
+        "Transactional utility — generate structured English prompts for AI image and video generators",
+    },
+    status: "published",
+    featured: true,
+    popularityRank: 156,
+    relatedToolIds: [
+      "image-background-remover",
+      "unblur-image",
+      "ai-humanizer",
+      "language-converter",
+    ],
+    componentKey: "promptcraft",
+    backendRequirements: { requiresServerApi: true, supportsClientFallback: true },
+    contentKey: "promptcraft",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+  },
 ];
 
 export function validateToolRegistry(tools: ToolDefinition[] = toolsRegistry): void {

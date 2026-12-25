@@ -630,6 +630,10 @@ const COMPONENT_MAP: Record<ToolComponentKey, React.ComponentType> = {
     () => import("@/features/tools/video/reel-analyzer-auto-dm"),
     { loading: () => TOOL_LOADING }
   ),
+  promptcraft: dynamic(
+    () => import("@/features/tools/ai/promptcraft"),
+    { loading: () => TOOL_LOADING }
+  ),
 };
 
 export function ToolModuleLoader({

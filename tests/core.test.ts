@@ -14,6 +14,11 @@ import {
   verifyMetaWebhookSignature,
 } from "../src/lib/security/token-crypto";
 import { buildReelImprovementReport } from "../src/lib/utilities/reel-report";
+import {
+  buildFallbackPrompt,
+  checkPromptSafety,
+  detectPromptCategory,
+} from "../src/lib/utilities/promptcraft";
 import { proxy } from "../src/proxy";
 import { NextRequest } from "next/server";
 import { checkRateLimit, getClientIp } from "../src/lib/security/rate-limiter";
@@ -25,7 +30,7 @@ import { detectLocaleFromHeaders } from "../src/config/i18n";
 describe("Tool Registry", () => {
   it("validates all registered tools without collisions", () => {
     assert.doesNotThrow(() => validateToolRegistry(toolsRegistry));
-    assert.equal(toolsRegistry.length, 155);
+    assert.equal(toolsRegistry.length, 156);
   });
 });
 
@@ -238,5 +243,54 @@ describe("Reel Analyzer & Auto DM Security + Report", () => {
     assert.equal(report.rates.saveRate.valuePct, 1);
     const retention = report.findings.find((f) => f.area === "Retention");
     assert.equal(retention?.status, "insufficient_data");
+  });
+});
+
+describe("PromptCraft Multilingual Detection, Safety & Templates (10 Requests)", () => {
+  it("handles 10 mixed Urdu/Roman Urdu/Hindi/English requests accurately and enforces safety", () => {
+    const mixedRequests: Array<{ text: string; expectedCat: string; photo: boolean }> = [
+      { text: "mujhe doctor bana do hospital mein", expectedCat: "outfit-role", photo: true },
+      { text: "passport size photo white background", expectedCat: "photo", photo: true },
+      { text: "پاسپورٹ سائز تصویر بنا دیں", expectedCat: "photo", photo: true },
+      { text: "sherwani pehna kar wedding portrait banao", expectedCat: "outfit-role", photo: true },
+      { text: "youtube thumbnail tech review ke liye", expectedCat: "social", photo: false },
+      { text: "brand logo for coffee shop minimalist", expectedCat: "design", photo: false },
+      { text: "Lahore chai dhaba cinematic scene", expectedCat: "scenes", photo: false },
+      { text: "10 second product ad reel video", expectedCat: "video", photo: false },
+      { text: "मुझे पायलट बना दो कॉकपिट में", expectedCat: "outfit-role", photo: true },
+      { text: "astronaut floating near Saturn rings", expectedCat: "custom", photo: false },
+    ];
+
+    assert.equal(mixedRequests.length, 10);
+
+    for (const item of mixedRequests) {
+      assert.equal(checkPromptSafety(item.text).safe, true);
+      const cat = detectPromptCategory(item.text);
+      assert.equal(cat, item.expectedCat);
+
+      const out = buildFallbackPrompt(item.text, {
+        category: cat,
+        usesOwnPhoto: item.photo,
+        aspectRatio: cat === "video" ? "9:16" : "3:4",
+        style: "photorealistic",
+        background: "",
+        lighting: "soft natural daylight",
+        colors: "",
+        textOnImage: "",
+        textLanguage: "English",
+      });
+      assert.equal(out.prompt.includes("Aspect Ratio:"), true);
+      if (item.photo) {
+        assert.equal(out.prompt.includes("Keep the exact same face"), true);
+      }
+      if (cat === "video") {
+        assert.equal(out.prompt.includes("Camera Movement:"), true);
+        assert.equal(out.prompt.includes("Audio:"), true);
+      }
+    }
+
+    // Safety blocks: sexual content and fake IDs
+    assert.equal(checkPromptSafety("fake cnic and forged passport template").safe, false);
+    assert.equal(checkPromptSafety("nude photo of real celebrity").safe, false);
   });
 });
