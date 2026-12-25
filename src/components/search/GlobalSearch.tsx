@@ -131,7 +131,7 @@ export function GlobalSearch({
         <input
           ref={inputRef}
           id={inputId}
-          type="search"
+          type="text"
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={showDropdown}
@@ -153,8 +153,8 @@ export function GlobalSearch({
           placeholder={placeholder}
           className={
             size === "hero"
-              ? "h-12 min-w-0 flex-1 bg-transparent px-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
-              : `w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] focus:outline-none ${inputHeight} pl-9 pr-8`
+              ? "h-12 min-w-0 flex-1 bg-transparent px-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:outline-none focus-visible:outline-none!"
+              : `w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] outline-none focus:outline-none focus-visible:outline-none! ${inputHeight} pl-9 pr-8`
           }
         />
         {query.length > 0 && (
@@ -212,26 +212,21 @@ export function GlobalSearch({
                       type="button"
                       onClick={() => navigateTo(item.slug)}
                       onMouseEnter={() => setActiveIndex(idx)}
-                      className={`flex w-full items-start gap-3 px-3.5 py-2.5 text-left transition-colors ${
+                      className={`flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                         isActive
                           ? "bg-[var(--bg-accent-soft)]"
                           : "hover:bg-[var(--bg-subtle)]"
                       }`}
                     >
-                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--accent-primary)]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--accent-primary)]">
                         <ToolIcon name={item.icon} className="h-4 w-4" />
                       </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-center justify-between gap-2">
-                          <span className="font-medium text-sm text-[var(--text-primary)] truncate">
-                            {item.name}
-                          </span>
-                          <span className="shrink-0 text-xs text-[var(--text-muted)]">
-                            {item.categoryName}
-                          </span>
+                      <span className="min-w-0 flex-1 flex items-center justify-between gap-2">
+                        <span className="font-medium text-sm text-[var(--text-primary)] truncate">
+                          {item.name}
                         </span>
-                        <span className="mt-0.5 block text-xs text-[var(--text-secondary)] line-clamp-1">
-                          {item.shortDescription}
+                        <span className="shrink-0 text-xs text-[var(--text-muted)]">
+                          {item.categoryName}
                         </span>
                       </span>
                     </button>
