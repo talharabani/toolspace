@@ -64,7 +64,7 @@ export function HeaderClient({
 }: HeaderClientProps) {
   const { dict } = useLanguage();
   const pathname = usePathname();
-  const [openMenu, setOpenMenu] = useState<"categories" | "popular" | null>(
+  const [openMenu, setOpenMenu] = useState<"categories" | "resources" | null>(
     null
   );
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
@@ -76,15 +76,15 @@ export function HeaderClient({
   const navRef = useRef<HTMLDivElement>(null);
   const hoverCloseTimer = useRef<number | null>(null);
 
-  function openCategoriesMenu() {
+  function openMegaMenu(menu: "categories" | "resources") {
     if (hoverCloseTimer.current !== null) {
       window.clearTimeout(hoverCloseTimer.current);
       hoverCloseTimer.current = null;
     }
-    setOpenMenu("categories");
+    setOpenMenu(menu);
   }
 
-  function scheduleCloseCategoriesMenu() {
+  function scheduleCloseMegaMenu() {
     if (hoverCloseTimer.current !== null) {
       window.clearTimeout(hoverCloseTimer.current);
     }
@@ -168,8 +168,8 @@ export function HeaderClient({
             </Link>
             <div
               className="relative"
-              onMouseEnter={openCategoriesMenu}
-              onMouseLeave={scheduleCloseCategoriesMenu}
+              onMouseEnter={() => openMegaMenu("categories")}
+              onMouseLeave={scheduleCloseMegaMenu}
             >
               <button
                 type="button"
@@ -278,16 +278,275 @@ export function HeaderClient({
             >
               {dict.nav.allTools}
             </Link>
-            <Link
-              href="/resources"
-              className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
-                pathname.startsWith("/resources")
-                  ? "bg-[#f1f1ef] text-[#111111] font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[#f1f1ef] hover:text-[#111111]"
-              }`}
+            <div
+              className="relative"
+              onMouseEnter={() => openMegaMenu("resources")}
+              onMouseLeave={scheduleCloseMegaMenu}
             >
-              Resources
-            </Link>
+              <button
+                type="button"
+                aria-expanded={openMenu === "resources"}
+                aria-haspopup="true"
+                onClick={() =>
+                  setOpenMenu((prev) =>
+                    prev === "resources" ? null : "resources"
+                  )
+                }
+                className={`whitespace-nowrap inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                  pathname.startsWith("/resources") || openMenu === "resources"
+                    ? "bg-[#f1f1ef] text-[#111111] font-semibold"
+                    : "text-[var(--text-secondary)] hover:bg-[#f1f1ef] hover:text-[#111111]"
+                }`}
+              >
+                <span>Resources</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    openMenu === "resources" ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {openMenu === "resources" && (
+                <div
+                  role="region"
+                  aria-label="Resources menu"
+                  className="fixed left-1/2 top-16 z-50 w-[min(94vw,960px)] -translate-x-1/2 pt-2"
+                >
+                  <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 shadow-xl">
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_1fr_1fr_230px]">
+                      {/* Column 1: LEARN */}
+                      <div className="space-y-3">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                          Learn
+                        </p>
+                        <ul className="space-y-2.5">
+                          <li>
+                            <Link
+                              href="/blog"
+                              onClick={() => setOpenMenu(null)}
+                              className="group block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                Blog
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                Tips, SEO guides, and workflows
+                              </div>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/resources"
+                              onClick={() => setOpenMenu(null)}
+                              className="group block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                Help &amp; Resources
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                Guides, hashtags &amp; tool links
+                              </div>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/resources/launching-promptcraft-multilingual-ai-prompt-generator"
+                              onClick={() => setOpenMenu(null)}
+                              className="group block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                What&apos;s new
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                The latest tools and releases
+                              </div>
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+
+                      {/* Column 2: FREE TOOLS */}
+                      <div className="space-y-3">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                          Free Tools
+                        </p>
+                        <ul className="space-y-2.5">
+                          <li>
+                            <Link
+                              href="/promptcraft"
+                              onClick={() => setOpenMenu(null)}
+                              className="block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                PromptCraft AI
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                Image &amp; video prompt generator
+                              </div>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/currency-converter"
+                              onClick={() => setOpenMenu(null)}
+                              className="block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                Currency Converter
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                Live exchange rates &amp; conversions
+                              </div>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/image-background-remover"
+                              onClick={() => setOpenMenu(null)}
+                              className="block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                Background Remover
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                Clean cutouts in your browser
+                              </div>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/youtube-channel-analyzer"
+                              onClick={() => setOpenMenu(null)}
+                              className="block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                YouTube Analyzer
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                Monthly views &amp; RPM insights
+                              </div>
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+
+                      {/* Column 3: TRUST */}
+                      <div className="space-y-3">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                          Trust
+                        </p>
+                        <ul className="space-y-2.5">
+                          <li>
+                            <Link
+                              href="/about"
+                              onClick={() => setOpenMenu(null)}
+                              className="block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                About OmniTools
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                Engineered by DevelopSuit
+                              </div>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/contact"
+                              onClick={() => setOpenMenu(null)}
+                              className="block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                Security &amp; Support
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                How we protect your data
+                              </div>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/privacy-policy"
+                              onClick={() => setOpenMenu(null)}
+                              className="block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                Privacy Policy
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                Browser-first privacy commitment
+                              </div>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/terms-of-service"
+                              onClick={() => setOpenMenu(null)}
+                              className="block rounded-lg p-1.5 -m-1.5 transition-colors hover:bg-[#f1f1ef]"
+                            >
+                              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                                Terms &amp; Copyright
+                              </div>
+                              <div className="text-xs text-[var(--text-muted)]">
+                                Usage policies &amp; compliance
+                              </div>
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+
+                      {/* Column 4: Visual Feature Card */}
+                      <Link
+                        href="/resources"
+                        onClick={() => setOpenMenu(null)}
+                        className="group relative flex min-h-[210px] flex-col justify-end overflow-hidden rounded-xl border border-[#222222] bg-[#0e0e0e] p-4 text-white"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/images/showcase/suite-image.jpg"
+                          alt="What's new on OmniTools"
+                          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-75 transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e0e0e]/95 via-[#0e0e0e]/45 to-transparent"
+                        />
+                        <div className="relative z-10 space-y-1">
+                          <div className="text-base font-bold">What&apos;s new</div>
+                          <div className="text-xs text-white/75">
+                            The latest tools and updates
+                          </div>
+                          <div className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-white group-hover:underline underline-offset-4">
+                            <span>See what&apos;s new</span>
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between border-t border-[var(--border-default)] pt-4 text-xs">
+                      <Link
+                        href="/tools"
+                        onClick={() => setOpenMenu(null)}
+                        className="inline-flex items-center gap-1.5 rounded-md bg-[#111111] px-3.5 py-2 font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+                      >
+                        <span>Explore All Tools</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                      <Link
+                        href="/resources"
+                        onClick={() => setOpenMenu(null)}
+                        className="inline-flex items-center gap-1 font-semibold text-[var(--text-primary)] hover:underline underline-offset-4"
+                      >
+                        <span>Open Resources Hub</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
             <Link
               href="/blog"
               className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
