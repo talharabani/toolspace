@@ -939,34 +939,48 @@ export function HomeShowcaseClient({
           </div>
 
           {/* Center Persona Detail Card */}
-          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/90">
-              <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{activePersona.label}</span>
-            </div>
-            <h3 className="text-xl font-bold">{activePersona.title}</h3>
-            <p className="text-sm leading-relaxed text-white/75">
-              {activePersona.description}
-            </p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              {activePersona.tools.map((t) => (
+          <div className="relative overflow-hidden rounded-2xl border border-[#111111] bg-[#0e0e0e] p-6 text-white min-h-[270px] flex flex-col justify-between">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/showcase/creators-camera.jpg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-80 sm:opacity-90"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0e0e0e]/95 via-[#0e0e0e]/80 to-[#0e0e0e]/35"
+            />
+
+            <div className="relative z-10 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-xs">
+                <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{activePersona.label}</span>
+              </div>
+              <h3 className="text-xl font-bold">{activePersona.title}</h3>
+              <p className="text-sm leading-relaxed text-white/80 max-w-md">
+                {activePersona.description}
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {activePersona.tools.map((t) => (
+                  <Link
+                    key={t.href}
+                    href={t.href}
+                    className="rounded-md border border-white/20 bg-[#0e0e0e]/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-xs hover:bg-white hover:text-[#111111] transition-colors"
+                  >
+                    {t.name}
+                  </Link>
+                ))}
+              </div>
+              <div className="pt-2">
                 <Link
-                  key={t.href}
-                  href={t.href}
-                  className="rounded-md border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-white hover:text-[#111111] transition-colors"
+                  href={activePersona.href}
+                  className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-[#e5e5e2]"
                 >
-                  {t.name}
+                  <span>{activePersona.cta}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
-              ))}
-            </div>
-            <div className="pt-2">
-              <Link
-                href={activePersona.href}
-                className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-[#e5e5e2]"
-              >
-                <span>{activePersona.cta}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+              </div>
             </div>
           </div>
 

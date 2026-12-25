@@ -253,11 +253,24 @@ export default function HomePage() {
       {/* 5. Compact Visual CTA + Open Full Directory */}
       <section
         aria-labelledby="directory-cta-heading"
-        className="rounded-2xl border border-[#222222] bg-[#0e0e0e] p-6 text-white sm:p-10"
+        className="relative overflow-hidden rounded-2xl border border-[#222222] bg-[#0e0e0e] p-6 text-white sm:p-10"
       >
-        <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+        {/* Responsive background ribbon image */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/showcase/cta-ribbon.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-85 sm:opacity-95"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0e0e0e]/95 via-[#0e0e0e]/75 to-[#0e0e0e]/30"
+        />
+
+        <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-xs">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               All-in-One Utility Suite
             </span>
@@ -267,7 +280,7 @@ export default function HomePage() {
             >
               Ready to launch any tool in one click?
             </h2>
-            <p className="text-sm leading-relaxed text-white/75 max-w-xl">
+            <p className="text-sm leading-relaxed text-white/80 max-w-xl">
               Explore our complete collection of {allPublished.length} free browser
               utilities—from AI background removal and YouTube analytics to PDF
               compression and CSV email verification.
@@ -282,7 +295,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/categories"
-                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-transparent px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-[#0e0e0e]/60 px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-xs transition-all duration-200 hover:bg-white hover:text-[#111111]"
               >
                 <span>Browse by Category</span>
               </Link>
@@ -290,29 +303,29 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-[#0e0e0e]/75 p-3.5 backdrop-blur-xs transition-transform duration-200 hover:-translate-y-0.5">
               <Zap className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
               <div>
                 <div className="text-xs font-semibold">Instant Execution</div>
-                <div className="text-[11px] text-white/65">
+                <div className="text-[11px] text-white/70">
                   No sign-up, no queues, no paywalls
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-[#0e0e0e]/75 p-3.5 backdrop-blur-xs transition-transform duration-200 hover:-translate-y-0.5">
               <ShieldCheck className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
               <div>
                 <div className="text-xs font-semibold">Privacy-First</div>
-                <div className="text-[11px] text-white/65">
+                <div className="text-[11px] text-white/70">
                   Browser-side processing where possible
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-[#0e0e0e]/75 p-3.5 backdrop-blur-xs transition-transform duration-200 hover:-translate-y-0.5">
               <Layers className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
               <div>
                 <div className="text-xs font-semibold">{allPublished.length} Modular Tools</div>
-                <div className="text-[11px] text-white/65">
+                <div className="text-[11px] text-white/70">
                   Engineered by DevelopSuit
                 </div>
               </div>
