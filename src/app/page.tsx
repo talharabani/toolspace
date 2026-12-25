@@ -144,7 +144,7 @@ export default function HomePage() {
               <Link
                 key={tool.id}
                 href={`/${tool.slug}`}
-                className="rounded-md border border-[#e6d5b8] bg-[#e6d5b8] px-2.5 py-1 font-semibold text-[#091224] hover:bg-[#d8c29d] transition-all duration-200"
+                className="rounded-md border border-white/20 bg-[#060608] px-2.5 py-1 font-semibold text-white hover:bg-[#1a1a20] hover:border-white/40 transition-all duration-200"
               >
                 {tool.name}
               </Link>
@@ -186,14 +186,14 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/tools"
-                className="inline-flex items-center gap-2 rounded-md border border-[#e6d5b8] bg-[#e6d5b8] px-5 py-2.5 text-xs font-semibold text-[#091224] transition-all duration-200 hover:bg-[#d8c29d]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-[#060608] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
               >
                 <span>Open Full Directory</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/categories"
-                className="inline-flex items-center gap-2 rounded-md border border-[#2d487a] bg-[#162747] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:border-[#e6d5b8] hover:bg-[#e6d5b8] hover:text-[#091224]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-[#060608] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
               >
                 <span>Browse by Category</span>
               </Link>

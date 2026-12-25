@@ -277,7 +277,7 @@ export function HeroAnimatedPreview() {
         <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
           <Link
             href={slide.href}
-            className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-transparent hover:text-white"
+            className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-[#060608] px-4 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/50"
           >
             <span>{slide.cta}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -397,7 +397,7 @@ export function HomeShowcaseClient({
                   (prev) => (prev - 1 + marqueeTools.length) % marqueeTools.length
                 )
               }
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:bg-[#111111] hover:text-white cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#060608] text-white transition-colors hover:bg-[#1a1a20] cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -410,7 +410,7 @@ export function HomeShowcaseClient({
               onClick={() =>
                 setCoverIndex((prev) => (prev + 1) % marqueeTools.length)
               }
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:bg-[#111111] hover:text-white cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#060608] text-white transition-colors hover:bg-[#1a1a20] cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -508,8 +508,8 @@ export function HomeShowcaseClient({
                   onClick={() => setSelectedScenarioId(group.id)}
                   className={`rounded-md border px-3.5 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                     active
-                      ? "border-[#e6d5b8] bg-[#e6d5b8] text-[#091224]"
-                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#e6d5b8] hover:bg-[#e6d5b8] hover:text-[#091224]"
+                      ? "border-white/30 bg-[#060608] text-white"
+                      : "border-[var(--border-default)] bg-[#0a0a0d] text-white/80 hover:border-white/30 hover:bg-[#1a1a20] hover:text-white"
                   }`}
                 >
                   {group.label}
@@ -599,14 +599,14 @@ export function HomeShowcaseClient({
             <div className="flex flex-wrap gap-2.5 pt-1">
               <Link
                 href="/image-background-remover"
-                className="inline-flex items-center gap-2 rounded-md border border-[#e6d5b8] bg-[#e6d5b8] px-4 py-2.5 text-xs font-semibold text-[#091224] transition-all duration-200 hover:bg-[#d8c29d]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-[#060608] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
               >
                 <span>Try Free Background Remover</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/screenshot-editor"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#e6d5b8] hover:bg-[#e6d5b8] hover:text-[#091224]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-[#060608] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
               >
                 <span>Open Screenshot Editor</span>
               </Link>
@@ -729,14 +729,14 @@ export function HomeShowcaseClient({
             <div className="flex flex-wrap gap-2.5">
               <Link
                 href="/youtube-channel-analyzer"
-                className="inline-flex items-center gap-2 rounded-md border border-[#e6d5b8] bg-[#e6d5b8] px-4 py-2.5 text-xs font-semibold text-[#091224] transition-all duration-200 hover:bg-[#d8c29d]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-[#060608] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
               >
                 <span>YouTube Channel Analyzer</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/song-identifier"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#e6d5b8] hover:bg-[#e6d5b8] hover:text-[#091224]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-[#060608] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
               >
                 <Music className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Song Identifier</span>
@@ -880,14 +880,14 @@ export function HomeShowcaseClient({
             <div className="flex flex-wrap gap-2.5 pt-1">
               <Link
                 href="/tools/calculators"
-                className="inline-flex items-center gap-2 rounded-md border border-[#e6d5b8] bg-[#e6d5b8] px-4 py-2.5 text-xs font-semibold text-[#091224] transition-all duration-200 hover:bg-[#d8c29d]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-[#060608] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
               >
                 <span>Explore Calculators</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/currency-converter"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#e6d5b8] hover:bg-[#e6d5b8] hover:text-[#091224]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-[#060608] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
               >
                 <span>Currency Converter</span>
               </Link>
@@ -962,7 +962,7 @@ export function HomeShowcaseClient({
             <div className="pt-2">
               <Link
                 href={activePersona.href}
-                className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-transparent hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-[#060608] px-4 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/50"
               >
                 <span>{activePersona.cta}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

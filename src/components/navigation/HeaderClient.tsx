@@ -112,8 +112,8 @@ export function HeaderClient({
               href="/"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/"
-                  ? "bg-[#e6d5b8] text-[#091224] font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                  ? "border border-white/20 bg-[#060608] text-white font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#060608] hover:text-white"
               }`}
             >
               Home
@@ -122,8 +122,8 @@ export function HeaderClient({
               href="/categories"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/categories" || pathname.startsWith("/tools/")
-                  ? "bg-[#e6d5b8] text-[#091224] font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                  ? "border border-white/20 bg-[#060608] text-white font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#060608] hover:text-white"
               }`}
             >
               {dict.nav.categories}
@@ -132,8 +132,8 @@ export function HeaderClient({
               href="/tools"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/tools"
-                  ? "bg-[#e6d5b8] text-[#091224] font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                  ? "border border-white/20 bg-[#060608] text-white font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#060608] hover:text-white"
               }`}
             >
               {dict.nav.allTools}
@@ -142,8 +142,8 @@ export function HeaderClient({
               href="/blog"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname.startsWith("/blog")
-                  ? "bg-[#e6d5b8] text-[#091224] font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                  ? "border border-white/20 bg-[#060608] text-white font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#060608] hover:text-white"
               }`}
             >
               {dict.nav.guides}
@@ -152,8 +152,8 @@ export function HeaderClient({
               href="/about"
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                 pathname === "/about"
-                  ? "bg-[#e6d5b8] text-[#091224] font-semibold"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                  ? "border border-white/20 bg-[#060608] text-white font-semibold"
+                  : "text-[var(--text-secondary)] hover:bg-[#060608] hover:text-white"
               }`}
             >
               {dict.nav.about}

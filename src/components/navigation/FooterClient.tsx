@@ -144,7 +144,7 @@ export function FooterClient({
                 />
                 <button
                   type="submit"
-                  className="h-9 shrink-0 rounded-md bg-[#e6d5b8] px-4 text-xs font-semibold text-[#091224] transition-colors hover:bg-[#d8c29d] cursor-pointer"
+                  className="h-9 shrink-0 rounded-md border border-white/20 bg-[#060608] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#1a1a20] hover:border-white/40 cursor-pointer"
                 >
                   Subscribe
                 </button>

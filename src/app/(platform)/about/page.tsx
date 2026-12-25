@@ -74,13 +74,13 @@ export default function AboutPage() {
         <div className="pt-2 flex flex-wrap gap-3 text-sm">
           <Link
             href="/tools"
-            className="rounded-md bg-[#111111] px-4 py-2 font-medium text-white hover:bg-[#262626]"
+            className="rounded-md border border-white/20 bg-[#060608] px-4 py-2 font-medium text-white hover:bg-[#1a1a20]"
           >
             Browse All Tools
           </Link>
           <Link
             href="/blog"
-            className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+            className="rounded-md border border-white/20 bg-[#060608] px-4 py-2 font-medium text-white hover:bg-[#1a1a20]"
           >
             Read SEO &amp; How-To Guides
           </Link>
