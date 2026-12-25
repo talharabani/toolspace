@@ -5,6 +5,8 @@ import { Header } from "@/components/navigation/Header";
 import { ToolSidebar } from "@/components/navigation/ToolSidebar";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CookieConsentBanner } from "@/components/ui/CookieConsentBanner";
+import { WelcomeOnboardingModal } from "@/components/ui/WelcomeOnboardingModal";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -148,6 +150,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </main>
           </div>
           <Footer />
+          <CookieConsentBanner />
+          <WelcomeOnboardingModal />
         </LanguageProvider>
       </body>
     </html>
