@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { HomeFaqSection } from "@/components/homepage/HomeFaqSection";
 import {
-  HeroAnimatedPreview,
   HomeShowcaseClient,
   type ScenarioGroup,
 } from "@/components/homepage/HomeShowcaseClient";
@@ -109,51 +108,73 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-16">
-      {/* 1. Split Hero Section */}
+      {/* 1. Centered High-Impact Hero Section */}
       <section
         aria-labelledby="hero-heading"
-        className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]"
+        className="mx-auto max-w-3xl py-6 text-center sm:py-10"
       >
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-            {siteConfig.name} • Free Online Utilities
-          </p>
-          <h1
-            id="hero-heading"
-            className="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[42px] lg:leading-[1.12]"
-          >
-            Fast, free online tools for video, audio, PDF, images &amp; SEO
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-            {siteConfig.description} No mandatory registration, no credit limits,
-            and zero paywalls—built by DevelopSuit.
-          </p>
-
-          <div className="mt-6">
-            <GlobalSearch
-              items={searchableTools}
-              size="hero"
-              placeholder="Search any tool (e.g. YouTube analyzer, song finder, email verifier, PDF)..."
-            />
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-medium text-[var(--text-muted)]">
-              Try now:
-            </span>
-            {popularTools.map((tool) => (
-              <Link
-                key={tool.id}
-                href={`/${tool.slug}`}
-                className="rounded-md border border-white/20 bg-[#060608] px-2.5 py-1 font-semibold text-white hover:bg-[#1a1a20] hover:border-white/40 transition-all duration-200"
-              >
-                {tool.name}
-              </Link>
-            ))}
-          </div>
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#1e3258] bg-[#101d36] px-3.5 py-1 text-xs font-semibold text-[#60a5fa]">
+          <span>{allPublished.length} Free Browser Tools</span>
+          <span className="text-white/40">&bull;</span>
+          <span className="text-slate-200">Built by DevelopSuit</span>
         </div>
 
-        <HeroAnimatedPreview />
+        <h1
+          id="hero-heading"
+          className="mt-5 text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[54px] lg:leading-[1.08]"
+        >
+          Use everyday online tools{" "}
+          <span className="block text-[#60a5fa]">faster than ever before</span>
+        </h1>
+
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          Everything you need for video, audio, PDF, images, AI writing, SEO, and
+          calculators in one place. Launch any tool in seconds directly in your
+          browser.
+        </p>
+
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/tools"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#060608] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
+          >
+            <span>Start for free</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/categories"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#060608] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#1a1a20] hover:border-white/40"
+          >
+            <span>Browse categories</span>
+          </Link>
+        </div>
+
+        <p className="mt-4 text-xs text-[var(--text-muted)]">
+          No sign-up &middot; No credit card &middot; 100% Free
+        </p>
+
+        <div className="mx-auto mt-7 max-w-xl text-left">
+          <GlobalSearch
+            items={searchableTools}
+            size="hero"
+            placeholder="Search any tool (e.g. YouTube analyzer, song finder, email verifier, PDF)..."
+          />
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span className="font-medium text-[var(--text-muted)]">
+            Try now:
+          </span>
+          {popularTools.map((tool) => (
+            <Link
+              key={tool.id}
+              href={`/${tool.slug}`}
+              className="rounded-md border border-white/20 bg-[#060608] px-2.5 py-1 font-semibold text-white hover:bg-[#1a1a20] hover:border-white/40 transition-all duration-200"
+            >
+              {tool.name}
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* 2, 3, 4: Horizontal Marquee, Visual Suites, Scenarios & Persona Tabs */}
