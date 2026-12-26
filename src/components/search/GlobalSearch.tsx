@@ -12,6 +12,7 @@ interface GlobalSearchProps {
   size?: "compact" | "hero";
   autoFocus?: boolean;
   onSelect?: () => void;
+  onOpenChange?: (open: boolean) => void;
 }
 
 export function GlobalSearch({
@@ -20,6 +21,7 @@ export function GlobalSearch({
   size = "compact",
   autoFocus = false,
   onSelect,
+  onOpenChange,
 }: GlobalSearchProps) {
   const router = useRouter();
   const inputId = useId();
@@ -28,8 +30,13 @@ export function GlobalSearch({
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [query, setQuery] = useState("");
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpenState] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+
+  function setIsOpen(next: boolean) {
+    setIsOpenState(next);
+    onOpenChange?.(next);
+  }
 
   const results = useMemo(() => searchTools(items, query, 8), [items, query]);
   const showDropdown = isOpen && query.trim().length > 0;
@@ -113,24 +120,28 @@ export function GlobalSearch({
   return (
     <div
       ref={containerRef}
-      className={`relative transition-all duration-300 ease-out ${
+      className={`relative transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         size === "hero" && isOpen
-          ? "w-full lg:w-[142%] lg:max-w-4xl z-40"
-          : "w-full"
+          ? "w-full lg:w-[142%] lg:max-w-4xl -translate-y-1 z-40"
+          : size === "compact" && isOpen
+            ? "w-full -translate-y-0.5 z-40"
+            : "w-full"
       }`}
     >
       <label htmlFor={inputId} className="sr-only">
         Search tools
       </label>
       <div
-        className={`relative flex items-center transition-all duration-300 ${
+        className={`relative flex items-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           size === "hero"
             ? `rounded-2xl border bg-white p-1.5 ${
                 isOpen
-                  ? "border-[#111111] shadow-xl ring-1 ring-[#111111]/10"
+                  ? "border-[#111111] shadow-2xl ring-1 ring-[#111111]/10"
                   : "border-[var(--border-default)] shadow-sm"
               }`
-            : ""
+            : isOpen
+              ? "rounded-xl shadow-lg ring-1 ring-[#111111]/10"
+              : ""
         }`}
       >
         <Search
@@ -206,10 +217,10 @@ export function GlobalSearch({
           id={listboxId}
           role="listbox"
           aria-label="Matching tools"
-          className={`absolute top-full z-50 mt-2 overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-xl ${
+          className={`animate-hero-float absolute top-full z-50 mt-2 overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xl ${
             size === "hero"
               ? "left-0 right-0"
-              : "right-0 left-auto w-[min(92vw,380px)]"
+              : "right-0 left-auto w-[min(92vw,420px)]"
           }`}
         >
           {results.length > 0 ? (

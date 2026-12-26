@@ -70,6 +70,7 @@ export function HeaderClient({
   );
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [headerSearchFocused, setHeaderSearchFocused] = useState(false);
   const [expandedMobileCat, setExpandedMobileCat] = useState<string | null>(
     categories[0]?.id ?? null
   );
@@ -155,8 +156,15 @@ export function HeaderClient({
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5">
+          {/* Desktop Navigation — hides smoothly when header search is active */}
+          <nav
+            aria-label="Main navigation"
+            className={`hidden lg:flex items-center gap-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              headerSearchFocused
+                ? "lg:hidden opacity-0 pointer-events-none"
+                : "opacity-100"
+            }`}
+          >
             <Link
               href="/"
               className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
@@ -573,8 +581,18 @@ export function HeaderClient({
 
         {/* Desktop Search + Language Switcher + Mobile Controls */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="hidden md:block w-40 lg:w-44 xl:w-48">
-            <GlobalSearch items={searchableTools} placeholder={dict.nav.searchPlaceholder} />
+          <div
+            className={`hidden md:block transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              headerSearchFocused
+                ? "w-72 lg:w-[440px] xl:w-[540px]"
+                : "w-40 lg:w-44 xl:w-48"
+            }`}
+          >
+            <GlobalSearch
+              items={searchableTools}
+              placeholder={dict.nav.searchPlaceholder}
+              onOpenChange={setHeaderSearchFocused}
+            />
           </div>
 
           <VisitorRankPill />
