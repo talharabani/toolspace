@@ -297,11 +297,27 @@ export function HomeShowcaseClient({
       {/* 3D Perspective 3-Card Coverflow Stage (Minimal Poster Style) */}
       {marqueeTools.length > 0 ? (
         <section
-          aria-label="Featured Tools Showcase"
-          className="relative overflow-hidden py-6 sm:py-10"
+          aria-labelledby="coverflow-deck-heading"
+          className="relative overflow-hidden py-4 sm:py-8"
           onMouseEnter={() => setIsCoverPaused(true)}
           onMouseLeave={() => setIsCoverPaused(false)}
         >
+          <div className="mx-auto mb-6 max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+              Interactive Tool Deck
+            </p>
+            <h2
+              id="coverflow-deck-heading"
+              className="mt-2 text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-4xl"
+            >
+              Explore all {marqueeTools.length} tools at a glance
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Browse every utility in our collection and click any card to launch
+              it instantly.
+            </p>
+          </div>
+
           <div
             className="relative mx-auto flex h-[340px] w-full max-w-4xl items-center justify-center sm:h-[390px]"
             style={{ perspective: "1100px" }}
