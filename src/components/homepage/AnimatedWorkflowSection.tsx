@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Download, Heart, MousePointer2, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Download, Heart, MousePointer2 } from "lucide-react";
 
 export function AnimatedWorkflowSection() {
   // 4-phase loop (0: uploading, 1: uploaded + clicking enhance, 2: enhancing done, 3: before/after sweep)
@@ -122,11 +122,11 @@ export function AnimatedWorkflowSection() {
               </div>
               <ul className="space-y-1 text-[11px] text-[var(--text-secondary)]">
                 <li className="flex items-center gap-1.5">
-                  <Sparkles className="h-3 w-3 shrink-0 text-[#111111]" aria-hidden="true" />
+                  <Check className="h-3 w-3 shrink-0 text-[#111111]" aria-hidden="true" />
                   <span>Sharpens fine details</span>
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <Sparkles className="h-3 w-3 shrink-0 text-[#111111]" aria-hidden="true" />
+                  <Check className="h-3 w-3 shrink-0 text-[#111111]" aria-hidden="true" />
                   <span>Keeps face &amp; lighting</span>
                 </li>
               </ul>

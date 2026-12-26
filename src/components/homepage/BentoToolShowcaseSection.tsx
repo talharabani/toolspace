@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Link2, Music, Send, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, Link2, Music, Send, X } from "lucide-react";
 
 interface BentoCardDef {
   id: string;
@@ -402,9 +402,8 @@ export function BentoToolShowcaseSection() {
                     </div>
                     <ArrowRight className="hidden sm:block h-3.5 w-3.5 shrink-0 text-[#111111]" />
                     <div className="flex-[1.3] rounded-lg border border-[#111111]/20 bg-[#111111]/90 px-3 py-2 text-[11px] text-white backdrop-blur-xs shadow-2xs transition-all duration-500">
-                      <div className="flex items-center gap-1 text-[9px] uppercase tracking-wider text-white/75">
-                        <Sparkles className="h-2.5 w-2.5" />
-                        <span>AI Prompt</span>
+                      <div className="text-[9px] uppercase tracking-wider text-white/75">
+                        AI Prompt
                       </div>
                       <div className="mt-0.5 truncate text-white">
                         {activeStep
@@ -481,8 +480,7 @@ export function BentoToolShowcaseSection() {
                 )}
 
                 {card.effect === "zoom-compress" && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/15 bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-[#111111] backdrop-blur-xs shadow-2xs">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#111111] animate-pulse" />
+                  <span className="inline-block rounded-md border border-[#111111]/15 bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-[#111111] backdrop-blur-xs shadow-2xs">
                     {activeStep ? "310 KB (-87%)" : "2.4 MB → Compressed"}
                   </span>
                 )}
@@ -550,8 +548,7 @@ export function BentoToolShowcaseSection() {
                 )}
 
                 {(card.effect === "split-blur" || card.effect === "split-cutout") && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#111111]/80 px-2.5 py-0.5 text-[10px] font-semibold text-white/90 backdrop-blur-xs">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                  <span className="inline-block rounded-md border border-white/20 bg-[#111111]/80 px-2.5 py-0.5 text-[10px] font-semibold text-white/90 backdrop-blur-xs">
                     {card.effect === "split-blur" ? "Before → After HD" : "Transparent PNG"}
                   </span>
                 )}

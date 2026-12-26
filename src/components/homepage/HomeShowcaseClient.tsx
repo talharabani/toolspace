@@ -15,7 +15,6 @@ import {
   Megaphone,
   Music,
   Palette,
-  Sparkles,
   UserCheck,
   Video,
 } from "lucide-react";
@@ -57,7 +56,6 @@ const HERO_SLIDES = [
     image: "/images/showcase/bg-boy-cutout.webp",
     imageBg: "#b59072",
     objectPos: "object-[50%_72%]",
-    liveTag: "Transparent PNG Ready",
   },
   {
     badge: "Creator Analytics",
@@ -69,7 +67,6 @@ const HERO_SLIDES = [
     image: "/images/showcase/bento-youtube.webp",
     imageBg: "#d98e6c",
     objectPos: "object-center",
-    liveTag: "Est. RPM & Monthly Views",
   },
   {
     badge: "Audio Recognition",
@@ -81,7 +78,6 @@ const HERO_SLIDES = [
     image: "/images/showcase/bento-song.webp",
     imageBg: "#b07e5c",
     objectPos: "object-center",
-    liveTag: "Audio Fingerprint Match",
   },
   {
     badge: "Email & CSV",
@@ -93,7 +89,6 @@ const HERO_SLIDES = [
     image: "/images/showcase/bento-email.webp",
     imageBg: "#e3a79f",
     objectPos: "object-center",
-    liveTag: "Active vs Bounced Split",
   },
 ];
 
@@ -221,34 +216,22 @@ export function HeroAnimatedPreview() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/20 to-black/25"
         />
 
-        {/* Top Overlay Controls: Badge + Slide Dots */}
-        <div className="absolute inset-x-4 top-4 z-10 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#111111]/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
-            <Sparkles className="h-3 w-3" aria-hidden="true" />
-            {slide.badge}
-          </span>
-          <div className="flex items-center gap-1.5 rounded-full bg-[#111111]/60 px-2.5 py-1.5 backdrop-blur-md">
-            {HERO_SLIDES.map((s, idx) => (
-              <button
-                key={s.title}
-                type="button"
-                aria-label={`Preview ${s.title}`}
-                onClick={() => setActiveIndex(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === activeIndex
-                    ? "w-5 bg-white"
-                    : "w-1.5 bg-white/40 hover:bg-white/75"
-                }`}
-              />
-            ))}
-          </div>
+        {/* Top-Right Slide Dots */}
+        <div className="absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full bg-[#111111]/60 px-2.5 py-1.5 backdrop-blur-md">
+          {HERO_SLIDES.map((s, idx) => (
+            <button
+              key={s.title}
+              type="button"
+              aria-label={`Preview ${s.title}`}
+              onClick={() => setActiveIndex(idx)}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                idx === activeIndex
+                  ? "w-5 bg-white"
+                  : "w-1.5 bg-white/40 hover:bg-white/75"
+              }`}
+            />
+          ))}
         </div>
-
-        {/* Bottom-Left Live Status Pill */}
-        <span className="absolute bottom-3 left-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#111111]/80 px-2.5 py-1 text-[10px] font-semibold text-white/95 backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          {slide.liveTag}
-        </span>
       </div>
 
       {/* Bottom Content Panel */}
@@ -257,7 +240,10 @@ export function HeroAnimatedPreview() {
           key={slide.title}
           className="min-h-[112px] transition-all duration-300"
         >
-          <h2 className="text-xl font-extrabold tracking-[-0.035em] text-white sm:text-2xl">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
+            {slide.badge}
+          </p>
+          <h2 className="mt-1 text-xl font-extrabold tracking-[-0.035em] text-white sm:text-2xl">
             {slide.title}
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-white/75">

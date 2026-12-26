@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, Layers, ShieldCheck, Zap } from "lucide-react";
 import { HomeFaqSection } from "@/components/homepage/HomeFaqSection";
 import { AnimatedWorkflowSection } from "@/components/homepage/AnimatedWorkflowSection";
 import { BentoToolShowcaseSection } from "@/components/homepage/BentoToolShowcaseSection";
@@ -295,10 +295,9 @@ export default function HomePage() {
 
         <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-xs">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <p className="text-xs font-semibold uppercase tracking-widest text-white/65">
               All-in-One Utility Suite
-            </span>
+            </p>
             <h2
               id="directory-cta-heading"
               className="text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] sm:text-3xl"
