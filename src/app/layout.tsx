@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/navigation/Footer";
+import { FloatingBottomDock } from "@/components/navigation/FloatingBottomDock";
 import { Header } from "@/components/navigation/Header";
 import { ToolSidebar } from "@/components/navigation/ToolSidebar";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
@@ -152,6 +153,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </main>
             </div>
             <Footer />
+            <FloatingBottomDock />
             <CookieConsentBanner />
             <WelcomeOnboardingModal />
           </VisitorProvider>

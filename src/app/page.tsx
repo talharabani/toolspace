@@ -3,6 +3,7 @@ import { ArrowRight, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { HomeFaqSection } from "@/components/homepage/HomeFaqSection";
 import { AnimatedWorkflowSection } from "@/components/homepage/AnimatedWorkflowSection";
 import { BentoToolShowcaseSection } from "@/components/homepage/BentoToolShowcaseSection";
+import { EditorialSplitSection } from "@/components/homepage/EditorialSplitSection";
 import { TopToolsOrbitSection } from "@/components/homepage/TopToolsOrbitSection";
 import {
   HeroAnimatedPreview,
@@ -250,12 +251,17 @@ export default function HomePage() {
       </section>
       </RevealOnScroll>
 
-      {/* 2, 3, 4: Horizontal Marquee, Visual Suites, Scenarios & Persona Tabs */}
+      {/* 2, 3, 4: Horizontal Marquee, Scenarios & Persona Tabs */}
       <RevealOnScroll>
         <HomeShowcaseClient
           scenarioGroups={scenarioGroups}
           marqueeTools={marqueeTools}
         />
+      </RevealOnScroll>
+
+      {/* 4A. Editorial Asymmetric Split Showcase */}
+      <RevealOnScroll>
+        <EditorialSplitSection totalTools={allPublished.length} />
       </RevealOnScroll>
 
       {/* 4B. Animated 3-Step Workflow Showcase */}
