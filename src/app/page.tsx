@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { HomeFaqSection } from "@/components/homepage/HomeFaqSection";
 import { AnimatedWorkflowSection } from "@/components/homepage/AnimatedWorkflowSection";
+import { BentoToolShowcaseSection } from "@/components/homepage/BentoToolShowcaseSection";
 import { TopToolsOrbitSection } from "@/components/homepage/TopToolsOrbitSection";
 import {
   HeroAnimatedPreview,
@@ -254,6 +255,9 @@ export default function HomePage() {
 
       {/* 4B. Animated 3-Step Workflow Showcase */}
       <AnimatedWorkflowSection />
+
+      {/* 4C. Auto-Animated 12-Card Bento Tool Showcase */}
+      <BentoToolShowcaseSection />
 
       {/* 5. Compact Visual CTA + Open Full Directory */}
       <section
