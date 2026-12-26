@@ -60,7 +60,7 @@ export function AnimatedWorkflowSection() {
               <img
                 src="/samples/demo-before.jpg"
                 alt="Sample portrait uploaded to OmniTools"
-                className="h-full w-full object-cover blur-[1.2px]"
+                className="h-full w-full object-cover object-top blur-[1.2px]"
               />
             </div>
 
@@ -110,7 +110,7 @@ export function AnimatedWorkflowSection() {
               <img
                 src="/samples/demo-before.jpg"
                 alt="Processing preview"
-                className={`h-full w-full object-cover transition-all duration-700 ${
+                className={`h-full w-full object-cover object-top transition-all duration-700 ${
                   isEnhanced ? "blur-0 contrast-105" : "blur-[1.5px]"
                 }`}
               />
@@ -186,7 +186,7 @@ export function AnimatedWorkflowSection() {
             <img
               src="/samples/demo-before.jpg"
               alt="Enhanced clear photo result"
-              className="h-full w-full object-cover contrast-105"
+              className="h-full w-full object-cover object-[50%_22%] contrast-105"
             />
 
             {/* Blurred Before Layer (Clipped dynamically) */}
@@ -199,7 +199,7 @@ export function AnimatedWorkflowSection() {
                 src="/samples/demo-before.jpg"
                 alt=""
                 aria-hidden="true"
-                className="h-full w-full max-w-none object-cover blur-[3px] brightness-95"
+                className="h-full w-full max-w-none object-cover object-[50%_22%] blur-[3px] brightness-95"
                 style={{ width: "340px" }}
               />
             </div>
@@ -226,7 +226,7 @@ export function AnimatedWorkflowSection() {
                 src="/samples/demo-before.jpg"
                 alt=""
                 aria-hidden="true"
-                className="h-10 w-8 rounded object-cover"
+                className="h-10 w-8 rounded object-cover object-top"
               />
               <span className="rounded bg-white px-1 py-0.5 text-[9px] font-bold text-[#111111]">
                 HD
