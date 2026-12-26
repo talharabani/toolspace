@@ -288,18 +288,76 @@ export function BentoToolShowcaseSection() {
               )}
 
               {card.effect === "redact" && (
-                <div className="rounded-lg border border-white/20 bg-[#111111]/85 p-2.5 text-[10px] backdrop-blur-xs space-y-1.5">
-                  <div className="flex items-center justify-between text-white/60">
-                    <span>Screenshot.png</span>
-                    <span className="rounded bg-white/15 px-1.5 py-0.5 text-[9px] text-white">
-                      {activeStep ? "Edited ✓" : "Editing..."}
-                    </span>
+                <div className="relative h-[108px] w-full overflow-hidden rounded-xl border border-white/20 bg-[#f3f3f0] shadow-inner">
+                  {/* Edited Layer (Full Base: "Ready to launch!" + Arrow + Blurred Email) */}
+                  <div className="absolute inset-0 flex flex-col justify-between bg-white p-2.5 text-[#111111]">
+                    <div className="flex items-center justify-between border-b border-[#e5e5e5] pb-1">
+                      <div className="flex items-center gap-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/40" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/20" />
+                      </div>
+                      <span className="text-[8px] font-bold uppercase tracking-wider text-[#666666]">
+                        Edited
+                      </span>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-semibold text-white">
+                          Ready to launch!
+                        </span>
+                        <span className="text-[11px] font-bold text-[#111111]">
+                          &larr;
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1 rounded-md bg-[#f1f1ef] px-2 py-0.5 text-[9px] text-[#333333]">
+                        <span>Email:</span>
+                        <span className="rounded bg-[#111111]/25 px-1 text-transparent select-none blur-[2px]">
+                          alex@site.com
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between gap-2 rounded bg-white/10 px-2 py-1">
-                    <span className="font-medium text-white transition-all duration-300">
-                      {activeStep ? "Where are you?" : "How are you?"}
+
+                  {/* Original Layer (Clipped Left by Sweeping Bar: "How are you?" + Clear Email) */}
+                  <div
+                    className="absolute inset-y-0 left-0 overflow-hidden transition-all duration-700 ease-in-out"
+                    style={{ width: `${sweepPct}%` }}
+                  >
+                    <div
+                      className="flex h-full flex-col justify-between bg-[#fafafa] p-2.5 text-[#111111]"
+                      style={{ width: "260px" }}
+                    >
+                      <div className="flex items-center justify-between border-b border-[#e5e5e5] pb-1">
+                        <div className="flex items-center gap-1">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/40" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/20" />
+                        </div>
+                        <span className="text-[8px] font-bold uppercase tracking-wider text-[#666666]">
+                          Original
+                        </span>
+                      </div>
+                      <div className="space-y-1">
+                        <div className="inline-block rounded-md bg-[#e8e8e4] px-2 py-0.5 text-[10px] font-medium text-[#111111]">
+                          How are you?
+                        </div>
+                        <div className="rounded-md bg-[#e8e8e4] px-2 py-0.5 text-[9px] text-[#333333] whitespace-nowrap">
+                          Email: alex@example.com
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Sweeping Vertical Split Bar */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#111111] shadow-sm transition-all duration-700 ease-in-out"
+                    style={{ left: `${sweepPct}%` }}
+                  >
+                    <span className="absolute left-1/2 top-1/2 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#111111] text-[8px] font-bold text-white shadow">
+                      &harr;
                     </span>
-                    <span className="h-2.5 w-8 rounded-xs bg-white/30 blur-[1px]" />
                   </div>
                 </div>
               )}
