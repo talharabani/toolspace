@@ -687,7 +687,7 @@ export function HomeShowcaseClient({
                     style={{
                       filter: `contrast(${(0.9 + studioEdgeRefine / 450).toFixed(2)}) drop-shadow(0 ${Math.round(studioEdgeRefine / 14)}px ${Math.round(studioEdgeRefine / 7)}px rgba(0,0,0,${(0.15 + studioEdgeRefine / 240).toFixed(2)}))`,
                     }}
-                    className="h-full w-full object-cover transition-all duration-150"
+                    className="h-full w-full object-cover object-[50%_18%] transition-all duration-150"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 text-center">
                     <span className="inline-block max-w-full truncate rounded-full bg-white px-3 py-0.5 text-[10px] font-bold text-[#111111] shadow-xs">
@@ -781,7 +781,7 @@ export function HomeShowcaseClient({
                 <img
                   src="/samples/demo-cutout.png"
                   alt="Transparent cutout preview"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-[50%_18%]"
                 />
               </div>
               <div>
