@@ -120,12 +120,8 @@ export function GlobalSearch({
   return (
     <div
       ref={containerRef}
-      className={`relative transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        size === "hero" && isOpen
-          ? "w-full lg:w-[142%] lg:max-w-4xl -translate-y-1 z-40"
-          : size === "compact" && isOpen
-            ? "w-full -translate-y-0.5 z-40"
-            : "w-full"
+      className={`relative w-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isOpen ? "-translate-y-0.5 z-40" : ""
       }`}
     >
       <label htmlFor={inputId} className="sr-only">
