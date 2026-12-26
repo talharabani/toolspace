@@ -15,7 +15,6 @@ import {
   Megaphone,
   Music,
   Palette,
-  UserCheck,
   Video,
 } from "lucide-react";
 import { ToolIcon } from "@/components/ui/ToolIcon";
@@ -102,6 +101,8 @@ const PERSONAS = [
       "Research YouTube channel monthly views and AdSense RPM estimates, remove background noise from videos, identify music tracks, and export thumbnails or clips cleanly.",
     href: "/youtube-channel-analyzer",
     cta: "Open YouTube Analyzer",
+    image: "/images/showcase/bento-youtube.webp",
+    imageBg: "#d98e6c",
     tools: [
       { name: "YouTube Channel Analyzer", href: "/youtube-channel-analyzer" },
       { name: "Song Identifier", href: "/song-identifier" },
@@ -117,6 +118,8 @@ const PERSONAS = [
       "Remove image backgrounds in one click, unblur photos, crop or resize assets for social platforms, convert HEIC/WebP/SVG, and edit screenshots visually.",
     href: "/image-background-remover",
     cta: "Open Background Remover",
+    image: "/images/showcase/bento-promptcraft.webp",
+    imageBg: "#f2b08b",
     tools: [
       { name: "AI Background Remover", href: "/image-background-remover" },
       { name: "Unblur & Sharpen Image", href: "/unblur-image" },
@@ -132,6 +135,8 @@ const PERSONAS = [
       "Clean CSV email lists to reduce bounce rates, inspect HTTP redirect chains, generate schema markup, preview Google SERPs, and write cleaner copy.",
     href: "/email-list-verifier",
     cta: "Open Email Verifier",
+    image: "/images/showcase/bento-reel.webp",
+    imageBg: "#ec9e7c",
     tools: [
       { name: "CSV Email List Verifier", href: "/email-list-verifier" },
       { name: "Redirect Checker", href: "/redirect-checker" },
@@ -147,6 +152,8 @@ const PERSONAS = [
       "Format and validate JSON, test regular expressions safely, generate CSS Grid/Flexbox/Gradients, encode Base64, and convert timestamps in seconds.",
     href: "/json-formatter",
     cta: "Open JSON Formatter",
+    image: "/images/showcase/bento-email.webp",
+    imageBg: "#e3a79f",
     tools: [
       { name: "JSON Formatter", href: "/json-formatter" },
       { name: "Regex Tester", href: "/regex-tester" },
@@ -162,6 +169,8 @@ const PERSONAS = [
       "Merge and compress PDFs, convert Word or Excel files to PDF, calculate GPA/CGPA, summarize long readings, and translate across 12+ languages.",
     href: "/merge-pdf",
     cta: "Open Merge PDF",
+    image: "/images/showcase/bento-pdf.webp",
+    imageBg: "#e5b289",
     tools: [
       { name: "Merge PDF", href: "/merge-pdf" },
       { name: "Word to PDF", href: "/word-to-pdf" },
@@ -177,6 +186,8 @@ const PERSONAS = [
       "Generate professional invoices and receipts, verify client email lists, calculate profit margins and taxes, and convert currencies with live rates.",
     href: "/invoice-generator",
     cta: "Open Invoice Generator",
+    image: "/images/showcase/bento-currency.webp",
+    imageBg: "#c49f7e",
     tools: [
       { name: "Invoice Generator", href: "/invoice-generator" },
       { name: "Receipt Generator", href: "/receipt-generator" },
@@ -1007,68 +1018,60 @@ export function HomeShowcaseClient({
           </p>
         </div>
 
-        <div className="grid items-center gap-4 lg:grid-cols-[240px_1fr_240px]">
-          {/* Left 3 Personas */}
-          <div className="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
-            {PERSONAS.slice(0, 3).map((persona) => {
-              const Icon = persona.icon;
-              const active = persona.id === activePersona.id;
-              return (
-                <button
-                  key={persona.id}
-                  type="button"
-                  onClick={() => setSelectedPersonaId(persona.id)}
-                  className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-3 text-left text-xs font-semibold transition-colors cursor-pointer ${
-                    active
-                      ? "border-[#111111] bg-[#111111] text-white"
-                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
-                  }`}
-                >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{persona.label}</span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Clean Centered Persona Tab Bar (Never Clipped) */}
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {PERSONAS.map((persona) => {
+            const Icon = persona.icon;
+            const active = persona.id === activePersona.id;
+            return (
+              <button
+                key={persona.id}
+                type="button"
+                onClick={() => setSelectedPersonaId(persona.id)}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                  active
+                    ? "border-[#111111] bg-[#111111] text-white shadow-xs"
+                    : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:text-[#111111]"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{persona.label}</span>
+              </button>
+            );
+          })}
+        </div>
 
-          {/* Center Persona Detail Card */}
-          <div className="relative overflow-hidden rounded-2xl border border-[#111111] bg-[#0e0e0e] p-6 text-white min-h-[270px] flex flex-col justify-between">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/showcase/creators-camera.webp"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-80 sm:opacity-90"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0e0e0e]/95 via-[#0e0e0e]/80 to-[#0e0e0e]/35"
-            />
-
-            <div className="relative z-10 space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-xs">
-                <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{activePersona.label}</span>
-              </div>
-              <h3 className="text-xl font-bold">{activePersona.title}</h3>
-              <p className="text-sm leading-relaxed text-white/80 max-w-md">
+        {/* Sleek Split Editorial Persona Card */}
+        <div className="group grid overflow-hidden rounded-3xl border border-[var(--border-default)] bg-[#faf9f7] shadow-sm lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="flex flex-col justify-between space-y-5 p-6 sm:p-8">
+            <div className="space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                {activePersona.label}
+              </p>
+              <h3 className="text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[#111111] sm:text-3xl">
+                {activePersona.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)] max-w-lg">
                 {activePersona.description}
               </p>
-              <div className="flex flex-wrap gap-2 pt-1">
+            </div>
+
+            <div className="space-y-4">
+              <div className="flex flex-wrap gap-2">
                 {activePersona.tools.map((t) => (
                   <Link
                     key={t.href}
                     href={t.href}
-                    className="rounded-md border border-white/20 bg-[#0e0e0e]/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-xs hover:bg-white hover:text-[#111111] transition-colors"
+                    className="rounded-lg border border-[var(--border-default)] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white"
                   >
                     {t.name}
                   </Link>
                 ))}
               </div>
-              <div className="pt-2">
+              <div>
                 <Link
                   href={activePersona.href}
-                  className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-[#e5e5e2]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#111111] bg-[#111111] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
                 >
                   <span>{activePersona.cta}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1077,27 +1080,17 @@ export function HomeShowcaseClient({
             </div>
           </div>
 
-          {/* Right 3 Personas */}
-          <div className="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
-            {PERSONAS.slice(3, 6).map((persona) => {
-              const Icon = persona.icon;
-              const active = persona.id === activePersona.id;
-              return (
-                <button
-                  key={persona.id}
-                  type="button"
-                  onClick={() => setSelectedPersonaId(persona.id)}
-                  className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-3 text-left text-xs font-semibold transition-colors cursor-pointer ${
-                    active
-                      ? "border-[#111111] bg-[#111111] text-white"
-                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white"
-                  }`}
-                >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{persona.label}</span>
-                </button>
-              );
-            })}
+          <div
+            className="relative min-h-[240px] sm:min-h-[290px] overflow-hidden"
+            style={{ backgroundColor: activePersona.imageBg }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={activePersona.image}
+              src={activePersona.image}
+              alt={activePersona.title}
+              className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+            />
           </div>
         </div>
       </section>
