@@ -54,7 +54,10 @@ const HERO_SLIDES = [
     href: "/image-background-remover",
     cta: "Use Background Remover",
     stats: ["100% Browser-Side", "PNG Transparent", "No Sign-Up"],
-    image: "/images/showcase/ai-vision.webp",
+    image: "/images/showcase/bg-boy-cutout.webp",
+    imageBg: "#b59072",
+    objectPos: "object-[50%_72%]",
+    liveTag: "Transparent PNG Ready",
   },
   {
     badge: "Creator Analytics",
@@ -63,7 +66,10 @@ const HERO_SLIDES = [
     href: "/youtube-channel-analyzer",
     cta: "Analyze YouTube Channel",
     stats: ["Live Channel Stats", "RPM Presets", "Recent 15 Videos"],
-    image: "/images/showcase/media-core.webp",
+    image: "/images/showcase/bento-youtube.webp",
+    imageBg: "#d98e6c",
+    objectPos: "object-center",
+    liveTag: "Est. RPM & Monthly Views",
   },
   {
     badge: "Audio Recognition",
@@ -72,7 +78,10 @@ const HERO_SLIDES = [
     href: "/song-identifier",
     cta: "Identify a Song",
     stats: ["MP3 / WAV / Mic", "Lyrics + AI Match", "YouTube & Spotify"],
-    image: "/images/showcase/audio-wave.webp",
+    image: "/images/showcase/bento-song.webp",
+    imageBg: "#b07e5c",
+    objectPos: "object-center",
+    liveTag: "Audio Fingerprint Match",
   },
   {
     badge: "Email & CSV",
@@ -81,7 +90,10 @@ const HERO_SLIDES = [
     href: "/email-list-verifier",
     cta: "Verify Email List",
     stats: ["Live DNS MX", "Active vs Bounced", "Instant CSV Export"],
-    image: "/images/showcase/media-core.webp",
+    image: "/images/showcase/bento-email.webp",
+    imageBg: "#e3a79f",
+    objectPos: "object-center",
+    liveTag: "Active vs Bounced Split",
   },
 ];
 
@@ -191,49 +203,72 @@ export function HeroAnimatedPreview() {
   const slide = HERO_SLIDES[activeIndex];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-sm">
-      {/* Subtle animated geometric pulse in corner (no image behind text) */}
+    <div className="group relative overflow-hidden rounded-3xl border border-[#222222] bg-[#111111] text-white shadow-xl">
+      {/* Top Visual Artwork Stage */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-white/10 bg-white/[0.03] animate-pulse"
-      />
-      <div className="relative z-10">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+        className="relative h-44 w-full overflow-hidden transition-colors duration-500"
+        style={{ backgroundColor: slide.imageBg }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          key={slide.image}
+          src={slide.image}
+          alt={slide.title}
+          className={`h-full w-full object-cover ${slide.objectPos} transition-transform duration-700 group-hover:scale-105`}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/20 to-black/25"
+        />
+
+        {/* Top Overlay Controls: Badge + Slide Dots */}
+        <div className="absolute inset-x-4 top-4 z-10 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#111111]/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
             <Sparkles className="h-3 w-3" aria-hidden="true" />
             {slide.badge}
           </span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 rounded-full bg-[#111111]/60 px-2.5 py-1.5 backdrop-blur-md">
             {HERO_SLIDES.map((s, idx) => (
               <button
                 key={s.title}
                 type="button"
                 aria-label={`Preview ${s.title}`}
                 onClick={() => setActiveIndex(idx)}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === activeIndex ? "w-6 bg-white" : "w-2 bg-white/30 hover:bg-white/55"
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeIndex
+                    ? "w-5 bg-white"
+                    : "w-1.5 bg-white/40 hover:bg-white/75"
                 }`}
               />
             ))}
           </div>
         </div>
 
+        {/* Bottom-Left Live Status Pill */}
+        <span className="absolute bottom-3 left-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#111111]/80 px-2.5 py-1 text-[10px] font-semibold text-white/95 backdrop-blur-md">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          {slide.liveTag}
+        </span>
+      </div>
+
+      {/* Bottom Content Panel */}
+      <div className="p-5 sm:p-6">
         <div
           key={slide.title}
-          className="mt-6 min-h-[132px] transition-all duration-300"
+          className="min-h-[112px] transition-all duration-300"
         >
-          <h2 className="text-2xl font-bold tracking-tight text-white">
+          <h2 className="text-xl font-extrabold tracking-[-0.035em] text-white sm:text-2xl">
             {slide.title}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-white/80">
+          <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-white/75">
             {slide.subtitle}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-3.5 flex flex-wrap gap-1.5">
             {slide.stats.map((stat) => (
               <span
                 key={stat}
-                className="rounded-md border border-white/20 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/90"
+                className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-medium text-white/90"
               >
                 {stat}
               </span>
@@ -241,15 +276,17 @@ export function HeroAnimatedPreview() {
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
+        <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
           <Link
             href={slide.href}
-            className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-[#e5e5e2]"
+            className="inline-flex items-center gap-2 rounded-xl border border-white bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-[#e5e5e2]"
           >
             <span>{slide.cta}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
-          <span className="text-[11px] text-white/65">Instant • Free</span>
+          <span className="text-[11px] font-medium text-white/60">
+            Instant &bull; Free
+          </span>
         </div>
       </div>
     </div>
