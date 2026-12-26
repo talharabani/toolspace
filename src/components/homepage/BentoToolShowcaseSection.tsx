@@ -51,7 +51,7 @@ const BENTO_CARDS: BentoCardDef[] = [
     subtitle: "Isolate subjects with clean transparent PNG cutouts.",
     href: "/image-background-remover",
     spanClass: "lg:col-span-1 lg:row-span-2",
-    image: "/samples/demo-cutout.png",
+    image: "/images/showcase/bg-boy-cutout.png",
     effect: "split-cutout",
   },
   {
@@ -229,7 +229,7 @@ export function BentoToolShowcaseSection() {
                 <img
                   src={card.image}
                   alt={card.title}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_78%] transition-transform duration-700 group-hover:scale-105"
                 />
                 <div
                   className="pointer-events-none absolute inset-y-0 left-0 overflow-hidden transition-all duration-700 ease-in-out"
@@ -237,10 +237,10 @@ export function BentoToolShowcaseSection() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/samples/demo-before.jpg"
+                    src="/images/showcase/bg-boy-original.jpg"
                     alt=""
                     aria-hidden="true"
-                    className="h-full w-full max-w-none object-cover"
+                    className="h-full w-full max-w-none object-cover object-[50%_78%]"
                     style={{ width: "320px" }}
                   />
                 </div>
