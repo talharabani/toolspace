@@ -158,47 +158,72 @@ export default function HomePage() {
       {/* 1. Centered High-Impact Hero Section (Top) */}
       <section
         aria-labelledby="hero-heading"
-        className="mx-auto max-w-5xl pt-4 pb-2 text-center sm:pt-8"
+        className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-[var(--border-default)] bg-gradient-to-b from-[#ffffff] via-[#faf8f5] to-[#f3ede6] px-5 py-12 text-center shadow-sm sm:px-10 sm:py-16"
       >
-        <div className="animate-hero-float inline-flex items-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs">
-          <span className="h-2 w-2 rounded-full bg-[#111111]" aria-hidden="true" />
-          <span>{allPublished.length} free browser tools</span>
-          <span className="text-[var(--text-muted)]">&bull;</span>
-          <span className="text-[var(--text-secondary)]">Built by DevelopSuit</span>
-        </div>
+        {/* Subtle Architectural Grid + Warm Studio Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(17,17,17,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,17,17,0.035) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+            maskImage:
+              "radial-gradient(ellipse at center, black 35%, transparent 80%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse at center, black 35%, transparent 80%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(232,168,137,0.22),transparent_60%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_85%,rgba(200,155,123,0.16),transparent_50%)]"
+        />
 
-        <h1
-          id="hero-heading"
-          className="animate-hero-float-1 mt-6 text-4xl font-extrabold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl lg:text-[74px] xl:text-[86px] xl:leading-[1.03]"
-        >
-          Use everyday online tools{" "}
-          <span className="block text-[#555552]">faster than ever before.</span>
-        </h1>
+        <div className="relative z-10 mx-auto max-w-5xl">
+          <div className="animate-hero-float inline-flex items-center gap-2 rounded-full border border-[var(--border-default)] bg-white/90 px-4 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-xs backdrop-blur-xs">
+            <span className="h-2 w-2 rounded-full bg-[#111111]" aria-hidden="true" />
+            <span>{allPublished.length} free browser tools</span>
+            <span className="text-[var(--text-muted)]">&bull;</span>
+            <span className="text-[var(--text-secondary)]">Built by DevelopSuit</span>
+          </div>
 
-        <p className="animate-hero-float-2 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-          Convert, edit, create and calculate in seconds. Your everyday online
-          tools for video, audio, PDF, images, and AI — all in one place.
-        </p>
-
-        <div className="animate-hero-float-3 mt-7 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/tools"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#111111] bg-[#111111] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#2a2a2a]"
+          <h1
+            id="hero-heading"
+            className="animate-hero-float-1 mt-6 text-4xl font-extrabold tracking-[-0.035em] text-[var(--text-primary)] drop-shadow-[0_8px_24px_rgba(17,17,17,0.10)] sm:text-6xl lg:text-[74px] xl:text-[86px] xl:leading-[1.03]"
           >
-            <span>Start for free</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/categories"
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
-          >
-            <span>Browse categories</span>
-          </Link>
-        </div>
+            Use everyday online tools{" "}
+            <span className="block text-[#555552]">faster than ever before.</span>
+          </h1>
 
-        <p className="mt-4 text-xs text-[var(--text-muted)]">
-          No sign-up &middot; No credit card &middot; 100% Free
-        </p>
+          <p className="animate-hero-float-2 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+            Convert, edit, create and calculate in seconds. Your everyday online
+            tools for video, audio, PDF, images, and AI — all in one place.
+          </p>
+
+          <div className="animate-hero-float-3 mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/tools"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#111111] bg-[#111111] px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-[#2a2a2a] hover:shadow-lg"
+            >
+              <span>Start for free</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/categories"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-white/95 px-6 py-3 text-sm font-semibold text-[var(--text-primary)] shadow-xs transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+            >
+              <span>Browse categories</span>
+            </Link>
+          </div>
+
+          <p className="mt-4 text-xs text-[var(--text-muted)]">
+            No sign-up &middot; No credit card &middot; 100% Free
+          </p>
+        </div>
       </section>
 
       {/* 1B. Split Search & Animated Tool Preview Section */}

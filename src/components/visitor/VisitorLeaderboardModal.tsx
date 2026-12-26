@@ -14,15 +14,9 @@ export function VisitorLeaderboardModal() {
   } = useVisitor();
 
   const [editing, setEditing] = useState(false);
-  const [draftName, setDraftName] = useState("");
+  const [draftName, setDraftName] = useState(profile?.displayName ?? "");
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (profile?.displayName) {
-      setDraftName(profile.displayName);
-    }
-  }, [profile?.displayName]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -196,7 +190,10 @@ export function VisitorLeaderboardModal() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => setEditing(true)}
+                    onClick={() => {
+                      setDraftName(profile.displayName);
+                      setEditing(true);
+                    }}
                     className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold text-[#111111] hover:bg-[#f1f1ef] cursor-pointer"
                   >
                     <Pencil className="h-3 w-3" aria-hidden="true" />

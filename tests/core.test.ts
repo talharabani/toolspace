@@ -335,3 +335,24 @@ describe("Visitor Profile & Leaderboard", () => {
     }
   });
 });
+
+describe("Tool Module Loader Integrity", () => {
+  it("maps every registered tool componentKey to an existing module file", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const { getPublishedTools } = await import("../src/config/tools.registry");
+    const loaderSrc = fs.readFileSync(
+      path.join(process.cwd(), "src/features/tools/ToolModuleLoader.tsx"),
+      "utf8"
+    );
+
+    const tools = getPublishedTools();
+    assert.equal(tools.length >= 156, true);
+    for (const tool of tools) {
+      const hasKey =
+        loaderSrc.includes(`"${tool.componentKey}"`) ||
+        loaderSrc.includes(`${tool.componentKey}:`);
+      assert.equal(hasKey, true, `Missing loader key for ${tool.componentKey}`);
+    }
+  });
+});

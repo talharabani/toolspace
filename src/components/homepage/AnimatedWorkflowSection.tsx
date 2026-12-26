@@ -6,14 +6,16 @@ import { ArrowRight, Check, Download, Heart, MousePointer2 } from "lucide-react"
 
 export function AnimatedWorkflowSection() {
   // 4-phase loop (0: uploading, 1: uploaded + clicking enhance, 2: enhancing done, 3: before/after sweep)
-  const [phase, setPhase] = useState(0);
+  const [phase, setPhase] = useState(() =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 3
+      : 0
+  );
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) {
-      setPhase(3);
-      return;
-    }
+    if (mq.matches) return;
     const id = window.setInterval(() => {
       setPhase((prev) => (prev + 1) % 4);
     }, 1700);
