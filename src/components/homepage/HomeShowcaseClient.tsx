@@ -771,19 +771,85 @@ export function HomeShowcaseClient({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white space-y-3 order-1 lg:order-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-white/60">
-              Live Creator &amp; Marketing Intelligence
+          <div className="order-1 lg:order-2 overflow-hidden rounded-2xl border border-[#222222] bg-[#111111] p-5 text-white shadow-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
+                Creator &amp; Marketing Suite
+              </span>
+              <span className="text-[11px] font-medium text-white/75">
+                3 Live Engines
+              </span>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg border border-white/15 bg-white/5 p-3.5">
-                <div className="text-[11px] text-white/65">YouTube Metrics</div>
-                <div className="mt-1 text-sm font-bold">Monthly &amp; Yearly Views</div>
-              </div>
-              <div className="rounded-lg border border-white/15 bg-white/5 p-3.5">
-                <div className="text-[11px] text-white/65">Email Hygiene</div>
-                <div className="mt-1 text-sm font-bold">Active vs Bounced CSV</div>
-              </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              {/* YouTube Mini Card */}
+              <Link
+                href="/youtube-channel-analyzer"
+                className="group overflow-hidden rounded-xl border border-white/12 bg-white/[0.04] transition-all hover:border-white/30 hover:bg-white/[0.08]"
+              >
+                <div className="h-24 w-full overflow-hidden bg-[#d98e6c]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/showcase/bento-youtube.webp"
+                    alt="YouTube Channel Analyzer"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3 space-y-1">
+                  <div className="text-[10px] font-medium text-white/60">
+                    YouTube Stats
+                  </div>
+                  <div className="text-xs font-bold text-white">
+                    1.2M Views &middot; RPM
+                  </div>
+                </div>
+              </Link>
+
+              {/* Song Identifier Mini Card */}
+              <Link
+                href="/song-identifier"
+                className="group overflow-hidden rounded-xl border border-white/12 bg-white/[0.04] transition-all hover:border-white/30 hover:bg-white/[0.08]"
+              >
+                <div className="h-24 w-full overflow-hidden bg-[#b07e5c]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/showcase/bento-song.webp"
+                    alt="Song Identifier"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3 space-y-1">
+                  <div className="text-[10px] font-medium text-white/60">
+                    Audio Finder
+                  </div>
+                  <div className="text-xs font-bold text-white">
+                    MP3 &amp; Mic Match
+                  </div>
+                </div>
+              </Link>
+
+              {/* Email Verifier Mini Card */}
+              <Link
+                href="/email-list-verifier"
+                className="group overflow-hidden rounded-xl border border-white/12 bg-white/[0.04] transition-all hover:border-white/30 hover:bg-white/[0.08]"
+              >
+                <div className="h-24 w-full overflow-hidden bg-[#e3a79f]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/showcase/bento-email.webp"
+                    alt="CSV Email Verifier"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3 space-y-1">
+                  <div className="text-[10px] font-medium text-white/60">
+                    Email Hygiene
+                  </div>
+                  <div className="text-xs font-bold text-white">
+                    Active vs Bounced
+                  </div>
+                </div>
+              </Link>
             </div>
           </div>
         </div>
