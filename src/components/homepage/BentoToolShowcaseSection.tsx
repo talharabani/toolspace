@@ -42,7 +42,7 @@ const BENTO_CARDS: BentoCardDef[] = [
     subtitle: "Restore crisp details to blurry portraits.",
     href: "/unblur-image",
     spanClass: "lg:col-span-1 lg:row-span-1",
-    image: "/samples/demo-before.jpg",
+    image: "/images/showcase/unblur-boy.jpg",
     effect: "split-blur",
   },
   {
@@ -191,7 +191,7 @@ export function BentoToolShowcaseSection() {
                 <img
                   src={card.image}
                   alt={card.title}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover contrast-105"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_32%] contrast-105"
                 />
                 <div
                   className="pointer-events-none absolute inset-y-0 left-0 overflow-hidden transition-all duration-700 ease-in-out"
@@ -202,7 +202,7 @@ export function BentoToolShowcaseSection() {
                     src={card.image}
                     alt=""
                     aria-hidden="true"
-                    className="h-full w-full max-w-none object-cover blur-[3px] brightness-90"
+                    className="h-full w-full max-w-none object-cover object-[50%_32%] blur-[4px] brightness-95"
                     style={{ width: "320px" }}
                   />
                 </div>
