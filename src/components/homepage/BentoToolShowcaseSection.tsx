@@ -171,11 +171,17 @@ export function BentoToolShowcaseSection() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[195px]">
-        {BENTO_CARDS.map((card) => (
+        {BENTO_CARDS.map((card) => {
+          const isLightCard = card.effect === "redact";
+          return (
           <Link
             key={card.id}
             href={card.href}
-            className={`group relative flex min-h-[195px] flex-col justify-end overflow-hidden rounded-2xl border border-[#222222] bg-[#0e0e0e] p-4 text-white shadow-sm transition-transform duration-300 hover:-translate-y-0.5 ${card.spanClass}`}
+            className={`group relative flex min-h-[195px] flex-col justify-end overflow-hidden rounded-2xl border p-4 shadow-sm transition-transform duration-300 hover:-translate-y-0.5 ${
+              isLightCard
+                ? "border-[var(--border-default)] bg-white text-[#111111]"
+                : "border-[#222222] bg-[#0e0e0e] text-white"
+            } ${card.spanClass}`}
           >
             {/* Base Visual Layer */}
             {card.effect === "split-blur" ? (
@@ -243,6 +249,77 @@ export function BentoToolShowcaseSection() {
                   style={{ left: `${sweepPct}%` }}
                 />
               </>
+            ) : card.effect === "redact" ? (
+              <>
+                {/* Full-Bleed Edited Layer (Right) */}
+                <div className="pointer-events-none absolute inset-0 bg-[#ffffff] p-4 text-[#111111]">
+                  <div className="flex items-center justify-between border-b border-[#e5e5e5] pb-1.5">
+                    <div className="flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/40" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/20" />
+                    </div>
+                    <span className="text-[8px] font-bold uppercase tracking-wider text-[#666666]">
+                      Edited
+                    </span>
+                  </div>
+                  <div className="mt-2.5 space-y-1.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-semibold text-white">
+                        Ready to launch!
+                      </span>
+                      <span className="text-xs font-bold text-[#111111]">&larr;</span>
+                    </div>
+                    <div className="inline-flex items-center gap-1 rounded-md bg-[#f1f1ef] px-2 py-0.5 text-[9px] text-[#333333]">
+                      <span>Email:</span>
+                      <span className="rounded bg-[#111111]/25 px-1 text-transparent select-none blur-[2px]">
+                        alex@site.com
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Full-Bleed Original Layer (Clipped Left by Sweeping Bar) */}
+                <div
+                  className="pointer-events-none absolute inset-y-0 left-0 overflow-hidden transition-all duration-700 ease-in-out"
+                  style={{ width: `${sweepPct}%` }}
+                >
+                  <div
+                    className="h-full bg-[#f5f5f3] p-4 text-[#111111]"
+                    style={{ width: "320px" }}
+                  >
+                    <div className="flex items-center justify-between border-b border-[#dedede] pb-1.5">
+                      <div className="flex items-center gap-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/40" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/20" />
+                      </div>
+                      <span className="text-[8px] font-bold uppercase tracking-wider text-[#666666]">
+                        Original
+                      </span>
+                    </div>
+                    <div className="mt-2.5 space-y-1.5">
+                      <div className="inline-block rounded-md bg-[#e4e4e0] px-2 py-0.5 text-[10px] font-medium text-[#111111]">
+                        How are you?
+                      </div>
+                      <div className="inline-block rounded-md bg-[#e4e4e0] px-2 py-0.5 text-[9px] text-[#333333] whitespace-nowrap">
+                        Email: alex@example.com
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Full-Height Sweeping Divider Bar */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-[#111111] shadow-sm transition-all duration-700 ease-in-out"
+                  style={{ left: `${sweepPct}%` }}
+                >
+                  <span className="absolute left-1/2 top-[42%] flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#111111] text-[9px] font-bold text-white shadow">
+                    &harr;
+                  </span>
+                </div>
+              </>
             ) : (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
@@ -254,10 +331,14 @@ export function BentoToolShowcaseSection() {
               />
             )}
 
-            {/* Dark Readability Gradient */}
+            {/* Readability Gradient */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/95 via-[#0a0a0a]/55 to-[#0a0a0a]/25"
+              className={`pointer-events-none absolute inset-0 ${
+                isLightCard
+                  ? "bg-gradient-to-t from-white via-white/85 to-transparent"
+                  : "bg-gradient-to-t from-[#0a0a0a]/95 via-[#0a0a0a]/55 to-[#0a0a0a]/25"
+              }`}
             />
 
             {/* Interactive Mini-UI Visuals Inside Card */}
@@ -287,80 +368,7 @@ export function BentoToolShowcaseSection() {
                 </div>
               )}
 
-              {card.effect === "redact" && (
-                <div className="relative h-[108px] w-full overflow-hidden rounded-xl border border-white/20 bg-[#f3f3f0] shadow-inner">
-                  {/* Edited Layer (Full Base: "Ready to launch!" + Arrow + Blurred Email) */}
-                  <div className="absolute inset-0 flex flex-col justify-between bg-white p-2.5 text-[#111111]">
-                    <div className="flex items-center justify-between border-b border-[#e5e5e5] pb-1">
-                      <div className="flex items-center gap-1">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/40" />
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/20" />
-                      </div>
-                      <span className="text-[8px] font-bold uppercase tracking-wider text-[#666666]">
-                        Edited
-                      </span>
-                    </div>
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-semibold text-white">
-                          Ready to launch!
-                        </span>
-                        <span className="text-[11px] font-bold text-[#111111]">
-                          &larr;
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1 rounded-md bg-[#f1f1ef] px-2 py-0.5 text-[9px] text-[#333333]">
-                        <span>Email:</span>
-                        <span className="rounded bg-[#111111]/25 px-1 text-transparent select-none blur-[2px]">
-                          alex@site.com
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Original Layer (Clipped Left by Sweeping Bar: "How are you?" + Clear Email) */}
-                  <div
-                    className="absolute inset-y-0 left-0 overflow-hidden transition-all duration-700 ease-in-out"
-                    style={{ width: `${sweepPct}%` }}
-                  >
-                    <div
-                      className="flex h-full flex-col justify-between bg-[#fafafa] p-2.5 text-[#111111]"
-                      style={{ width: "260px" }}
-                    >
-                      <div className="flex items-center justify-between border-b border-[#e5e5e5] pb-1">
-                        <div className="flex items-center gap-1">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/40" />
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#111111]/20" />
-                        </div>
-                        <span className="text-[8px] font-bold uppercase tracking-wider text-[#666666]">
-                          Original
-                        </span>
-                      </div>
-                      <div className="space-y-1">
-                        <div className="inline-block rounded-md bg-[#e8e8e4] px-2 py-0.5 text-[10px] font-medium text-[#111111]">
-                          How are you?
-                        </div>
-                        <div className="rounded-md bg-[#e8e8e4] px-2 py-0.5 text-[9px] text-[#333333] whitespace-nowrap">
-                          Email: alex@example.com
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Sweeping Vertical Split Bar */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#111111] shadow-sm transition-all duration-700 ease-in-out"
-                    style={{ left: `${sweepPct}%` }}
-                  >
-                    <span className="absolute left-1/2 top-1/2 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#111111] text-[8px] font-bold text-white shadow">
-                      &harr;
-                    </span>
-                  </div>
-                </div>
-              )}
+              {card.effect === "redact" && null}
 
               {card.effect === "ticker" && (
                 <div className="rounded-lg border border-white/20 bg-[#111111]/85 p-2.5 text-[11px] backdrop-blur-xs">
@@ -508,15 +516,24 @@ export function BentoToolShowcaseSection() {
 
             {/* Bottom Title & Subtitle */}
             <div className="relative z-10 space-y-1">
-              <h3 className="text-base font-bold tracking-tight text-white">
+              <h3
+                className={`text-base font-bold tracking-tight ${
+                  isLightCard ? "text-[#111111]" : "text-white"
+                }`}
+              >
                 {card.title}
               </h3>
-              <p className="text-xs leading-snug text-white/75 line-clamp-2">
+              <p
+                className={`text-xs leading-snug line-clamp-2 ${
+                  isLightCard ? "text-[#4a4a47]" : "text-white/75"
+                }`}
+              >
                 {card.subtitle}
               </p>
             </div>
           </Link>
-        ))}
+          );
+        })}
       </div>
 
       <div className="text-center">
