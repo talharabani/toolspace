@@ -78,7 +78,7 @@ const BENTO_CARDS: BentoCardDef[] = [
     subtitle: "Shrink JPG, PNG & WebP file sizes without losing clarity.",
     href: "/image-compressor",
     spanClass: "lg:col-span-1 lg:row-span-2",
-    image: "/images/showcase/suite-image.jpg",
+    image: "/images/showcase/image-compress-bento.jpg",
     effect: "zoom-compress",
   },
   {
@@ -172,7 +172,8 @@ export function BentoToolShowcaseSection() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[195px]">
         {BENTO_CARDS.map((card) => {
-          const isLightCard = card.effect === "redact";
+          const isLightCard =
+            card.effect === "redact" || card.effect === "zoom-compress";
           return (
           <Link
             key={card.id}
@@ -320,6 +321,39 @@ export function BentoToolShowcaseSection() {
                   </span>
                 </div>
               </>
+            ) : card.effect === "zoom-compress" ? (
+              <>
+                {/* Full-Bleed Compressed Layer (Right) */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+                {/* Clipped Left Original Layer */}
+                <div
+                  className="pointer-events-none absolute inset-y-0 left-0 overflow-hidden transition-all duration-700 ease-in-out"
+                  style={{ width: `${sweepPct}%` }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={card.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-full w-full max-w-none object-cover object-center saturate-125 contrast-95"
+                    style={{ width: "320px" }}
+                  />
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-[#111111]/85 transition-all duration-700 ease-in-out"
+                  style={{ left: `${sweepPct}%` }}
+                >
+                  <span className="absolute left-1/2 top-[42%] flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#111111] text-[9px] font-bold text-white shadow">
+                    &harr;
+                  </span>
+                </div>
+              </>
             ) : (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
@@ -430,20 +464,10 @@ export function BentoToolShowcaseSection() {
               )}
 
               {card.effect === "zoom-compress" && (
-                <div className="rounded-lg border border-white/20 bg-[#111111]/85 p-2.5 text-[10px] backdrop-blur-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/65">photo.png</span>
-                    <span className="font-bold text-white">
-                      {activeStep ? "310 KB (-87%)" : "2.4 MB"}
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15">
-                    <div
-                      className="h-full rounded-full bg-white transition-all duration-700"
-                      style={{ width: activeStep ? "18%" : "100%" }}
-                    />
-                  </div>
-                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/15 bg-white/85 px-2.5 py-0.5 text-[10px] font-semibold text-[#111111] backdrop-blur-xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#111111] animate-pulse" />
+                  {activeStep ? "310 KB (-87%)" : "2.4 MB → Compressed"}
+                </span>
               )}
 
               {card.effect === "badge-pdf" && (
