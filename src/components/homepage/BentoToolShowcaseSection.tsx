@@ -383,7 +383,7 @@ export function BentoToolShowcaseSection() {
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-0 ${
                   isLightCard
-                    ? "bg-gradient-to-t from-white via-white/80 to-transparent"
+                    ? "bg-gradient-to-t from-[#faf8f5]/92 via-[#faf8f5]/30 to-transparent"
                     : "bg-gradient-to-t from-[#0a0a0a]/95 via-[#0a0a0a]/55 to-[#0a0a0a]/25"
                 }`}
               />
