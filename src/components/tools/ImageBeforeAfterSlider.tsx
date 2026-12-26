@@ -99,7 +99,7 @@ function DemoLayer({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={isCutoutAfter ? "/samples/demo-cutout.png" : "/samples/demo-before.jpg"}
+        src={isCutoutAfter ? "/samples/demo-cutout.webp" : "/samples/demo-before.webp"}
         alt={`${variant} sample preview`}
         draggable={false}
         className={`h-full w-full object-cover object-center select-none transition-none ${

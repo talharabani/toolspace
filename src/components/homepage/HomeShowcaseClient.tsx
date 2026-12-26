@@ -54,7 +54,7 @@ const HERO_SLIDES = [
     href: "/image-background-remover",
     cta: "Use Background Remover",
     stats: ["100% Browser-Side", "PNG Transparent", "No Sign-Up"],
-    image: "/images/showcase/ai-vision.jpg",
+    image: "/images/showcase/ai-vision.webp",
   },
   {
     badge: "Creator Analytics",
@@ -63,7 +63,7 @@ const HERO_SLIDES = [
     href: "/youtube-channel-analyzer",
     cta: "Analyze YouTube Channel",
     stats: ["Live Channel Stats", "RPM Presets", "Recent 15 Videos"],
-    image: "/images/showcase/media-core.jpg",
+    image: "/images/showcase/media-core.webp",
   },
   {
     badge: "Audio Recognition",
@@ -72,7 +72,7 @@ const HERO_SLIDES = [
     href: "/song-identifier",
     cta: "Identify a Song",
     stats: ["MP3 / WAV / Mic", "Lyrics + AI Match", "YouTube & Spotify"],
-    image: "/images/showcase/audio-wave.jpg",
+    image: "/images/showcase/audio-wave.webp",
   },
   {
     badge: "Email & CSV",
@@ -81,7 +81,7 @@ const HERO_SLIDES = [
     href: "/email-list-verifier",
     cta: "Verify Email List",
     stats: ["Live DNS MX", "Active vs Bounced", "Instant CSV Export"],
-    image: "/images/showcase/media-core.jpg",
+    image: "/images/showcase/media-core.webp",
   },
 ];
 
@@ -93,7 +93,7 @@ const VISUAL_SUITES = [
       "Remove backgrounds, sharpen blurry photos, and edit screenshots directly in your browser.",
     href: "/image-background-remover",
     cta: "Open Image Studio",
-    image: "/images/showcase/suite-image.jpg",
+    image: "/images/showcase/suite-image.webp",
     alt: "Monochrome glass sphere illustrating image clarity and background removal",
   },
   {
@@ -103,7 +103,7 @@ const VISUAL_SUITES = [
       "Upload any MP3 or record from your mic to identify the song title, artist, and lyrics links.",
     href: "/song-identifier",
     cta: "Try Song Identifier",
-    image: "/images/showcase/suite-audio.jpg",
+    image: "/images/showcase/suite-audio.webp",
     alt: "Monochrome 3D soundwave particle sphere for audio tools",
   },
   {
@@ -113,7 +113,7 @@ const VISUAL_SUITES = [
       "Inspect any YouTube channel's monthly views, yearly projections, and estimated RPM earnings.",
     href: "/youtube-channel-analyzer",
     cta: "Analyze a Channel",
-    image: "/images/showcase/suite-video.jpg",
+    image: "/images/showcase/suite-video.webp",
     alt: "Monochrome 3D play button and analytics bars for YouTube insights",
   },
 ];
@@ -682,7 +682,7 @@ export function HomeShowcaseClient({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/samples/demo-cutout.png"
+                    src="/samples/demo-cutout.webp"
                     alt="Interactive cutout preview inside Image Studio"
                     style={{
                       filter: `contrast(${(0.9 + studioEdgeRefine / 450).toFixed(2)}) drop-shadow(0 ${Math.round(studioEdgeRefine / 14)}px ${Math.round(studioEdgeRefine / 7)}px rgba(0,0,0,${(0.15 + studioEdgeRefine / 240).toFixed(2)}))`,
@@ -779,7 +779,7 @@ export function HomeShowcaseClient({
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/samples/demo-cutout.png"
+                  src="/samples/demo-cutout.webp"
                   alt="Transparent cutout preview"
                   className="h-full w-full object-cover object-[50%_18%]"
                 />
@@ -1024,7 +1024,7 @@ export function HomeShowcaseClient({
           <div className="relative overflow-hidden rounded-2xl border border-[#111111] bg-[#0e0e0e] p-6 text-white min-h-[270px] flex flex-col justify-between">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/showcase/creators-camera.jpg"
+              src="/images/showcase/creators-camera.webp"
               alt=""
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-80 sm:opacity-90"

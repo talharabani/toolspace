@@ -58,7 +58,7 @@ export function AnimatedWorkflowSection() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/samples/demo-before.jpg"
+                src="/samples/demo-before.webp"
                 alt="Sample portrait uploaded to OmniTools"
                 className="h-full w-full object-cover object-top blur-[1.2px]"
               />
@@ -108,7 +108,7 @@ export function AnimatedWorkflowSection() {
             <div className="h-36 w-24 shrink-0 overflow-hidden rounded-lg border border-[var(--border-default)] bg-[#111111] shadow-xs">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/samples/demo-before.jpg"
+                src="/samples/demo-before.webp"
                 alt="Processing preview"
                 className={`h-full w-full object-cover object-top transition-all duration-700 ${
                   isEnhanced ? "blur-0 contrast-105" : "blur-[1.5px]"
@@ -184,7 +184,7 @@ export function AnimatedWorkflowSection() {
             {/* Sharp After Layer (Full) */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/samples/demo-before.jpg"
+              src="/samples/demo-before.webp"
               alt="Enhanced clear photo result"
               className="h-full w-full object-cover object-[50%_22%] contrast-105"
             />
@@ -196,7 +196,7 @@ export function AnimatedWorkflowSection() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/samples/demo-before.jpg"
+                src="/samples/demo-before.webp"
                 alt=""
                 aria-hidden="true"
                 className="h-full w-full max-w-none object-cover object-[50%_22%] blur-[3px] brightness-95"
@@ -223,7 +223,7 @@ export function AnimatedWorkflowSection() {
             <div className="absolute bottom-2.5 left-2.5 flex items-end gap-1 rounded-lg border border-white/30 bg-[#111111]/80 p-1 shadow-md">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/samples/demo-before.jpg"
+                src="/samples/demo-before.webp"
                 alt=""
                 aria-hidden="true"
                 className="h-10 w-8 rounded object-cover object-top"

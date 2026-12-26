@@ -505,7 +505,7 @@ export function HeaderClient({
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src="/images/showcase/suite-image.jpg"
+                          src="/images/showcase/suite-image.webp"
                           alt="What's new on OmniTools"
                           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-75 transition-transform duration-500 group-hover:scale-105"
                         />

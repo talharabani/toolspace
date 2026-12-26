@@ -15,60 +15,60 @@ const DIRECT_PHOTO_POSTERS: Record<
   { src: string; objectPos?: string; badge: string; darkText?: boolean }
 > = {
   "image-compressor": {
-    src: "/images/showcase/image-compress-bento.jpg",
+    src: "/images/showcase/image-compress-bento.webp",
     badge: "IMAGE COMPRESSOR",
     darkText: true,
   },
   "image-background-remover": {
-    src: "/images/showcase/bg-boy-original.jpg",
+    src: "/images/showcase/bg-boy-original.webp",
     objectPos: "object-[50%_70%]",
     badge: "BG REMOVER",
   },
   "unblur-image": {
-    src: "/images/showcase/unblur-boy.jpg",
+    src: "/images/showcase/unblur-boy.webp",
     objectPos: "object-[50%_30%]",
     badge: "UNBLUR & SHARPEN",
   },
   promptcraft: {
-    src: "/images/showcase/bento-promptcraft.jpg",
+    src: "/images/showcase/bento-promptcraft.webp",
     badge: "PROMPTCRAFT AI",
     darkText: true,
   },
   "youtube-channel-analyzer": {
-    src: "/images/showcase/bento-youtube.jpg",
+    src: "/images/showcase/bento-youtube.webp",
     badge: "YOUTUBE ANALYZER",
   },
   "song-identifier": {
-    src: "/images/showcase/bento-song.jpg",
+    src: "/images/showcase/bento-song.webp",
     badge: "SONG IDENTIFIER",
   },
   "compress-pdf": {
-    src: "/images/showcase/bento-pdf.jpg",
+    src: "/images/showcase/bento-pdf.webp",
     badge: "COMPRESS PDF",
     darkText: true,
   },
   "currency-converter": {
-    src: "/images/showcase/bento-currency.jpg",
+    src: "/images/showcase/bento-currency.webp",
     badge: "CURRENCY",
     darkText: true,
   },
   "email-list-verifier": {
-    src: "/images/showcase/bento-email.jpg",
+    src: "/images/showcase/bento-email.webp",
     badge: "EMAIL VERIFIER",
     darkText: true,
   },
   "video-noise-cancellation": {
-    src: "/images/showcase/bento-noise.jpg",
+    src: "/images/showcase/bento-noise.webp",
     badge: "NOISE REMOVAL",
     darkText: true,
   },
   "reel-analyzer-auto-dm": {
-    src: "/images/showcase/bento-reel.jpg",
+    src: "/images/showcase/bento-reel.webp",
     badge: "REEL & AUTO DM",
     darkText: true,
   },
   "screenshot-editor": {
-    src: "/images/showcase/cta-ribbon.jpg",
+    src: "/images/showcase/cta-ribbon.webp",
     badge: "SCREENSHOT EDITOR",
     darkText: true,
   },

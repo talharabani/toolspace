@@ -16,7 +16,7 @@ export function PageHeroBanner({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/showcase/cta-ribbon.jpg"
+        src="/images/showcase/cta-ribbon.webp"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-75"

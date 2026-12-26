@@ -23,7 +23,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "A practical reference for creators who want to back up their original uploads from YouTube, Instagram, TikTok, and Pinterest using official tools.",
     category: "Creator Workflows",
-    coverImage: "/images/showcase/creators-camera.jpg",
+    coverImage: "/images/showcase/creators-camera.webp",
     coverCaption:
       "Creators can safely back up original uploads using official studio exports and platform archive tools.",
     author: "OmniTools Editorial",
@@ -63,7 +63,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Learn why some platforms serve direct MP4 files while others use adaptive streaming playlists, and what that means for compatibility.",
     category: "Media Formats",
-    coverImage: "/images/showcase/cta-ribbon.jpg",
+    coverImage: "/images/showcase/cta-ribbon.webp",
     coverCaption:
       "MP4 remains the most portable container across browsers, phones, and desktop editors.",
     author: "OmniTools Editorial",
@@ -95,7 +95,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Practical steps to compress PDFs without losing text clarity, remove photo backgrounds cleanly, and convert HEIC or WebP images.",
     category: "Image & PDF",
-    coverImage: "/images/showcase/suite-image.jpg",
+    coverImage: "/images/showcase/suite-image.webp",
     coverCaption:
       "Browser-side image segmentation and lossless PDF compression keep private files on your device.",
     author: "OmniTools Editorial",
@@ -129,7 +129,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Learn how monthly views, yearly projections, per-video averages, and niche RPM rates determine a YouTube channel's estimated AdSense income.",
     category: "YouTube Analytics",
-    coverImage: "/images/showcase/suite-video.jpg",
+    coverImage: "/images/showcase/suite-video.webp",
     coverCaption:
       "Analyzing recent upload momentum alongside niche RPM presets gives a realistic channel projection.",
     author: "OmniTools Editorial",
@@ -162,7 +162,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Find the title, artist, and streaming links of an unknown song saved as an MP3, voice note, or playing nearby.",
     category: "Audio Recognition",
-    coverImage: "/images/showcase/suite-audio.jpg",
+    coverImage: "/images/showcase/suite-audio.webp",
     coverCaption:
       "Clean vocal sections and lyric matching help uncover unknown tracks in seconds.",
     author: "OmniTools Editorial",
@@ -195,7 +195,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Verify email syntax, catch typos like gmial.com, filter disposable domains, and check live DNS MX mail servers before sending.",
     category: "Email & Deliverability",
-    coverImage: "/images/showcase/cta-ribbon.jpg",
+    coverImage: "/images/showcase/cta-ribbon.webp",
     coverCaption:
       "Checking DNS MX records before launching a campaign protects sender reputation and cuts hard bounces.",
     author: "OmniTools Editorial",
