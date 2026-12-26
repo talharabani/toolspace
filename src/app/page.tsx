@@ -274,85 +274,125 @@ export default function HomePage() {
         <BentoToolShowcaseSection />
       </RevealOnScroll>
 
-      {/* 5. Compact Visual CTA + Open Full Directory */}
+      {/* 5. Compact Visual CTA + Open Full Directory (Black Combination Split) */}
       <RevealOnScroll>
       <section
         aria-labelledby="directory-cta-heading"
-        className="relative overflow-hidden rounded-2xl border border-[#222222] bg-[#0e0e0e] p-6 text-white sm:p-10"
+        className="overflow-hidden rounded-3xl border border-[#222222] bg-[#0e0e0e] text-white shadow-xl"
       >
-        {/* Responsive background ribbon image */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/showcase/cta-ribbon.webp"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-85 sm:opacity-95"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0e0e0e]/95 via-[#0e0e0e]/75 to-[#0e0e0e]/30"
-        />
+        <div className="grid items-stretch lg:grid-cols-[1.1fr_0.9fr]">
+          {/* Left Black Editorial Panel */}
+          <div className="flex flex-col justify-between space-y-6 p-6 sm:p-10">
+            <div className="space-y-3.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">
+                All-in-One Utility Suite
+              </p>
+              <h2
+                id="directory-cta-heading"
+                className="text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-white sm:text-4xl"
+              >
+                Ready to launch any tool in one click?
+              </h2>
+              <p className="text-sm leading-relaxed text-white/75 max-w-lg">
+                Explore our complete collection of {allPublished.length} free browser
+                utilities—from AI background removal and YouTube analytics to PDF
+                compression and CSV email verification.
+              </p>
+            </div>
 
-        <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-white/65">
-              All-in-One Utility Suite
-            </p>
-            <h2
-              id="directory-cta-heading"
-              className="text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] sm:text-3xl"
-            >
-              Ready to launch any tool in one click?
-            </h2>
-            <p className="text-sm leading-relaxed text-white/80 max-w-xl">
-              Explore our complete collection of {allPublished.length} free browser
-              utilities—from AI background removal and YouTube analytics to PDF
-              compression and CSV email verification.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Link
-                href="/tools"
-                className="inline-flex items-center gap-2 rounded-md border border-white bg-white px-5 py-2.5 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-[#e5e5e2]"
-              >
-                <span>Open Full Directory</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/categories"
-                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-[#0e0e0e]/60 px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-xs transition-all duration-200 hover:bg-white hover:text-[#111111]"
-              >
-                <span>Browse by Category</span>
-              </Link>
+            <div className="space-y-5">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                    <Zap className="h-3.5 w-3.5 shrink-0 text-white/80" aria-hidden="true" />
+                    <span>Instant</span>
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-white/55">No queues</div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-white/80" aria-hidden="true" />
+                    <span>Private</span>
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-white/55">Browser-first</div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                    <Layers className="h-3.5 w-3.5 shrink-0 text-white/80" aria-hidden="true" />
+                    <span>{allPublished.length} Tools</span>
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-white/55">DevelopSuit</div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/tools"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white bg-white px-5 py-2.5 text-xs font-semibold text-[#111111] transition-all duration-200 hover:bg-[#e5e5e2]"
+                >
+                  <span>Open Full Directory</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/categories"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#111111]"
+                >
+                  <span>Browse by Category</span>
+                </Link>
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-[#0e0e0e]/75 p-3.5 backdrop-blur-xs transition-transform duration-200 hover:-translate-y-0.5">
-              <Zap className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
-              <div>
-                <div className="text-xs font-semibold">Instant Execution</div>
-                <div className="text-[11px] text-white/70">
-                  No sign-up, no queues, no paywalls
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-[#0e0e0e]/75 p-3.5 backdrop-blur-xs transition-transform duration-200 hover:-translate-y-0.5">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
-              <div>
-                <div className="text-xs font-semibold">Privacy-First</div>
-                <div className="text-[11px] text-white/70">
-                  Browser-side processing where possible
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-[#0e0e0e]/75 p-3.5 backdrop-blur-xs transition-transform duration-200 hover:-translate-y-0.5">
-              <Layers className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
-              <div>
-                <div className="text-xs font-semibold">{allPublished.length} Modular Tools</div>
-                <div className="text-[11px] text-white/70">
-                  Engineered by DevelopSuit
-                </div>
-              </div>
+          {/* Right Black-Framed Visual Stage */}
+          <div className="relative flex flex-col justify-center gap-3 border-t border-white/10 bg-[#151517] p-5 sm:p-7 lg:border-t-0 lg:border-l">
+            <div className="grid grid-cols-2 gap-3">
+              <Link
+                href="/image-background-remover"
+                className="group relative h-32 overflow-hidden rounded-2xl border border-white/12 bg-[#1c1c1f]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/showcase/bg-boy-cutout.webp"
+                  alt="Background Remover"
+                  className="h-full w-full object-cover object-[50%_70%] transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <span className="absolute bottom-2.5 left-3 text-[11px] font-bold text-white">
+                  BG Remover
+                </span>
+              </Link>
+
+              <Link
+                href="/youtube-channel-analyzer"
+                className="group relative h-32 overflow-hidden rounded-2xl border border-white/12 bg-[#1c1c1f]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/showcase/bento-youtube.webp"
+                  alt="YouTube Analyzer"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <span className="absolute bottom-2.5 left-3 text-[11px] font-bold text-white">
+                  YouTube Stats
+                </span>
+              </Link>
+
+              <Link
+                href="/song-identifier"
+                className="group relative col-span-2 h-32 overflow-hidden rounded-2xl border border-white/12 bg-[#1c1c1f]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/showcase/bento-song.webp"
+                  alt="Song Identifier"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <span className="absolute bottom-2.5 left-3 text-[11px] font-bold text-white">
+                  Song Identifier &amp; Audio Studio
+                </span>
+              </Link>
             </div>
           </div>
         </div>
