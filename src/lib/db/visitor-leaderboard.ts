@@ -135,13 +135,10 @@ function verifySignedVisitorId(token: string): string | null {
 function generateFriendlyHandle(seedHex: string): { displayName: string; avatarColor: string } {
   const n1 = parseInt(seedHex.slice(0, 4), 16);
   const n2 = parseInt(seedHex.slice(4, 8), 16);
-  const n3 = parseInt(seedHex.slice(8, 12), 16);
-  const adj = ADJECTIVES[n1 % ADJECTIVES.length];
-  const noun = NOUNS[n2 % NOUNS.length];
-  const num = (n3 % 899) + 100;
-  const avatarColor = AVATAR_PALETTE[(n1 + n2) % AVATAR_PALETTE.length];
+  const num = (n1 % 8999) + 1000;
+  const avatarColor = AVATAR_PALETTE[n2 % AVATAR_PALETTE.length];
   return {
-    displayName: `${adj} ${noun} #${num}`,
+    displayName: `User #${num}`,
     avatarColor,
   };
 }
@@ -273,7 +270,7 @@ async function ensureVisitorRow(visitorId: string): Promise<void> {
 
 export async function getVisitorDashboard(
   visitorId: string,
-  limit = 20
+  limit = 5
 ): Promise<{ profile: VisitorProfile; leaderboard: LeaderboardEntry[] }> {
   await ensureVisitorRow(visitorId);
 

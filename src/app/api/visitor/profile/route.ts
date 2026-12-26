@@ -49,7 +49,7 @@ export async function GET(request: Request) {
 
   try {
     const { visitorId, signedCookie } = await getOrCreateVisitorId();
-    const { profile, leaderboard } = await getVisitorDashboard(visitorId, 20);
+    const { profile, leaderboard } = await getVisitorDashboard(visitorId, 5);
     const res = NextResponse.json(
       {
         profile: sanitizePublicProfile(profile),
