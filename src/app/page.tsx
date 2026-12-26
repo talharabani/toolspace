@@ -11,6 +11,7 @@ import {
 } from "@/components/homepage/HomeShowcaseClient";
 import { GlobalSearch } from "@/components/search/GlobalSearch";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { getCategoryById } from "@/config/categories.registry";
 import { FEATURED_SITELINK_SLUGS, siteConfig } from "@/config/site";
@@ -158,7 +159,7 @@ export default function HomePage() {
         aria-labelledby="hero-heading"
         className="mx-auto max-w-5xl pt-4 pb-2 text-center sm:pt-8"
       >
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs">
+        <div className="animate-hero-float inline-flex items-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs">
           <span className="h-2 w-2 rounded-full bg-[#111111]" aria-hidden="true" />
           <span>{allPublished.length} free browser tools</span>
           <span className="text-[var(--text-muted)]">&bull;</span>
@@ -167,18 +168,18 @@ export default function HomePage() {
 
         <h1
           id="hero-heading"
-          className="mt-6 text-4xl font-extrabold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl lg:text-[74px] xl:text-[86px] xl:leading-[1.03]"
+          className="animate-hero-float-1 mt-6 text-4xl font-extrabold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl lg:text-[74px] xl:text-[86px] xl:leading-[1.03]"
         >
           Use everyday online tools{" "}
           <span className="block text-[#555552]">faster than ever before.</span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        <p className="animate-hero-float-2 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
           Convert, edit, create and calculate in seconds. Your everyday online
           tools for video, audio, PDF, images, and AI — all in one place.
         </p>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <div className="animate-hero-float-3 mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/tools"
             className="inline-flex items-center gap-2 rounded-xl border border-[#111111] bg-[#111111] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#2a2a2a]"
@@ -200,10 +201,11 @@ export default function HomePage() {
       </section>
 
       {/* 1B. Split Search & Animated Tool Preview Section */}
-      <section
-        aria-label="Search tools and live preview"
-        className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]"
-      >
+      <RevealOnScroll>
+        <section
+          aria-label="Search tools and live preview"
+          className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]"
+        >
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
             {siteConfig.name} &bull; Instant Search
@@ -246,20 +248,28 @@ export default function HomePage() {
 
         <HeroAnimatedPreview />
       </section>
+      </RevealOnScroll>
 
       {/* 2, 3, 4: Horizontal Marquee, Visual Suites, Scenarios & Persona Tabs */}
-      <HomeShowcaseClient
-        scenarioGroups={scenarioGroups}
-        marqueeTools={marqueeTools}
-      />
+      <RevealOnScroll>
+        <HomeShowcaseClient
+          scenarioGroups={scenarioGroups}
+          marqueeTools={marqueeTools}
+        />
+      </RevealOnScroll>
 
       {/* 4B. Animated 3-Step Workflow Showcase */}
-      <AnimatedWorkflowSection />
+      <RevealOnScroll>
+        <AnimatedWorkflowSection />
+      </RevealOnScroll>
 
       {/* 4C. Auto-Animated 12-Card Bento Tool Showcase */}
-      <BentoToolShowcaseSection />
+      <RevealOnScroll>
+        <BentoToolShowcaseSection />
+      </RevealOnScroll>
 
       {/* 5. Compact Visual CTA + Open Full Directory */}
+      <RevealOnScroll>
       <section
         aria-labelledby="directory-cta-heading"
         className="relative overflow-hidden rounded-2xl border border-[#222222] bg-[#0e0e0e] p-6 text-white sm:p-10"
@@ -342,9 +352,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </RevealOnScroll>
 
       {/* 6. Educational Guides */}
       {blogPosts.length > 0 && (
+        <RevealOnScroll>
         <section aria-labelledby="guides-heading">
           <div className="flex items-center justify-between gap-4">
             <h2
@@ -381,13 +393,18 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+        </RevealOnScroll>
       )}
 
       {/* 6B. Top Tools Rotating Orbit (Right Above FAQ) */}
-      <TopToolsOrbitSection />
+      <RevealOnScroll>
+        <TopToolsOrbitSection />
+      </RevealOnScroll>
 
       {/* 7. Frequently Asked Questions */}
-      <HomeFaqSection />
+      <RevealOnScroll>
+        <HomeFaqSection />
+      </RevealOnScroll>
     </div>
   );
 }

@@ -90,6 +90,33 @@ code {
   animation: toolspace-marquee 45s linear infinite;
 }
 
+@keyframes heroFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-float {
+  animation: heroFloatUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-float-1 {
+  animation: heroFloatUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-hero-float-2 {
+  animation: heroFloatUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.animate-hero-float-3 {
+  animation: heroFloatUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

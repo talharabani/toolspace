@@ -111,14 +111,25 @@ export function GlobalSearch({
   const inputHeight = size === "hero" ? "h-12 text-base" : "h-9 text-sm";
 
   return (
-    <div ref={containerRef} className="relative w-full">
+    <div
+      ref={containerRef}
+      className={`relative transition-all duration-300 ease-out ${
+        size === "hero" && isOpen
+          ? "w-full lg:w-[142%] lg:max-w-4xl z-40"
+          : "w-full"
+      }`}
+    >
       <label htmlFor={inputId} className="sr-only">
         Search tools
       </label>
       <div
-        className={`relative flex items-center ${
+        className={`relative flex items-center transition-all duration-300 ${
           size === "hero"
-            ? "rounded-2xl border border-[var(--border-default)] bg-white p-1.5 shadow-sm transition-shadow focus-within:border-[#111111] focus-within:shadow-md"
+            ? `rounded-2xl border bg-white p-1.5 ${
+                isOpen
+                  ? "border-[#111111] shadow-xl ring-1 ring-[#111111]/10"
+                  : "border-[var(--border-default)] shadow-sm"
+              }`
             : ""
         }`}
       >
@@ -195,10 +206,14 @@ export function GlobalSearch({
           id={listboxId}
           role="listbox"
           aria-label="Matching tools"
-          className="absolute left-0 right-0 top-full z-50 mt-1.5 overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-sm"
+          className={`absolute top-full z-50 mt-2 overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-xl ${
+            size === "hero"
+              ? "left-0 right-0"
+              : "right-0 left-auto w-[min(92vw,380px)]"
+          }`}
         >
           {results.length > 0 ? (
-            <ul className="divide-y divide-[var(--border-default)] max-h-80 overflow-y-auto">
+            <ul className="divide-y divide-[var(--border-default)] max-h-[400px] overflow-y-auto">
               {results.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 return (

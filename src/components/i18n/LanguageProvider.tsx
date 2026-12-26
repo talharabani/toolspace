@@ -12,12 +12,10 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import {
-  GEO_COOKIE_NAME,
   getDictionary,
   isSupportedLocale,
   LANG_COOKIE_NAME,
   LOCALE_MAP,
-  normalizeLanguageTag,
   type SupportedLocale,
   type UiDictionary,
 } from "@/config/i18n";
@@ -61,17 +59,6 @@ function detectInitialLocale(): SupportedLocale {
 
   const explicitCookie = readCookie(LANG_COOKIE_NAME);
   if (isSupportedLocale(explicitCookie)) return explicitCookie;
-
-  const geoCookie = readCookie(GEO_COOKIE_NAME);
-  if (isSupportedLocale(geoCookie)) return geoCookie;
-
-  const browserLangs = navigator.languages?.length
-    ? navigator.languages
-    : [navigator.language];
-  for (const tag of browserLangs) {
-    const matched = normalizeLanguageTag(tag);
-    if (matched) return matched;
-  }
 
   return "en";
 }
