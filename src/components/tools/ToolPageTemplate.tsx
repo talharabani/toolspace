@@ -2,6 +2,7 @@ import { AdSlot } from "@/components/advertisements/AdSlot";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ImageBeforeAfterSlider } from "@/components/tools/ImageBeforeAfterSlider";
 import { ToolCard } from "@/components/tools/ToolCard";
+import { ToolUsageTracker } from "@/components/tools/ToolUsageTracker";
 import { Alert, Breadcrumbs } from "@/components/ui/Primitives";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { getCategoryById } from "@/config/categories.registry";
@@ -75,6 +76,7 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+      <ToolUsageTracker toolSlug={tool.slug} />
       <JsonLd data={softwareJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
       {faqJsonLd && <JsonLd data={faqJsonLd} />}

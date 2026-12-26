@@ -4,6 +4,7 @@ import { Footer } from "@/components/navigation/Footer";
 import { Header } from "@/components/navigation/Header";
 import { ToolSidebar } from "@/components/navigation/ToolSidebar";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
+import { VisitorProvider } from "@/components/visitor/VisitorProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CookieConsentBanner } from "@/components/ui/CookieConsentBanner";
 import { WelcomeOnboardingModal } from "@/components/ui/WelcomeOnboardingModal";
@@ -142,16 +143,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />
         <LanguageProvider>
-          <Header />
-          <div className="flex flex-1 min-w-0">
-            <ToolSidebar />
-            <main id="main-content" className="flex-1 min-w-0">
-              {children}
-            </main>
-          </div>
-          <Footer />
-          <CookieConsentBanner />
-          <WelcomeOnboardingModal />
+          <VisitorProvider>
+            <Header />
+            <div className="flex flex-1 min-w-0">
+              <ToolSidebar />
+              <main id="main-content" className="flex-1 min-w-0">
+                {children}
+              </main>
+            </div>
+            <Footer />
+            <CookieConsentBanner />
+            <WelcomeOnboardingModal />
+          </VisitorProvider>
         </LanguageProvider>
       </body>
     </html>

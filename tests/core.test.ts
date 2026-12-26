@@ -294,3 +294,44 @@ describe("PromptCraft Multilingual Detection, Safety & Templates (10 Requests)",
     assert.equal(checkPromptSafety("nude photo of real celebrity").safe, false);
   });
 });
+
+describe("Visitor Profile & Leaderboard", () => {
+  it("computes tiers, sanitizes handles, and ranks visitors by tool usage", async () => {
+    const {
+      computeVisitorTier,
+      sanitizeDisplayName,
+      recordVisitorToolUse,
+      updateVisitorDisplayName,
+      getVisitorDashboard,
+    } = await import("../src/lib/db/visitor-leaderboard");
+
+    assert.equal(computeVisitorTier(0).name, "Explorer");
+    assert.equal(computeVisitorTier(5).name, "Builder");
+    assert.equal(computeVisitorTier(15).name, "Creator");
+    assert.equal(computeVisitorTier(35).name, "Pro Creator");
+    assert.equal(computeVisitorTier(75).name, "Omni Master");
+    assert.equal(sanitizeDisplayName("  <script>Ali Khan  "), "scriptAli Khan");
+
+    const prevDbUrl = process.env.DATABASE_URL;
+    delete process.env.DATABASE_URL;
+    try {
+      const u1 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaa1111";
+      const u2 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbb2222";
+      await recordVisitorToolUse(u1, "image-compressor");
+      await recordVisitorToolUse(u2, "image-compressor");
+      await recordVisitorToolUse(u2, "compress-pdf");
+      await updateVisitorDisplayName(u2, "Top Builder");
+
+      const dash2 = await getVisitorDashboard(u2, 10);
+      assert.equal(dash2.profile.displayName, "Top Builder");
+      assert.equal(dash2.profile.totalUses, 2);
+      assert.equal(dash2.profile.uniqueTools, 2);
+      assert.equal(dash2.profile.rank <= dash2.profile.totalVisitors, true);
+      assert.equal(dash2.leaderboard.some((entry) => entry.isCurrentUser), true);
+    } finally {
+      if (prevDbUrl !== undefined) {
+        process.env.DATABASE_URL = prevDbUrl;
+      }
+    }
+  });
+});

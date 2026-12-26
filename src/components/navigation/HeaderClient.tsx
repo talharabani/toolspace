@@ -8,6 +8,7 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
 import { GlobalSearch } from "@/components/search/GlobalSearch";
 import { ToolIcon } from "@/components/ui/ToolIcon";
+import { VisitorRankPill } from "@/components/visitor/VisitorRankPill";
 import type { SearchableToolItem } from "@/lib/utilities/search";
 import type { ToolIconName } from "@/types/tools";
 
@@ -575,6 +576,8 @@ export function HeaderClient({
           <div className="hidden md:block w-40 lg:w-44 xl:w-48">
             <GlobalSearch items={searchableTools} placeholder={dict.nav.searchPlaceholder} />
           </div>
+
+          <VisitorRankPill />
 
           <div className="hidden sm:block">
             <LanguageSwitcher />

@@ -23,6 +23,7 @@ export function CookieConsentBanner() {
   function saveChoice(choice: "all" | "essential") {
     try {
       window.localStorage.setItem(STORAGE_KEY, choice);
+      window.dispatchEvent(new Event("omnitools:cookie-accepted"));
     } catch {
       // Ignore storage errors
     }
