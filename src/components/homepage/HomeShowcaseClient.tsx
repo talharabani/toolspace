@@ -85,39 +85,6 @@ const HERO_SLIDES = [
   },
 ];
 
-const VISUAL_SUITES = [
-  {
-    badge: "AI & Image Studio",
-    title: "Background Removal, Unblur & Visual Editing",
-    description:
-      "Remove backgrounds, sharpen blurry photos, and edit screenshots directly in your browser.",
-    href: "/image-background-remover",
-    cta: "Open Image Studio",
-    image: "/images/showcase/suite-image.webp",
-    alt: "Monochrome glass sphere illustrating image clarity and background removal",
-  },
-  {
-    badge: "Audio & Song Finder",
-    title: "Identify Songs & Clean Audio Tracks",
-    description:
-      "Upload any MP3 or record from your mic to identify the song title, artist, and lyrics links.",
-    href: "/song-identifier",
-    cta: "Try Song Identifier",
-    image: "/images/showcase/suite-audio.webp",
-    alt: "Monochrome 3D soundwave particle sphere for audio tools",
-  },
-  {
-    badge: "Video & Analytics",
-    title: "YouTube Channel Views & Revenue Insights",
-    description:
-      "Inspect any YouTube channel's monthly views, yearly projections, and estimated RPM earnings.",
-    href: "/youtube-channel-analyzer",
-    cta: "Analyze a Channel",
-    image: "/images/showcase/suite-video.webp",
-    alt: "Monochrome 3D play button and analytics bars for YouTube insights",
-  },
-];
-
 const PERSONAS = [
   {
     id: "creators",
@@ -421,67 +388,6 @@ export function HomeShowcaseClient({
           </div>
         </section>
       ) : null}
-
-      {/* Visual 3D Flagship Suites Strip */}
-      <section aria-labelledby="visual-suites-heading" className="space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-              Featured Suites
-            </p>
-            <h2
-              id="visual-suites-heading"
-              className="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)]"
-            >
-              Next-generation browser utilities
-            </h2>
-          </div>
-          <Link
-            href="/categories"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] hover:underline underline-offset-4"
-          >
-            <span>Explore all categories</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {VISUAL_SUITES.map((suite) => (
-            <Link
-              key={suite.href}
-              href={suite.href}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] transition-all duration-200 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
-            >
-              {/* Clean full-frame image with zero text overlay so face & artwork stay 100% visible */}
-              <div className="h-64 sm:h-72 w-full overflow-hidden bg-[#050505]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={suite.image}
-                  alt={suite.alt}
-                  className="h-full w-full object-cover object-[50%_69%] transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-1 flex-col justify-between px-4 pt-3.5 pb-3 space-y-2">
-                <div className="space-y-1.5">
-                  <span className="inline-block rounded bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] transition-colors group-hover:bg-white/15 group-hover:text-white/90">
-                    {suite.badge}
-                  </span>
-                  <h3 className="text-base font-bold leading-snug text-[var(--text-primary)] group-hover:text-white">
-                    {suite.title}
-                  </h3>
-                </div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] group-hover:text-white">
-                  <span>{suite.cta}</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       {/* Section 2: Tools for Various Scenarios (Category Tabs) */}
       {activeScenario ? (
