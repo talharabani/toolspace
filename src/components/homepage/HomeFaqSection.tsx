@@ -53,7 +53,7 @@ export function HomeFaqSection() {
         <div className="max-w-lg space-y-2">
           <h2
             id="home-faq-heading"
-            className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl leading-tight"
+            className="text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-4xl"
           >
             <span className="text-[#555552]">Have a question?</span> We&apos;re
             here to help

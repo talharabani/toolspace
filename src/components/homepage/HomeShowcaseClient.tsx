@@ -398,7 +398,7 @@ export function HomeShowcaseClient({
             </p>
             <h2
               id="scenarios-heading"
-              className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+              className="mt-2 text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-4xl"
             >
               Built for every online task and scenario
             </h2>
@@ -480,7 +480,7 @@ export function HomeShowcaseClient({
         {/* Row 1: Text Left, Layered Floating Editor Mockup Right */}
         <div className="grid items-center gap-8 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:grid-cols-2">
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-4xl">
               Edit images &amp; remove backgrounds as you wish
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -705,7 +705,7 @@ export function HomeShowcaseClient({
         {/* Row 2: Text Left, Visual Right */}
         <div className="grid items-center gap-8 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:grid-cols-2">
           <div className="space-y-4 order-2 lg:order-1">
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            <h2 className="text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-3xl">
               Analyze YouTube channels, identify songs &amp; clean email lists
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -839,7 +839,7 @@ export function HomeShowcaseClient({
 
           {/* Right Text + Bullet Points + CTA */}
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-4xl">
               Smart calculators &amp; converters for everyday decisions
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -892,7 +892,7 @@ export function HomeShowcaseClient({
           </p>
           <h2
             id="who-for-heading"
-            className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+            className="mt-2 text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-4xl"
           >
             Who is it made for?
           </h2>

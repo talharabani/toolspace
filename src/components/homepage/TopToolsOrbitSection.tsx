@@ -74,7 +74,7 @@ export function TopToolsOrbitSection() {
           </p>
           <h2
             id="top-tools-orbit-heading"
-            className="mt-2.5 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] lg:text-4xl lg:leading-[1.1]"
+            className="mt-2.5 text-3xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] lg:text-4xl"
           >
             Every top tool. All in one place.
           </h2>
@@ -117,7 +117,7 @@ export function TopToolsOrbitSection() {
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
             Top Tools
           </p>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
+          <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)]">
             Every top tool. All in one place.
           </h2>
           <p className="mt-2 text-sm text-[var(--text-secondary)]">

@@ -211,7 +211,7 @@ export default function HomePage() {
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
             {siteConfig.name} &bull; Instant Search
           </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-3xl">
             Find the exact tool you need in seconds
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
@@ -301,7 +301,7 @@ export default function HomePage() {
             </span>
             <h2
               id="directory-cta-heading"
-              className="text-2xl font-bold tracking-tight sm:text-3xl"
+              className="text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] sm:text-3xl"
             >
               Ready to launch any tool in one click?
             </h2>
@@ -367,7 +367,7 @@ export default function HomePage() {
           <div className="flex items-center justify-between gap-4">
             <h2
               id="guides-heading"
-              className="text-xl font-semibold text-[var(--text-primary)]"
+              className="text-xl font-extrabold tracking-[-0.035em] text-[var(--text-primary)] sm:text-2xl"
             >
               Guides &amp; SEO Resources
             </h2>

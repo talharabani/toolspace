@@ -173,7 +173,7 @@ export function BentoToolShowcaseSection() {
         </p>
         <h2
           id="bento-showcase-heading"
-          className="mt-2 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+          className="mt-2 text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-4xl"
         >
           Everything you can build with OmniTools.
         </h2>

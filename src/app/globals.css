@@ -41,7 +41,12 @@
 }
 
 h1,
-h2,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
 h3 {
   font-family: var(--font-display);
 }

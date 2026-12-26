@@ -37,7 +37,7 @@ export function AnimatedWorkflowSection() {
         </p>
         <h2
           id="animated-workflow-heading"
-          className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+          className="mt-2 text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-4xl"
         >
           How OmniTools Enhances Your Image
         </h2>

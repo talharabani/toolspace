@@ -90,7 +90,7 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--accent-primary)]">
             <ToolIcon name={tool.icon} className="h-5 w-5" />
           </span>
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          <h1 className="text-2xl font-extrabold tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)] sm:text-4xl">
             {tool.name}
           </h1>
         </div>
