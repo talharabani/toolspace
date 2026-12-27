@@ -113,9 +113,9 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
 
       {/* Detailed Tool Content */}
       <div className="mt-10 space-y-10">
-        {/* 8. How-to-use instructions */}
+        {/* 8. How-to-use instructions (hidden on mobile, shown on laptop/desktop) */}
         {content.howToUse.length > 0 && (
-          <section aria-labelledby="how-to-use-heading">
+          <section aria-labelledby="how-to-use-heading" className="hidden lg:block">
             <h2
               id="how-to-use-heading"
               className="text-xl font-semibold text-[var(--text-primary)]"
