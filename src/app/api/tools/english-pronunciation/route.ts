@@ -380,12 +380,10 @@ export async function POST(request: Request) {
       noSpeechProb,
     });
 
-    const coaching = await generateAiCoaching(
-      targetText,
-      spokenText,
-      score,
-      groqKey
-    );
+    const coaching =
+      score.overallScore === 0
+        ? buildFallbackCoaching(score)
+        : await generateAiCoaching(targetText, spokenText, score, groqKey);
 
     return NextResponse.json(
       {

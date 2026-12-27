@@ -529,25 +529,45 @@ export function scorePronunciation(params: {
     1,
     (matchedCount + accentShiftCount * 0.85) / totalTargetWords
   );
+  const effectiveRatio = Math.min(
+    1,
+    (matchedCount + accentShiftCount * 0.75) / totalTargetWords
+  );
+  const coverageGate = Math.min(1, effectiveRatio * 1.35);
 
-  const pronunciationScore = clampScore(
-    rawAccuracy * 0.82 + acousticFactor * 0.18 - noSpeechPenalty
-  );
-  const accentClarityScore = clampScore(
-    acousticFactor * 0.55 + rawAccuracy * 0.45 - accentShiftCount * 2.5
-  );
-  const fluencyScore = clampScore(
-    completionRatio * 55 + paceScore * 0.45 - Math.min(20, hesitationPenalty)
-  );
+  const isNoSpeech =
+    spokenDisplay.length === 0 ||
+    (matchedCount === 0 && accentShiftCount === 0) ||
+    (typeof params.noSpeechProb === "number" &&
+      params.noSpeechProb > 0.8 &&
+      matchedCount <= 1);
 
-  const overallScore =
-    spokenDisplay.length === 0
-      ? 0
-      : clampScore(
-          pronunciationScore * 0.45 +
-            accentClarityScore * 0.3 +
-            fluencyScore * 0.25
-        );
+  const pronunciationScore = isNoSpeech
+    ? 0
+    : clampScore(
+        rawAccuracy * 0.85 + acousticFactor * 0.15 * coverageGate - noSpeechPenalty
+      );
+  const accentClarityScore = isNoSpeech
+    ? 0
+    : clampScore(
+        (acousticFactor * 0.5 + rawAccuracy * 0.5) * coverageGate -
+          accentShiftCount * 2.5
+      );
+  const fluencyScore = isNoSpeech
+    ? 0
+    : clampScore(
+        completionRatio * 60 +
+          paceScore * 0.4 * Math.min(1, completionRatio * 1.3) -
+          Math.min(20, hesitationPenalty)
+      );
+
+  const overallScore = isNoSpeech
+    ? 0
+    : clampScore(
+        pronunciationScore * 0.45 +
+          accentClarityScore * 0.3 +
+          fluencyScore * 0.25
+      );
 
   let cefrLevel: PronunciationScoreResult["cefrLevel"] = "B1";
   if (overallScore >= 92) cefrLevel = "C2";
@@ -557,8 +577,9 @@ export function scorePronunciation(params: {
   else cefrLevel = "A2";
 
   let summary = "";
-  if (spokenDisplay.length === 0) {
-    summary = "No clear English speech was detected. Try speaking closer to your microphone.";
+  if (isNoSpeech) {
+    summary =
+      "No clear speech from the paragraph was detected. Please read the passage aloud for a few seconds before stopping.";
   } else if (overallScore >= 90) {
     summary = "Excellent pronunciation and natural accent clarity! Nearly every word was articulated cleanly.";
   } else if (overallScore >= 75) {

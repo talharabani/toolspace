@@ -242,20 +242,22 @@ export default function EnglishSpeakingScoreModule() {
 
       setResult(data);
 
-      setStats((prev) => {
-        const next: SpeakingDashboardStats = {
-          attempts: prev.attempts + 1,
-          totalScore: prev.totalScore + data.score.overallScore,
-          bestScore: Math.max(prev.bestScore, data.score.overallScore),
-          wordsPracticed: prev.wordsPracticed + data.score.totalTargetWords,
-        };
-        try {
-          localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(next));
-        } catch {
-          // ignore
-        }
-        return next;
-      });
+      if (data.score.overallScore > 0) {
+        setStats((prev) => {
+          const next: SpeakingDashboardStats = {
+            attempts: prev.attempts + 1,
+            totalScore: prev.totalScore + data.score.overallScore,
+            bestScore: Math.max(prev.bestScore, data.score.overallScore),
+            wordsPracticed: prev.wordsPracticed + data.score.totalTargetWords,
+          };
+          try {
+            localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(next));
+          } catch {
+            // ignore
+          }
+          return next;
+        });
+      }
     } catch (err) {
       setError(
         err instanceof Error
@@ -346,8 +348,10 @@ export default function EnglishSpeakingScoreModule() {
           type: recorder.mimeType || "audio/webm",
         });
         stopCleanup();
-        if (blob.size < 800) {
-          setError("Recording was too short. Please read the paragraph aloud.");
+        if (durationSec < 1.2 || blob.size < 1500) {
+          setError(
+            "Recording was too short. Please read the paragraph aloud clearly before stopping."
+          );
           return;
         }
         void submitAudioForScoring(blob, durationSec);
@@ -634,10 +638,7 @@ export default function EnglishSpeakingScoreModule() {
                 type="button"
                 variant="secondary"
                 size="sm"
-                onClick={() => {
-                  setResult(null);
-                  setLiveTranscript("");
-                }}
+                onClick={() => handleNewParagraph(category)}
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset

@@ -407,5 +407,16 @@ describe("English Speaking & Pronunciation Scorer", () => {
     assert.equal(accented.overallScore < perfect.overallScore, true);
     assert.equal(accented.accentShiftCount > 0, true);
     assert.equal(accented.missedCount > 0, true);
+
+    const silentOrUnmatched = scorePronunciation({
+      targetText: target,
+      spokenText: "Thank you",
+      durationSeconds: 0.6,
+      avgLogProb: -0.3,
+    });
+    assert.equal(silentOrUnmatched.overallScore, 0);
+    assert.equal(silentOrUnmatched.pronunciationScore, 0);
+    assert.equal(silentOrUnmatched.accentClarityScore, 0);
+    assert.equal(silentOrUnmatched.fluencyScore, 0);
   });
 });
