@@ -392,37 +392,49 @@ Rules:
   let rawJson: string | null = null;
 
   if (groqKey) {
-    try {
-      const chatRes = await fetch(
-        "https://api.groq.com/openai/v1/chat/completions",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${groqKey}`,
-          },
-          body: JSON.stringify({
-            model: "llama-3.3-70b-versatile",
-            messages: [
-              { role: "system", content: systemPrompt },
-              { role: "user", content: userContent },
-            ],
-            temperature: 0.1,
-            max_tokens: 900,
-            response_format: { type: "json_object" },
-          }),
-          signal: AbortSignal.timeout(15_000),
-        }
-      );
+    const groqModels = [
+      "openai/gpt-oss-120b",
+      "qwen/qwen3.8-27b",
+      "llama-3.3-70b-versatile",
+      "openai/gpt-oss-20b",
+    ];
+    for (const model of groqModels) {
+      try {
+        const chatRes = await fetch(
+          "https://api.groq.com/openai/v1/chat/completions",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${groqKey}`,
+            },
+            body: JSON.stringify({
+              model,
+              messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: userContent },
+              ],
+              temperature: 0.1,
+              max_tokens: 900,
+              response_format: { type: "json_object" },
+            }),
+            signal: AbortSignal.timeout(15_000),
+          }
+        );
 
-      if (chatRes.ok) {
-        const chatData = (await chatRes.json()) as {
-          choices?: Array<{ message?: { content?: string } }>;
-        };
-        rawJson = chatData.choices?.[0]?.message?.content ?? null;
+        if (chatRes.ok) {
+          const chatData = (await chatRes.json()) as {
+            choices?: Array<{ message?: { content?: string } }>;
+          };
+          const content = chatData.choices?.[0]?.message?.content ?? null;
+          if (content) {
+            rawJson = content;
+            break;
+          }
+        }
+      } catch {
+        // Try next Groq model
       }
-    } catch {
-      // Fall through to Inferway
     }
   }
 
@@ -439,13 +451,45 @@ Rules:
   }
 
   if (!rawJson) {
+    const catalogQuery = [transcript, hint].filter(Boolean).join(" ").slice(0, 120);
+    const catalogFallback = catalogQuery
+      ? await lookupItunesCatalog(catalogQuery)
+      : null;
+
+    if (catalogFallback) {
+      return NextResponse.json(
+        {
+          status: "identified",
+          method: "lyrics-ai",
+          confidence: "medium",
+          title: catalogFallback.title,
+          artist: catalogFallback.artist,
+          album: catalogFallback.album,
+          releaseYear: catalogFallback.releaseYear,
+          artworkUrl: catalogFallback.artworkUrl,
+          previewUrl: catalogFallback.previewUrl,
+          transcript,
+          notes: "Matched from transcribed lyrics via music catalog search.",
+          alternatives: [],
+          searchLinks: buildSongSearchLinks(
+            catalogFallback.title,
+            catalogFallback.artist
+          ),
+        },
+        { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
+      );
+    }
+
     return NextResponse.json(
       {
         status: "unidentified",
         method: "lyrics-ai",
         transcript,
-        message: "Transcribed lyrics, but song lookup service is temporarily unavailable.",
-        searchLinks: transcript ? buildSongSearchLinks(transcript.slice(0, 80), "") : undefined,
+        message:
+          "We transcribed the audio, but could not match an exact song title automatically. Use the search links below to check the lyrics directly.",
+        searchLinks: transcript
+          ? buildSongSearchLinks(transcript.slice(0, 80), "")
+          : undefined,
       },
       { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
     );

@@ -30,7 +30,7 @@ import { detectLocaleFromHeaders } from "../src/config/i18n";
 describe("Tool Registry", () => {
   it("validates all registered tools without collisions", () => {
     assert.doesNotThrow(() => validateToolRegistry(toolsRegistry));
-    assert.equal(toolsRegistry.length, 156);
+    assert.equal(toolsRegistry.length, 157);
   });
 });
 
@@ -374,5 +374,38 @@ describe("Email Mailbox Verification Helpers", () => {
       "not_found"
     );
     assert.equal(interpretSmtpReply(450, "450 4.2.1 Try again later").mailboxStatus, "deferred");
+  });
+});
+
+describe("English Speaking & Pronunciation Scorer", () => {
+  it("scores exact speech high and detects mispronounced or missed words", async () => {
+    const { scorePronunciation, pickRandomParagraph } = await import(
+      "../src/lib/tools/pronunciation-scorer"
+    );
+
+    const p1 = pickRandomParagraph("all");
+    const p2 = pickRandomParagraph("all", p1.id);
+    assert.notEqual(p1.id, p2.id);
+
+    const target = "Thirty thoughtful travelers gathered together on Thursday evening";
+    const perfect = scorePronunciation({
+      targetText: target,
+      spokenText: target,
+      durationSeconds: 3.5,
+      avgLogProb: -0.1,
+    });
+    assert.equal(perfect.overallScore >= 90, true);
+    assert.equal(perfect.matchedCount, 8);
+    assert.equal(perfect.missedCount, 0);
+
+    const accented = scorePronunciation({
+      targetText: target,
+      spokenText: "Tirty toughtful travelers gathered on Tursday",
+      durationSeconds: 4.0,
+      avgLogProb: -0.35,
+    });
+    assert.equal(accented.overallScore < perfect.overallScore, true);
+    assert.equal(accented.accentShiftCount > 0, true);
+    assert.equal(accented.missedCount > 0, true);
   });
 });

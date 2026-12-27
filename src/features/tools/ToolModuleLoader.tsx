@@ -640,6 +640,10 @@ const COMPONENT_MAP: Record<ToolComponentKey, React.ComponentType> = {
     () => import("@/features/tools/ai/promptcraft"),
     { loading: () => TOOL_LOADING }
   ),
+  "english-speaking-score": dynamic(
+    () => import("@/features/tools/educational/english-speaking-score"),
+    { loading: () => TOOL_LOADING }
+  ),
 };
 
 export function ToolModuleLoader({

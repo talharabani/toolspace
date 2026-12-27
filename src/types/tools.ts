@@ -231,7 +231,8 @@ export type ToolComponentKey =
   | "song-identifier"
   | "youtube-channel-analyzer"
   | "reel-analyzer-auto-dm"
-  | "promptcraft";
+  | "promptcraft"
+  | "english-speaking-score";
 
 export interface CategoryDefinition {
   id: CategoryId;

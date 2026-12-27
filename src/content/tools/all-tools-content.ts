@@ -1796,6 +1796,61 @@ const additionalToolContent: Record<string, ToolContentData> = {
       },
     ],
   },
+  "english-speaking-score": {
+    howToUse: [
+      "Choose a practice category (or keep All for a random mix) and read the generated English paragraph.",
+      "Optional: click Listen to hear the native US or UK pronunciation before you speak.",
+      "Click Start Speaking, read the paragraph clearly into your microphone, and click Stop & Get Score.",
+      "Review your 0–100 Speaking Score, CEFR level, word-by-word highlights, and Words to Practice.",
+      "Click New Paragraph anytime to practice with a fresh random passage and track your average score.",
+    ],
+    features: [
+      {
+        title: "Random Paragraph Every Round",
+        description:
+          "24 phonetically rich paragraphs across Everyday, Business & Tech, Accent & Sounds, and IELTS/Academic categories.",
+      },
+      {
+        title: "Calibrated Pronunciation & Accent Scoring",
+        description:
+          "Combines unbiased Whisper speech-to-text, acoustic log-probability confidence, and phonetic word alignment to score pronunciation, accent clarity, and fluency.",
+      },
+      {
+        title: "Interactive Word-by-Word Feedback",
+        description:
+          "Every word is color-coded as clear, accent-shifted, or needs practice—click any word to hear its native pronunciation.",
+      },
+      {
+        title: "Personal Practice Dashboard",
+        description:
+          "Tracks your completed sessions, average score, best score, and total words practiced locally in your browser.",
+      },
+    ],
+    useCases: [
+      "Daily English speaking and accent clarity practice",
+      "IELTS, TOEFL, and PTE reading-aloud preparation",
+      "Polishing difficult sounds like TH, V vs W, R vs L, and silent letters",
+      "Improving speaking pace (WPM) for interviews and presentations",
+    ],
+    limitations: [
+      "Requires microphone permission in a quiet environment for best acoustic accuracy.",
+      "Audio clips are limited to 12 MB per recording.",
+    ],
+    complianceNotice:
+      "Voice recordings are sent only for immediate transcription and scoring and are not stored permanently; your practice stats remain in local browser storage.",
+    faqs: [
+      {
+        question: "How is my English speaking score calculated?",
+        answer:
+          "Your score combines word-level phonetic alignment (45%), acoustic accent clarity from Whisper speech confidence (30%), and speaking fluency and pacing in words per minute (25%).",
+      },
+      {
+        question: "Can I practice both US and UK accents?",
+        answer:
+          "Yes. Use the accent selector above the paragraph to listen in US English (en-US) or UK English (en-GB) before or after your recording.",
+      },
+    ],
+  },
 };
 
 export function getToolContent(contentKey: string): ToolContentData {

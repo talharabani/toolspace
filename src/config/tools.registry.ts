@@ -5326,6 +5326,66 @@ export const toolsRegistry: ToolDefinition[] = [
     publishedAt: "2026-12-25",
     updatedAt: "2026-12-25",
   },
+  {
+    id: "english-speaking-score",
+    name: "English Speaking & Pronunciation Scorer",
+    slug: "english-speaking-score",
+    category: "educational",
+    shortDescription:
+      "Read a random English paragraph aloud and get an AI-powered score for pronunciation, accent clarity, fluency, and word-by-word feedback.",
+    detailedDescription:
+      "Practice spoken English with a fresh random paragraph every round. Record your voice to receive a calibrated 0-100 speaking score, CEFR level estimate, WPM pace, word-by-word pronunciation highlights, and personalized accent coaching.",
+    icon: "book-open",
+    searchKeywords: [
+      "english speaking score",
+      "english pronunciation checker",
+      "english accent test",
+      "pronunciation score online",
+      "ielts speaking practice",
+      "spoken english test",
+    ],
+    searchAliases: [
+      "accent checker",
+      "pronunciation trainer",
+      "english speaking practice",
+      "english reading aloud test",
+    ],
+    seo: {
+      title: "English Speaking & Pronunciation Scorer — Free AI Accent Test | OmniTools",
+      description:
+        "Test your English speaking, pronunciation, and accent clarity online for free. Read random paragraphs aloud and get instant word-by-word AI scoring and coaching.",
+      canonicalPath: "/english-speaking-score",
+      ogTitle: "English Speaking & Pronunciation Scorer | OmniTools",
+      ogDescription:
+        "Read random English paragraphs aloud and get calibrated pronunciation, accent clarity, and fluency scores.",
+      primaryKeyword: "English Pronunciation Scorer",
+      secondaryKeywords: [
+        "English Speaking Score",
+        "AI Accent Checker",
+        "English Pronunciation Practice",
+      ],
+      searchIntent:
+        "Transactional educational tool — record English speech and score pronunciation and accent",
+    },
+    status: "published",
+    featured: true,
+    popularityRank: 157,
+    relatedToolIds: [
+      "speech-to-text",
+      "text-to-speech",
+      "grammar-checker",
+      "spell-checker",
+    ],
+    componentKey: "english-speaking-score",
+    backendRequirements: {
+      requiresServerApi: true,
+      endpoint: "/api/tools/english-pronunciation",
+      rateLimitPerMinute: 15,
+    },
+    contentKey: "english-speaking-score",
+    publishedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+  },
 ];
 
 export function validateToolRegistry(tools: ToolDefinition[] = toolsRegistry): void {
