@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { callInferwayFallback } from "@/lib/ai/inferway-client";
 import {
@@ -35,15 +36,130 @@ function isAllowedAudioFile(file: File): boolean {
   return ALLOWED_AUDIO_MIME_PREFIXES.some((prefix) => mime.startsWith(prefix));
 }
 
-function buildSearchLinks(title: string, artist: string) {
+export function buildSongSearchLinks(title: string, artist: string) {
   const query = [title, artist].filter(Boolean).join(" ").trim();
   const encoded = encodeURIComponent(query);
   return {
     youtube: `https://www.youtube.com/results?search_query=${encoded}`,
     spotify: `https://open.spotify.com/search/${encoded}`,
-    google: `https://www.google.com/search?q=${encodeURIComponent(`${query} song`)}`,
+    soundcloud: `https://soundcloud.com/search?q=${encoded}`,
     genius: `https://genius.com/search?q=${encoded}`,
+    google: `https://www.google.com/search?q=${encodeURIComponent(`${query} song`)}`,
   };
+}
+
+interface CatalogTrackInfo {
+  title: string;
+  artist: string;
+  album?: string;
+  releaseYear?: string;
+  artworkUrl?: string;
+  previewUrl?: string;
+}
+
+async function lookupItunesCatalog(query: string): Promise<CatalogTrackInfo | null> {
+  const clean = query.trim();
+  if (!clean) return null;
+  try {
+    const res = await fetch(
+      `https://itunes.apple.com/search?term=${encodeURIComponent(clean)}&entity=song&limit=3`,
+      { signal: AbortSignal.timeout(5000) }
+    );
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      results?: Array<{
+        trackName?: string;
+        artistName?: string;
+        collectionName?: string;
+        releaseDate?: string;
+        artworkUrl100?: string;
+        previewUrl?: string;
+      }>;
+    };
+    const top = data.results?.[0];
+    if (!top?.trackName || !top?.artistName) return null;
+    return {
+      title: top.trackName,
+      artist: top.artistName,
+      album: top.collectionName || undefined,
+      releaseYear: top.releaseDate?.slice(0, 4) || undefined,
+      artworkUrl: top.artworkUrl100?.replace("100x100", "300x300") || undefined,
+      previewUrl: top.previewUrl || undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function tryAcrCloudIdentify(audioFile: File): Promise<{
+  title: string;
+  artist: string;
+  album?: string;
+  releaseYear?: string;
+} | null> {
+  const host = process.env.ACRCLOUD_HOST?.trim();
+  const accessKey = process.env.ACRCLOUD_ACCESS_KEY?.trim();
+  const accessSecret = process.env.ACRCLOUD_ACCESS_SECRET?.trim();
+  if (!host || !accessKey || !accessSecret) return null;
+
+  try {
+    const timestamp = Math.floor(Date.now() / 1000).toString();
+    const stringToSign = [
+      "POST",
+      "/v1/identify",
+      accessKey,
+      "audio",
+      "1",
+      timestamp,
+    ].join("\n");
+
+    const signature = crypto
+      .createHmac("sha1", accessSecret)
+      .update(stringToSign)
+      .digest("base64");
+
+    const buf = Buffer.from(await audioFile.arrayBuffer());
+    const form = new FormData();
+    form.append("sample", new Blob([buf], { type: audioFile.type || "audio/mpeg" }), audioFile.name || "clip.mp3");
+    form.append("sample_bytes", String(buf.byteLength));
+    form.append("access_key", accessKey);
+    form.append("data_type", "audio");
+    form.append("signature_version", "1");
+    form.append("signature", signature);
+    form.append("timestamp", timestamp);
+
+    const cleanHost = host.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+    const res = await fetch(`https://${cleanHost}/v1/identify`, {
+      method: "POST",
+      body: form,
+      signal: AbortSignal.timeout(12_000),
+    });
+    if (!res.ok) return null;
+
+    const json = (await res.json()) as {
+      status?: { code?: number };
+      metadata?: {
+        music?: Array<{
+          title?: string;
+          artists?: Array<{ name?: string }>;
+          album?: { name?: string };
+          release_date?: string;
+        }>;
+      };
+    };
+
+    const top = json.metadata?.music?.[0];
+    if (json.status?.code !== 0 || !top?.title) return null;
+
+    return {
+      title: top.title,
+      artist: top.artists?.[0]?.name || "Unknown Artist",
+      album: top.album?.name || undefined,
+      releaseYear: top.release_date?.slice(0, 4) || undefined,
+    };
+  } catch {
+    return null;
+  }
 }
 
 export async function POST(request: Request) {
@@ -103,7 +219,33 @@ export async function POST(request: Request) {
     );
   }
 
-  // 1. Optional AudD Acoustic Fingerprinting (if AUDD_API_TOKEN is configured)
+  // 1. ACRCloud Acoustic Fingerprinting (AHA Music / Shazam-grade, if configured)
+  const acrMatch = await tryAcrCloudIdentify(audioEntry);
+  if (acrMatch) {
+    const catalog = await lookupItunesCatalog(`${acrMatch.title} ${acrMatch.artist}`);
+    return NextResponse.json(
+      {
+        status: "identified",
+        method: "acoustic-fingerprint",
+        match: {
+          title: acrMatch.title,
+          artist: acrMatch.artist,
+          album: acrMatch.album || catalog?.album,
+          releaseYear: acrMatch.releaseYear || catalog?.releaseYear,
+          artworkUrl: catalog?.artworkUrl,
+          previewUrl: catalog?.previewUrl,
+          confidence: "high",
+          notes: "Matched via ACRCloud acoustic audio fingerprint.",
+        },
+        transcript: "",
+        alternatives: [],
+        searchLinks: buildSongSearchLinks(acrMatch.title, acrMatch.artist),
+      },
+      { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
+    );
+  }
+
+  // 2. AudD Acoustic Fingerprinting (if AUDD_API_TOKEN is configured)
   const auddToken = process.env.AUDD_API_TOKEN?.trim();
   if (auddToken) {
     try {
@@ -126,13 +268,13 @@ export async function POST(request: Request) {
             artist?: string;
             album?: string;
             release_date?: string;
-            song_link?: string;
           } | null;
         };
 
         if (auddJson.status === "success" && auddJson.result?.title) {
           const title = auddJson.result.title;
           const artist = auddJson.result.artist || "Unknown Artist";
+          const catalog = await lookupItunesCatalog(`${title} ${artist}`);
           return NextResponse.json(
             {
               status: "identified",
@@ -140,14 +282,16 @@ export async function POST(request: Request) {
               match: {
                 title,
                 artist,
-                album: auddJson.result.album || undefined,
-                releaseYear: auddJson.result.release_date?.slice(0, 4) || undefined,
+                album: auddJson.result.album || catalog?.album,
+                releaseYear: auddJson.result.release_date?.slice(0, 4) || catalog?.releaseYear,
+                artworkUrl: catalog?.artworkUrl,
+                previewUrl: catalog?.previewUrl,
                 confidence: "high",
                 notes: "Matched via acoustic audio fingerprint.",
               },
               transcript: "",
               alternatives: [],
-              searchLinks: buildSearchLinks(title, artist),
+              searchLinks: buildSongSearchLinks(title, artist),
             },
             { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
           );
@@ -158,13 +302,13 @@ export async function POST(request: Request) {
     }
   }
 
-  // 2. Groq Whisper Transcription -> AI Song Recognition
+  // 3. Groq Whisper Transcription -> AI Song Recognition + iTunes Catalog Verification
   const groqKey = process.env.GROQ_API_KEY?.trim();
   if (!groqKey && !process.env.INFERWAY_API_KEY?.trim()) {
     return NextResponse.json(
       {
         error:
-          "Audio recognition requires GROQ_API_KEY or AUDD_API_TOKEN configured on the server.",
+          "Audio recognition requires ACRCLOUD_ACCESS_KEY, AUDD_API_TOKEN, or GROQ_API_KEY configured on the server.",
       },
       { status: 503, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
     );
@@ -176,6 +320,11 @@ export async function POST(request: Request) {
       const whisperForm = new FormData();
       whisperForm.append("file", audioEntry, audioEntry.name || "audio.webm");
       whisperForm.append("model", "whisper-large-v3-turbo");
+      whisperForm.append("temperature", "0");
+      whisperForm.append(
+        "prompt",
+        "Transcribe the singing vocals and song lyrics accurately in their original language (English, Urdu, Hindi, Punjabi, Arabic, Spanish)."
+      );
       whisperForm.append("response_format", "json");
 
       const whisperRes = await fetch(
@@ -205,20 +354,21 @@ export async function POST(request: Request) {
         status: "no-vocals",
         method: "lyrics-ai",
         transcript,
+        hasAcousticEngine: Boolean(auddToken || process.env.ACRCLOUD_ACCESS_KEY?.trim()),
         message:
-          "No clear vocals or lyrics were detected in this audio clip (it may be purely instrumental or too noisy). Try uploading a section with singing/lyrics, or type a few words/clues in the hint box.",
+          "No clear singing vocals were detected in this clip (instrumental beats or noisy clips require an acoustic fingerprint engine like ACRCloud or AudD). Try a 10-20s clip with clear vocals, or type a few lyrics/clues in the hint box.",
       },
       { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
     );
   }
 
-  const systemPrompt = `You are a musicologist and song identification assistant.
-Given transcribed lyrics/vocals from an audio clip (and optional user hint), identify the most likely song.
+  const systemPrompt = `You are an expert musicologist and song identification assistant covering English, Urdu, Hindi, Punjabi, Bollywood, Coke Studio, Arabic, Spanish, and global music.
+Given transcribed vocals/lyrics from an audio clip (and optional user hint), identify the exact song.
 Return ONLY valid JSON with this exact schema:
 {
   "found": true | false,
-  "title": "Song Title",
-  "artist": "Artist Name",
+  "title": "Exact Song Title",
+  "artist": "Primary Artist Name",
   "album": "Album Name or empty string",
   "releaseYear": "YYYY or empty string",
   "language": "Language name",
@@ -257,7 +407,7 @@ Rules:
               { role: "system", content: systemPrompt },
               { role: "user", content: userContent },
             ],
-            temperature: 0.15,
+            temperature: 0.1,
             max_tokens: 900,
             response_format: { type: "json_object" },
           }),
@@ -280,7 +430,7 @@ Rules:
     const fallback = await callInferwayFallback({
       systemPrompt,
       userContent,
-      temperature: 0.15,
+      temperature: 0.1,
       jsonObject: true,
     });
     if (fallback) {
@@ -295,7 +445,7 @@ Rules:
         method: "lyrics-ai",
         transcript,
         message: "Transcribed lyrics, but song lookup service is temporarily unavailable.",
-        searchLinks: transcript ? buildSearchLinks(transcript.slice(0, 80), "") : undefined,
+        searchLinks: transcript ? buildSongSearchLinks(transcript.slice(0, 80), "") : undefined,
       },
       { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
     );
@@ -320,6 +470,36 @@ Rules:
     };
 
     if (!parsed.found || !parsed.title?.trim()) {
+      // Try direct iTunes catalog lookup using the best lyric snippet as a last-resort match
+      const fallbackCatalog = await lookupItunesCatalog(
+        (hint || transcript).slice(0, 70)
+      );
+      if (fallbackCatalog) {
+        return NextResponse.json(
+          {
+            status: "identified",
+            method: "lyrics-ai",
+            transcript,
+            match: {
+              title: fallbackCatalog.title,
+              artist: fallbackCatalog.artist,
+              album: fallbackCatalog.album,
+              releaseYear: fallbackCatalog.releaseYear,
+              artworkUrl: fallbackCatalog.artworkUrl,
+              previewUrl: fallbackCatalog.previewUrl,
+              confidence: "low",
+              notes: "Matched via music catalog lookup from heard lyrics.",
+            },
+            alternatives: [],
+            searchLinks: buildSongSearchLinks(
+              fallbackCatalog.title,
+              fallbackCatalog.artist
+            ),
+          },
+          { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
+        );
+      }
+
       return NextResponse.json(
         {
           status: "unidentified",
@@ -327,8 +507,8 @@ Rules:
           transcript,
           message:
             parsed.notes ||
-            "Could not confidently match these lyrics to a specific song. Use the search links below to check the transcribed lyrics directly.",
-          searchLinks: buildSearchLinks(transcript.slice(0, 80), ""),
+            "Could not confidently match these lyrics to a specific song. Use the YouTube, Spotify, and SoundCloud search buttons below.",
+          searchLinks: buildSongSearchLinks((hint || transcript).slice(0, 80), ""),
         },
         { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
       );
@@ -336,6 +516,8 @@ Rules:
 
     const title = parsed.title.trim();
     const artist = (parsed.artist || "Unknown Artist").trim();
+    const catalog = await lookupItunesCatalog(`${title} ${artist}`);
+
     const alternatives = Array.isArray(parsed.alternatives)
       ? parsed.alternatives
           .filter((a) => a?.title && a?.artist)
@@ -344,7 +526,7 @@ Rules:
             title: String(a.title),
             artist: String(a.artist),
             reason: String(a.reason || ""),
-            searchLinks: buildSearchLinks(String(a.title), String(a.artist)),
+            searchLinks: buildSongSearchLinks(String(a.title), String(a.artist)),
           }))
       : [];
 
@@ -354,16 +536,21 @@ Rules:
         method: "lyrics-ai",
         transcript,
         match: {
-          title,
-          artist,
-          album: parsed.album?.trim() || undefined,
-          releaseYear: parsed.releaseYear?.trim() || undefined,
+          title: catalog?.title || title,
+          artist: catalog?.artist || artist,
+          album: catalog?.album || parsed.album?.trim() || undefined,
+          releaseYear: catalog?.releaseYear || parsed.releaseYear?.trim() || undefined,
+          artworkUrl: catalog?.artworkUrl,
+          previewUrl: catalog?.previewUrl,
           language: parsed.language?.trim() || undefined,
           confidence: parsed.confidence || "medium",
           notes: parsed.notes?.trim() || undefined,
         },
         alternatives,
-        searchLinks: buildSearchLinks(title, artist),
+        searchLinks: buildSongSearchLinks(
+          catalog?.title || title,
+          catalog?.artist || artist
+        ),
       },
       { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
     );
@@ -374,9 +561,13 @@ Rules:
         method: "lyrics-ai",
         transcript,
         message: "Extracted lyrics, but could not parse song match response.",
-        searchLinks: transcript ? buildSearchLinks(transcript.slice(0, 80), "") : undefined,
+        searchLinks: transcript ? buildSearchLinksFallback(transcript) : undefined,
       },
       { status: 200, headers: { ...rlHeaders, "Cache-Control": "no-store" } }
     );
   }
+}
+
+function buildSearchLinksFallback(transcript: string) {
+  return buildSongSearchLinks(transcript.slice(0, 80), "");
 }

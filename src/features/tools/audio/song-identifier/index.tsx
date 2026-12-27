@@ -16,13 +16,15 @@ import { formatBytes } from "@/lib/utilities/file-helpers";
 interface SearchLinks {
   youtube: string;
   spotify: string;
-  google: string;
+  soundcloud: string;
   genius: string;
+  google: string;
 }
 
 interface SongIdentifyResponse {
   status: "identified" | "no-vocals" | "unidentified";
   method?: "acoustic-fingerprint" | "lyrics-ai";
+  hasAcousticEngine?: boolean;
   transcript?: string;
   message?: string;
   match?: {
@@ -30,6 +32,8 @@ interface SongIdentifyResponse {
     artist: string;
     album?: string;
     releaseYear?: string;
+    artworkUrl?: string;
+    previewUrl?: string;
     language?: string;
     confidence: "high" | "medium" | "low";
     notes?: string;
@@ -269,13 +273,35 @@ export default function SongIdentifierModule() {
       {result?.status === "identified" && result.match ? (
         <div className="rounded-xl border border-[var(--accent-primary)]/40 bg-[var(--bg-canvas)] p-5 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex items-start gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-primary)]">
-                <Music className="h-5 w-5" aria-hidden="true" />
-              </div>
+            <div className="flex items-start gap-3.5">
+              {result.match.artworkUrl ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={result.match.artworkUrl}
+                  alt={result.match.title}
+                  className="h-14 w-14 shrink-0 rounded-lg border border-[var(--border-default)] object-cover shadow-xs"
+                />
+              ) : (
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+                  <Music className="h-6 w-6" aria-hidden="true" />
+                </div>
+              )}
               <div>
                 <h2 className="text-lg font-bold text-[var(--text-primary)]">
-                  {result.match.title}
+                  {result.searchLinks?.youtube ? (
+                    <a
+                      href={result.searchLinks.youtube}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+                      title="Click to search this song on YouTube"
+                    >
+                      <span>{result.match.title}</span>
+                      <ExternalLink className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    result.match.title
+                  )}
                 </h2>
                 <p className="text-sm font-medium text-[var(--text-secondary)]">
                   {result.match.artist}
@@ -292,10 +318,19 @@ export default function SongIdentifierModule() {
               <span className="rounded-full border border-[var(--border-default)] px-2.5 py-1 text-[var(--text-muted)]">
                 {result.method === "acoustic-fingerprint"
                   ? "Acoustic Fingerprint"
-                  : "Lyrics + AI Match"}
+                  : "Lyrics + Catalog Match"}
               </span>
             </div>
           </div>
+
+          {result.match.previewUrl ? (
+            <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-3">
+              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                30s Official Song Preview (Verify Match)
+              </p>
+              <audio controls src={result.match.previewUrl} className="w-full h-9" />
+            </div>
+          ) : null}
 
           {result.match.notes ? (
             <p className="text-sm text-[var(--text-secondary)]">
@@ -309,36 +344,36 @@ export default function SongIdentifierModule() {
                 href={result.searchLinks.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-primary)] px-3 py-2 text-xs font-semibold text-white hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:opacity-90"
               >
-                Listen on YouTube
+                Search on YouTube
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
                 href={result.searchLinks.spotify}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
               >
                 Search on Spotify
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={result.searchLinks.soundcloud}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
+              >
+                Search on SoundCloud
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
                 href={result.searchLinks.genius}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
               >
                 Lyrics on Genius
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={result.searchLinks.google}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
-              >
-                Google Search
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -405,16 +440,25 @@ export default function SongIdentifierModule() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded border border-[var(--border-default)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]"
                   >
-                    Search Lyrics on YouTube
+                    Search on YouTube
                     <ExternalLink className="h-3 w-3" />
                   </a>
                   <a
-                    href={result.searchLinks.google}
+                    href={result.searchLinks.spotify}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded border border-[var(--border-default)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]"
                   >
-                    Search on Google
+                    Search on Spotify
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={result.searchLinks.soundcloud}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded border border-[var(--border-default)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]"
+                  >
+                    Search on SoundCloud
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
