@@ -156,6 +156,170 @@ function runSmtpCommand(
   });
 }
 
+export async function verifySmtpBatchForDomain(
+  emails: string[],
+  mxHosts: string[],
+  domain: string
+): Promise<Map<string, SmtpMailboxResult>> {
+  const results = new Map<string, SmtpMailboxResult>();
+  const host = mxHosts[0];
+  if (!host || emails.length === 0) {
+    for (const e of emails) {
+      results.set(e, {
+        mailboxStatus: "blocked",
+        detail: "No MX host available for mailbox probe",
+      });
+    }
+    return results;
+  }
+
+  // Split into chunks of 8 per socket so a single connection verifies up to 8 addresses fast
+  const chunks: string[][] = [];
+  for (let i = 0; i < emails.length; i += 8) {
+    chunks.push(emails.slice(i, i + 8));
+  }
+
+  let catchAllChecked = false;
+  let domainIsCatchAll = false;
+
+  await Promise.all(
+    chunks.map(async (chunk, chunkIdx) => {
+      let socket: net.Socket | null = null;
+      try {
+        socket = await new Promise<net.Socket>((resolve, reject) => {
+          const s = net.createConnection({ host, port: 25 });
+          const timer = setTimeout(() => {
+            s.destroy();
+            reject(new Error("SMTP connect timeout"));
+          }, 2600);
+          s.once("connect", () => {
+            clearTimeout(timer);
+            resolve(s);
+          });
+          s.once("error", (err) => {
+            clearTimeout(timer);
+            reject(err);
+          });
+        });
+
+        const greeting = await runSmtpCommand(socket, null, 2500);
+        if (greeting.code !== 220) {
+          for (const e of chunk) {
+            results.set(e, {
+              mailboxStatus: "deferred",
+              smtpCode: greeting.code,
+              detail: `Unexpected mail server greeting (${greeting.code})`,
+            });
+          }
+          return;
+        }
+
+        const helo = await runSmtpCommand(
+          socket,
+          "HELO verify.omnitools.local",
+          2200
+        );
+        if (helo.code >= 500) {
+          for (const e of chunk) {
+            results.set(e, {
+              mailboxStatus: "deferred",
+              smtpCode: helo.code,
+              detail: `Mail server rejected HELO (${helo.code})`,
+            });
+          }
+          return;
+        }
+
+        const mailFrom = await runSmtpCommand(
+          socket,
+          "MAIL FROM:<verify@omnitools.local>",
+          2200
+        );
+        if (mailFrom.code >= 500) {
+          for (const e of chunk) {
+            results.set(e, {
+              mailboxStatus: "deferred",
+              smtpCode: mailFrom.code,
+              detail: `Mail server rejected sender probe (${mailFrom.code})`,
+            });
+          }
+          return;
+        }
+
+        for (const email of chunk) {
+          try {
+            const rcpt = await runSmtpCommand(socket, `RCPT TO:<${email}>`, 2800);
+            const interpreted = interpretSmtpReply(rcpt.code, rcpt.message);
+
+            if (
+              interpreted.mailboxStatus === "verified" &&
+              !MAJOR_PROVIDERS_NO_CATCHALL.has(domain.toLowerCase())
+            ) {
+              if (!catchAllChecked && chunkIdx === 0) {
+                catchAllChecked = true;
+                try {
+                  const probeAddr = `__catchall_probe_${Date.now().toString(36)}__@${domain}`;
+                  const catchAllRcpt = await runSmtpCommand(
+                    socket,
+                    `RCPT TO:<${probeAddr}>`,
+                    2200
+                  );
+                  if (catchAllRcpt.code === 250 || catchAllRcpt.code === 251) {
+                    domainIsCatchAll = true;
+                  }
+                } catch {
+                  // Ignore catch-all probe failure
+                }
+              }
+              if (domainIsCatchAll) {
+                results.set(email, {
+                  mailboxStatus: "catch_all",
+                  smtpCode: rcpt.code,
+                  detail:
+                    "Catch-all mail server (accepts all addresses — individual mailbox unconfirmed)",
+                });
+                continue;
+              }
+            }
+
+            results.set(email, {
+              mailboxStatus: interpreted.mailboxStatus,
+              smtpCode: rcpt.code,
+              detail: interpreted.detail,
+            });
+          } catch {
+            // If socket dropped mid-batch, fall back to a fresh single probe for this email
+            const fallback = await verifySmtpMailbox(email, mxHosts, domain);
+            results.set(email, fallback);
+          }
+        }
+
+        try {
+          socket.write("QUIT\r\n");
+        } catch {
+          // Ignore
+        }
+      } catch {
+        for (const e of chunk) {
+          if (!results.has(e)) {
+            results.set(e, {
+              mailboxStatus: "blocked",
+              detail:
+                "Domain MX valid, but outbound SMTP port 25 is unreachable from host",
+            });
+          }
+        }
+      } finally {
+        if (socket && !socket.destroyed) {
+          socket.destroy();
+        }
+      }
+    })
+  );
+
+  return results;
+}
+
 export async function verifySmtpMailbox(
   email: string,
   mxHosts: string[],

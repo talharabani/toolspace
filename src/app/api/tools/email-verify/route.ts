@@ -9,7 +9,8 @@ import {
 import { parseJsonBody } from "@/lib/security/request-guard";
 import {
   validateProviderLocalPart,
-  verifySmtpMailbox,
+  verifySmtpBatchForDomain,
+  type SmtpMailboxResult,
   type SmtpMailboxStatus,
 } from "@/lib/utilities/smtp-verify";
 
@@ -103,7 +104,7 @@ async function checkDomainMx(domain: string): Promise<DomainMxCheck> {
     const records = await Promise.race([
       dns.resolveMx(clean),
       new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error("DNS timeout")), 4500)
+        setTimeout(() => reject(new Error("DNS timeout")), 2200)
       ),
     ]);
 
@@ -298,49 +299,72 @@ export async function POST(request: Request) {
     }
   }
 
-  let smtpBlockedCount = 0;
-  for (let i = 0; i < smtpTargets.length; i += 6) {
-    const slice = smtpTargets.slice(i, i + 6);
-    const smtpResults = await Promise.all(
-      slice.map((item) => verifySmtpMailbox(item.email, item.mx!.mxHosts, item.domain))
-    );
-    slice.forEach((item, idx) => {
-      const smtp = smtpResults[idx]!;
-      const provider = item.mx!.mxProvider;
+  // Group SMTP targets by domain so each domain reuses a single fast SMTP connection
+  const byDomain = new Map<string, typeof smtpTargets>();
+  for (const item of smtpTargets) {
+    const list = byDomain.get(item.domain) ?? [];
+    list.push(item);
+    byDomain.set(item.domain, list);
+  }
 
-      if (smtp.mailboxStatus === "verified") {
-        results[item.index] = {
-          email: item.email,
-          status: "active_mx",
-          mailboxStatus: "verified",
-          reason: smtp.detail,
-          provider,
+  let smtpBlockedCount = 0;
+  const domainEntries = Array.from(byDomain.entries());
+
+  for (let i = 0; i < domainEntries.length; i += 10) {
+    const domainSlice = domainEntries.slice(i, i + 10);
+    const domainMaps = await Promise.all(
+      domainSlice.map(([domain, items]) =>
+        verifySmtpBatchForDomain(
+          items.map((x) => x.email),
+          items[0]!.mx!.mxHosts,
+          domain
+        )
+      )
+    );
+
+    domainSlice.forEach(([, items], dIdx) => {
+      const smtpMap: Map<string, SmtpMailboxResult> = domainMaps[dIdx]!;
+      for (const item of items) {
+        const smtp = smtpMap.get(item.email) ?? {
+          mailboxStatus: "blocked" as const,
+          detail: "SMTP check unavailable",
         };
-      } else if (smtp.mailboxStatus === "not_found") {
-        results[item.index] = {
-          email: item.email,
-          status: "bounce",
-          mailboxStatus: "not_found",
-          reason: smtp.detail,
-          provider,
-        };
-      } else if (smtp.mailboxStatus === "catch_all" || smtp.mailboxStatus === "deferred") {
-        results[item.index] = {
-          email: item.email,
-          status: "risky",
-          mailboxStatus: smtp.mailboxStatus,
-          reason: smtp.detail,
-          provider,
-        };
-      } else {
-        smtpBlockedCount++;
-        results[item.index] = {
-          email: item.email,
-          status: "active_mx",
-          mailboxStatus: "blocked",
-          reason: "Valid MX server (outbound SMTP port 25 blocked by host)",
-          provider,
-        };
+        const provider = item.mx!.mxProvider;
+
+        if (smtp.mailboxStatus === "verified") {
+          results[item.index] = {
+            email: item.email,
+            status: "active_mx",
+            mailboxStatus: "verified",
+            reason: smtp.detail,
+            provider,
+          };
+        } else if (smtp.mailboxStatus === "not_found") {
+          results[item.index] = {
+            email: item.email,
+            status: "bounce",
+            mailboxStatus: "not_found",
+            reason: smtp.detail,
+            provider,
+          };
+        } else if (smtp.mailboxStatus === "catch_all" || smtp.mailboxStatus === "deferred") {
+          results[item.index] = {
+            email: item.email,
+            status: "risky",
+            mailboxStatus: smtp.mailboxStatus,
+            reason: smtp.detail,
+            provider,
+          };
+        } else {
+          smtpBlockedCount++;
+          results[item.index] = {
+            email: item.email,
+            status: "active_mx",
+            mailboxStatus: "blocked",
+            reason: "Valid MX server (outbound SMTP port 25 blocked by host)",
+            provider,
+          };
+        }
       }
     });
   }
