@@ -12,10 +12,46 @@ interface DemoConfig {
   beforeLabel: string;
   afterLabel: string;
   caption: string;
-  mode: "cutout" | "sharpen" | "blur" | "compress" | "ocr" | "palette";
+  mode:
+    | "cutout"
+    | "sharpen"
+    | "blur"
+    | "compress"
+    | "crop"
+    | "resize"
+    | "passport"
+    | "ocr"
+    | "palette";
 }
 
 function getDemoConfig(slug: string): DemoConfig {
+  if (slug === "image-cropper") {
+    return {
+      beforeLabel: "Uncropped Original",
+      afterLabel: "Cropped 1:1 Result",
+      caption:
+        "Drag or swipe to compare the uncropped photo with the cleanly framed 1:1 crop result.",
+      mode: "crop",
+    };
+  }
+  if (slug === "image-resizer") {
+    return {
+      beforeLabel: "4000 × 3000 px",
+      afterLabel: "Resized 1080 × 1080",
+      caption:
+        "Drag or swipe to compare the full-size source with the resized target dimensions.",
+      mode: "resize",
+    };
+  }
+  if (slug === "passport-photo-maker") {
+    return {
+      beforeLabel: "Raw Portrait",
+      afterLabel: "Passport 35×45 mm",
+      caption:
+        "Drag or swipe to compare the raw portrait with the aligned passport-size cutout.",
+      mode: "passport",
+    };
+  }
   if (slug === "image-background-remover") {
     return {
       beforeLabel: "Original Background",
@@ -78,15 +114,17 @@ function DemoLayer({
   mode: DemoConfig["mode"];
 }) {
   const isBefore = variant === "before";
-  const isCutoutAfter = mode === "cutout" && !isBefore;
+  const isCutoutAfter = (mode === "cutout" || mode === "passport") && !isBefore;
   const isBlurred =
     (mode === "sharpen" && isBefore) || (mode === "blur" && !isBefore);
+  const isCropBefore = mode === "crop" && isBefore;
+  const isResizeAfter = mode === "resize" && !isBefore;
 
   return (
     <div
       className="relative h-full w-full overflow-hidden"
       style={
-        isCutoutAfter
+        mode === "cutout" && !isBefore
           ? {
               backgroundImage:
                 "linear-gradient(45deg, #eceee9 25%, transparent 25%), linear-gradient(-45deg, #eceee9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #eceee9 75%), linear-gradient(-45deg, transparent 75%, #eceee9 75%)",
@@ -94,7 +132,11 @@ function DemoLayer({
               backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0px",
               backgroundColor: "#ffffff",
             }
-          : { backgroundColor: "#141414" }
+          : mode === "passport" && !isBefore
+            ? { backgroundColor: "#ffffff" }
+            : isCropBefore || isResizeAfter
+              ? { backgroundColor: "#f3efe9" }
+              : { backgroundColor: "#141414" }
       }
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -102,10 +144,53 @@ function DemoLayer({
         src={isCutoutAfter ? "/samples/demo-cutout.webp" : "/samples/demo-before.webp"}
         alt={`${variant} sample preview`}
         draggable={false}
-        className={`h-full w-full object-cover object-center select-none transition-none ${
-          isBlurred ? "blur-[4px] scale-[1.02]" : ""
-        } ${mode === "sharpen" && !isBefore ? "contrast-105 saturate-105" : ""}`}
+        className={`h-full w-full select-none transition-none ${
+          isCropBefore
+            ? "object-contain p-4 opacity-80"
+            : isResizeAfter
+              ? "object-contain p-8"
+              : isCutoutAfter
+                ? "object-cover object-[50%_18%]"
+                : "object-cover object-[50%_22%]"
+        } ${isBlurred ? "blur-[5px] scale-[1.02]" : ""} ${
+          (mode === "sharpen" || mode === "crop" || mode === "compress") && !isBefore
+            ? "contrast-105 saturate-105"
+            : ""
+        }`}
       />
+
+      {isCropBefore && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-[22%] inset-y-[14%] rounded-lg border-2 border-dashed border-[#111111] shadow-[0_0_0_9999px_rgba(17,17,17,0.22)]"
+        >
+          <span className="absolute -top-6 left-0 rounded bg-[#111111] px-2 py-0.5 text-[10px] font-bold text-white">
+            Crop Area (1:1)
+          </span>
+        </div>
+      )}
+
+      {mode === "crop" && !isBefore && (
+        <span className="absolute bottom-3 right-3 rounded-md bg-[#111111]/90 px-2.5 py-1 text-[11px] font-semibold text-white">
+          Cropped: 1080 &times; 1080 (1:1)
+        </span>
+      )}
+
+      {mode === "resize" && (
+        <span
+          className={`absolute bottom-3 px-2.5 py-1 rounded-md text-[11px] font-semibold text-white ${
+            isBefore ? "left-3 bg-[#111111]/85" : "right-3 bg-[#52664D]/95"
+          }`}
+        >
+          {isBefore ? "Original: 4000 × 3000 px" : "Resized: 1080 × 1080 px"}
+        </span>
+      )}
+
+      {mode === "passport" && !isBefore && (
+        <span className="absolute bottom-3 right-3 rounded-md bg-[#111111]/90 px-2.5 py-1 text-[11px] font-semibold text-white">
+          35 &times; 45 mm &bull; Print Ready
+        </span>
+      )}
 
       {mode === "ocr" && !isBefore && (
         <div className="absolute bottom-3 left-3 max-w-[230px] rounded-lg border border-[#52664D] bg-white/95 p-3 text-left shadow-sm">
