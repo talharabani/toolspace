@@ -49,6 +49,15 @@ export default function GpaCalculatorModule() {
   return (
     <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
       <div className="space-y-2.5">
+        <div
+          aria-hidden="true"
+          className="hidden sm:grid sm:grid-cols-[1fr_100px_110px_40px] gap-2.5 px-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
+        >
+          <span>Course Name</span>
+          <span>Credits</span>
+          <span>Grade / GPA</span>
+          <span />
+        </div>
         {courses.map((row, idx) => (
           <div
             key={row.id}

@@ -52,6 +52,15 @@ export default function CgpaCalculatorModule() {
       </div>
 
       <div className="space-y-2.5">
+        <div
+          aria-hidden="true"
+          className="hidden sm:grid sm:grid-cols-[1fr_120px_120px_40px] gap-2.5 px-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
+        >
+          <span>Semester / Course</span>
+          <span>Semester GPA</span>
+          <span>Credit Hours</span>
+          <span />
+        </div>
         {semesters.map((row, idx) => (
           <div
             key={row.id}
