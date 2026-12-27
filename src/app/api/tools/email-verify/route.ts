@@ -7,6 +7,11 @@ import {
   rateLimitHeaders,
 } from "@/lib/security/rate-limiter";
 import { parseJsonBody } from "@/lib/security/request-guard";
+import {
+  validateProviderLocalPart,
+  verifySmtpMailbox,
+  type SmtpMailboxStatus,
+} from "@/lib/utilities/smtp-verify";
 
 const schema = z.object({
   emails: z.array(z.string().max(320)).min(1).max(250),
@@ -60,6 +65,7 @@ const ROLE_PREFIXES = new Set([
 interface DomainMxCheck {
   hasMx: boolean;
   mxProvider: string;
+  mxHosts: string[];
   reason?: string;
 }
 
@@ -88,6 +94,7 @@ async function checkDomainMx(domain: string): Promise<DomainMxCheck> {
     return {
       hasMx: false,
       mxProvider: "None",
+      mxHosts: [],
       reason: "Reserved or local domain cannot receive public email",
     };
   }
@@ -106,17 +113,19 @@ async function checkDomainMx(domain: string): Promise<DomainMxCheck> {
       .map((r) => r.exchange);
 
     if (validMx.length > 0) {
-      return { hasMx: true, mxProvider: detectProvider(validMx) };
+      return { hasMx: true, mxProvider: detectProvider(validMx), mxHosts: validMx };
     }
     return {
       hasMx: false,
       mxProvider: "None",
+      mxHosts: [],
       reason: "Domain has null/empty MX record (does not accept email)",
     };
   } catch {
     return {
       hasMx: false,
       mxProvider: "None",
+      mxHosts: [],
       reason: "No MX mail server records found (likely hard bounce)",
     };
   }
@@ -125,6 +134,7 @@ async function checkDomainMx(domain: string): Promise<DomainMxCheck> {
 export interface EmailVerifyItem {
   email: string;
   status: "active_mx" | "risky" | "bounce";
+  mailboxStatus: SmtpMailboxStatus | "skipped";
   reason: string;
   provider: string;
   suggestion?: string;
@@ -173,13 +183,25 @@ export async function POST(request: Request) {
     slice.forEach((d, idx) => domainCache.set(d, checks[idx]));
   }
 
-  const results: EmailVerifyItem[] = normalizedEmails.map((email) => {
+  const preChecks: Array<{
+    index: number;
+    email: string;
+    domain: string;
+    mx?: DomainMxCheck;
+    immediate?: EmailVerifyItem;
+  }> = normalizedEmails.map((email, index) => {
     if (!email || !EMAIL_REGEX.test(email)) {
       return {
+        index,
         email,
-        status: "bounce",
-        reason: "Invalid email syntax",
-        provider: "None",
+        domain: "",
+        immediate: {
+          email,
+          status: "bounce",
+          mailboxStatus: "skipped",
+          reason: "Invalid email syntax",
+          provider: "None",
+        },
       };
     }
 
@@ -188,52 +210,146 @@ export async function POST(request: Request) {
     const typoFix = TYPO_SUGGESTIONS[domain];
     if (typoFix) {
       return {
+        index,
         email,
-        status: "bounce",
-        reason: `Possible domain typo (did you mean ${typoFix}?)`,
-        provider: "None",
-        suggestion: `${localPart}@${typoFix}`,
+        domain,
+        immediate: {
+          email,
+          status: "bounce",
+          mailboxStatus: "skipped",
+          reason: `Possible domain typo (did you mean ${typoFix}?)`,
+          provider: "None",
+          suggestion: `${localPart}@${typoFix}`,
+        },
+      };
+    }
+
+    const providerSyntaxError = validateProviderLocalPart(localPart, domain);
+    if (providerSyntaxError) {
+      return {
+        index,
+        email,
+        domain,
+        immediate: {
+          email,
+          status: "bounce",
+          mailboxStatus: "skipped",
+          reason: providerSyntaxError,
+          provider: "None",
+        },
       };
     }
 
     if (DISPOSABLE_DOMAINS.has(domain)) {
       return {
+        index,
         email,
-        status: "risky",
-        reason: "Disposable / temporary email domain",
-        provider: "Disposable",
+        domain,
+        immediate: {
+          email,
+          status: "risky",
+          mailboxStatus: "skipped",
+          reason: "Disposable / temporary email domain",
+          provider: "Disposable",
+        },
       };
     }
 
     const mx = domainCache.get(domain);
     if (!mx || !mx.hasMx) {
       return {
+        index,
         email,
-        status: "bounce",
-        reason: mx?.reason || "No MX records found",
-        provider: "None",
+        domain,
+        immediate: {
+          email,
+          status: "bounce",
+          mailboxStatus: "skipped",
+          reason: mx?.reason || "No MX records found",
+          provider: "None",
+        },
       };
     }
 
     if (ROLE_PREFIXES.has(localPart.toLowerCase())) {
       return {
+        index,
         email,
-        status: "risky",
-        reason: "No-reply / role-based address (replies or outreach may bounce)",
-        provider: mx.mxProvider,
+        domain,
+        immediate: {
+          email,
+          status: "risky",
+          mailboxStatus: "skipped",
+          reason: "No-reply / role-based address (replies or outreach may bounce)",
+          provider: mx.mxProvider,
+        },
       };
     }
 
-    return {
-      email,
-      status: "active_mx",
-      reason: "Valid syntax & active MX mail server",
-      provider: mx.mxProvider,
-    };
+    return { index, email, domain, mx };
   });
 
+  const results: EmailVerifyItem[] = new Array(normalizedEmails.length);
+  const smtpTargets = preChecks.filter((p) => !p.immediate && p.mx);
+
+  for (const item of preChecks) {
+    if (item.immediate) {
+      results[item.index] = item.immediate;
+    }
+  }
+
+  let smtpBlockedCount = 0;
+  for (let i = 0; i < smtpTargets.length; i += 6) {
+    const slice = smtpTargets.slice(i, i + 6);
+    const smtpResults = await Promise.all(
+      slice.map((item) => verifySmtpMailbox(item.email, item.mx!.mxHosts, item.domain))
+    );
+    slice.forEach((item, idx) => {
+      const smtp = smtpResults[idx]!;
+      const provider = item.mx!.mxProvider;
+
+      if (smtp.mailboxStatus === "verified") {
+        results[item.index] = {
+          email: item.email,
+          status: "active_mx",
+          mailboxStatus: "verified",
+          reason: smtp.detail,
+          provider,
+        };
+      } else if (smtp.mailboxStatus === "not_found") {
+        results[item.index] = {
+          email: item.email,
+          status: "bounce",
+          mailboxStatus: "not_found",
+          reason: smtp.detail,
+          provider,
+        };
+      } else if (smtp.mailboxStatus === "catch_all" || smtp.mailboxStatus === "deferred") {
+        results[item.index] = {
+          email: item.email,
+          status: "risky",
+          mailboxStatus: smtp.mailboxStatus,
+          reason: smtp.detail,
+          provider,
+        };
+      } else {
+        smtpBlockedCount++;
+        results[item.index] = {
+          email: item.email,
+          status: "active_mx",
+          mailboxStatus: "blocked",
+          reason: "Valid MX server (outbound SMTP port 25 blocked by host)",
+          provider,
+        };
+      }
+    });
+  }
+
+  const smtpProbeBlocked =
+    smtpTargets.length > 0 && smtpBlockedCount === smtpTargets.length;
+
   return NextResponse.json(
-    { results },
+    { results, smtpProbeBlocked },
     { headers: { ...rateLimitHeaders(rate), "Cache-Control": "no-store" } }
   );
 }

@@ -356,3 +356,23 @@ describe("Tool Module Loader Integrity", () => {
     }
   });
 });
+
+describe("Email Mailbox Verification Helpers", () => {
+  it("validates Gmail local-part rules and interprets SMTP RCPT TO replies", async () => {
+    const { validateProviderLocalPart, interpretSmtpReply } = await import(
+      "../src/lib/utilities/smtp-verify"
+    );
+
+    assert.equal(validateProviderLocalPart("valid.user99", "gmail.com"), null);
+    assert.notEqual(validateProviderLocalPart("abc", "gmail.com"), null);
+    assert.notEqual(validateProviderLocalPart("bad..dots", "gmail.com"), null);
+    assert.notEqual(validateProviderLocalPart(".leading", "gmail.com"), null);
+
+    assert.equal(interpretSmtpReply(250, "250 2.1.5 OK").mailboxStatus, "verified");
+    assert.equal(
+      interpretSmtpReply(550, "550 5.1.1 The email account does not exist").mailboxStatus,
+      "not_found"
+    );
+    assert.equal(interpretSmtpReply(450, "450 4.2.1 Try again later").mailboxStatus, "deferred");
+  });
+});

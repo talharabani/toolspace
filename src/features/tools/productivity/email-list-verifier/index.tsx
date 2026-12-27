@@ -33,6 +33,7 @@ export default function EmailListVerifierModule() {
     "ali@gmail.com\nsupport@outlook.com\nbad-user@nonexistent-domain-xyz-999.com\ntest@gmial.com\ndemo@mailinator.com"
   );
   const [results, setResults] = useState<EmailVerifyItem[]>([]);
+  const [smtpBlockedNotice, setSmtpBlockedNotice] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
   const [progress, setProgress] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -60,15 +61,17 @@ export default function EmailListVerifierModule() {
     setIsVerifying(true);
     setError(null);
     setResults([]);
+    setSmtpBlockedNotice(false);
 
     const allResults: EmailVerifyItem[] = [];
-    const batchSize = 150;
+    const batchSize = 35;
+    let anyBlocked = false;
 
     try {
       for (let i = 0; i < emails.length; i += batchSize) {
         const batch = emails.slice(i, i + batchSize);
         setProgress(
-          `Checking ${Math.min(i + batch.length, emails.length)} of ${emails.length} emails...`
+          `Checking ${Math.min(i + batch.length, emails.length)} of ${emails.length} emails (DNS MX + SMTP mailbox)...`
         );
         const res = await fetch("/api/tools/email-verify", {
           method: "POST",
@@ -77,13 +80,16 @@ export default function EmailListVerifierModule() {
         });
         const data = (await res.json()) as {
           results?: EmailVerifyItem[];
+          smtpProbeBlocked?: boolean;
           error?: string;
         };
         if (!res.ok || !data.results) {
           throw new Error(data.error || "Verification request failed.");
         }
+        if (data.smtpProbeBlocked) anyBlocked = true;
         allResults.push(...data.results);
       }
+      setSmtpBlockedNotice(anyBlocked);
       setResults(allResults);
       setProgress(null);
     } catch (err) {
@@ -112,15 +118,18 @@ export default function EmailListVerifierModule() {
   );
 
   function downloadCsv(subset: EmailVerifyItem[], outName: string) {
-    const header = toCsvRow(["Email", "Status", "Mail Provider", "Reason", "Typo Suggestion"]);
+    const header = toCsvRow(["Email", "Status", "Mailbox Check", "Mail Provider", "Reason", "Typo Suggestion"]);
     const body = subset.map((r) =>
       toCsvRow([
         r.email,
         r.status === "active_mx"
-          ? "Active Domain (MX Verified)"
+          ? r.mailboxStatus === "verified"
+            ? "Verified Active Mailbox"
+            : "Active Domain (MX Verified)"
           : r.status === "risky"
-            ? "Risky / Disposable"
-            : "Likely Bounce / Invalid",
+            ? "Risky / Catch-All / Disposable"
+            : "Hard Bounce / Invalid",
+        r.mailboxStatus,
         r.provider,
         r.reason,
         r.suggestion || "",
@@ -278,7 +287,9 @@ export default function EmailListVerifierModule() {
                     <td className="px-3 py-2 font-mono text-[var(--text-primary)]">{r.email}</td>
                     <td className="px-3 py-2 font-medium">
                       {r.status === "active_mx" ? (
-                        <span className="text-[var(--status-success)]">Active MX</span>
+                        <span className="text-[var(--status-success)]">
+                          {r.mailboxStatus === "verified" ? "Verified Mailbox" : "Active MX"}
+                        </span>
                       ) : r.status === "risky" ? (
                         <span className="text-[var(--status-warning)]">Risky</span>
                       ) : (
@@ -296,8 +307,14 @@ export default function EmailListVerifierModule() {
             </table>
           </div>
 
+          {smtpBlockedNotice && (
+            <Alert variant="warning">
+              Your hosting environment blocked outbound SMTP port 25, so DNS MX and provider syntax rules were verified but live mailbox handshakes could not connect from this server.
+            </Alert>
+          )}
+
           <Alert variant="info">
-            Verification checks RFC syntax, domain typos, disposable domains, role addresses, and live DNS MX mail server records. Individual inbox existence without sending an email cannot be guaranteed because major providers block unauthenticated SMTP probing.
+            Verification performs RFC &amp; provider syntax checks (including Gmail rules), typo detection, disposable &amp; role filtering, live DNS MX lookups, and live SMTP RCPT TO mailbox + catch-all verification without sending any email.
           </Alert>
         </div>
       )}
