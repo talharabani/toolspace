@@ -16,6 +16,7 @@ export default function TextToSpeechModule() {
   const [pitch, setPitch] = useState(1);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [speechError, setSpeechError] = useState<string | null>(null);
   const supported = useSyncExternalStore(
     emptySubscribe,
     () => typeof window !== "undefined" && "speechSynthesis" in window,
@@ -28,9 +29,12 @@ export default function TextToSpeechModule() {
     function loadVoices() {
       const list = window.speechSynthesis.getVoices();
       setVoices(list);
-      if (list.length > 0 && !selectedVoiceUri) {
-        const english = list.find((v) => v.lang.startsWith("en")) ?? list[0];
-        setSelectedVoiceUri(english.voiceURI);
+      if (list.length > 0) {
+        setSelectedVoiceUri((prev) => {
+          if (prev && list.some((v) => v.voiceURI === prev)) return prev;
+          const english = list.find((v) => v.lang.startsWith("en")) ?? list[0];
+          return english.voiceURI;
+        });
       }
     }
 
@@ -38,19 +42,27 @@ export default function TextToSpeechModule() {
     window.speechSynthesis.onvoiceschanged = loadVoices;
 
     return () => {
+      window.speechSynthesis.onvoiceschanged = null;
       window.speechSynthesis.cancel();
     };
-  }, [selectedVoiceUri]);
+  }, [supported]);
 
   function handleSpeak() {
     if (!supported || !text.trim()) return;
+    setSpeechError(null);
     window.speechSynthesis.cancel();
 
     const utterance = new SpeechSynthesisUtterance(text);
-    const chosen = voices.find((v) => v.voiceURI === selectedVoiceUri);
-    if (chosen) utterance.voice = chosen;
+    const availableVoices =
+      voices.length > 0 ? voices : window.speechSynthesis.getVoices();
+    const chosen = availableVoices.find((v) => v.voiceURI === selectedVoiceUri);
+    if (chosen) {
+      utterance.voice = chosen;
+      utterance.lang = chosen.lang;
+    }
     utterance.rate = rate;
     utterance.pitch = pitch;
+    utterance.volume = 1;
 
     utterance.onstart = () => {
       setIsSpeaking(true);
@@ -60,12 +72,21 @@ export default function TextToSpeechModule() {
       setIsSpeaking(false);
       setIsPaused(false);
     };
-    utterance.onerror = () => {
+    utterance.onerror = (event) => {
       setIsSpeaking(false);
       setIsPaused(false);
+      if (event.error !== "interrupted" && event.error !== "canceled") {
+        setSpeechError(
+          `Speech playback error (${event.error || "unavailable"}). Check your device volume or try a different voice.`
+        );
+      }
     };
 
-    window.speechSynthesis.speak(utterance);
+    // Short delay after cancel() prevents Chrome/Edge from silently dropping speak()
+    window.setTimeout(() => {
+      window.speechSynthesis.resume();
+      window.speechSynthesis.speak(utterance);
+    }, 60);
   }
 
   function handlePauseResume() {
@@ -93,6 +114,8 @@ export default function TextToSpeechModule() {
           Text-to-Speech (Web Speech Synthesis) is not supported in this browser.
         </Alert>
       )}
+
+      {speechError && <Alert variant="error">{speechError}</Alert>}
 
       <textarea
         rows={6}

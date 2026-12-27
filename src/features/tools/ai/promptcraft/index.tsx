@@ -439,6 +439,12 @@ export default function PromptCraftModule() {
               </Button>
             </div>
 
+            {result.mode === "fallback" ? (
+              <Alert variant="warning">
+                AI prompt service was unavailable for this request, so this result was generated using OmniTools&apos; built-in template fallback.
+              </Alert>
+            ) : null}
+
             <pre className="whitespace-pre-wrap rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 font-sans text-xs sm:text-sm leading-relaxed text-[var(--text-primary)]">
               {result.prompt}
             </pre>

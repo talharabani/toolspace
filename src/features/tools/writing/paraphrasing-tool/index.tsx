@@ -55,13 +55,32 @@ export default function ParaphrasingToolModule() {
     }
   }
 
-  const changedWordsCount =
-    output && input
-      ? output
-          .trim()
-          .split(/\s+/)
-          .filter((w, i) => w !== input.trim().split(/\s+/)[i]).length
-      : 0;
+  const changedWordsCount = (() => {
+    if (!output || !input) return 0;
+    const normalize = (s: string) =>
+      s
+        .toLowerCase()
+        .replace(/[^a-z0-9'\s]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+    const inWords = normalize(input);
+    const outWords = normalize(output);
+    const inCounts = new Map<string, number>();
+    for (const w of inWords) {
+      inCounts.set(w, (inCounts.get(w) ?? 0) + 1);
+    }
+    let genuinelyChanged = 0;
+    for (const w of outWords) {
+      const rem = inCounts.get(w) ?? 0;
+      if (rem > 0) {
+        inCounts.set(w, rem - 1);
+      } else {
+        genuinelyChanged++;
+      }
+    }
+    return genuinelyChanged;
+  })();
 
   async function handleCopy() {
     if (!output) return;

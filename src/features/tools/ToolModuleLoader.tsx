@@ -6,10 +6,16 @@ import type { ToolComponentKey } from "@/types/tools";
 
 const TOOL_LOADING = (
   <div
-    className="h-56 w-full animate-pulse rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6"
+    className="w-full rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-4 animate-pulse"
     aria-busy="true"
     aria-label="Loading tool interface"
-  />
+  >
+    <div className="h-28 w-full rounded-lg border-2 border-dashed border-[var(--border-default)] bg-[var(--bg-canvas)]" />
+    <div className="flex items-center justify-between gap-3">
+      <div className="h-9 w-36 rounded-lg bg-[var(--bg-subtle)]" />
+      <div className="h-9 w-28 rounded-lg bg-[var(--bg-subtle)]" />
+    </div>
+  </div>
 );
 
 const COMPONENT_MAP: Record<ToolComponentKey, React.ComponentType> = {

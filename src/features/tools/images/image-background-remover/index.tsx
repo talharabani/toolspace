@@ -91,12 +91,103 @@ export default function ImageBackgroundRemoverModule() {
         });
         setShowOriginal(false);
         await drawUrlToCanvas(nextUrl);
-      } catch (err) {
-        setError(
-          err instanceof Error
-            ? `AI background removal failed: ${err.message}`
-            : "Could not process this image with AI segmentation."
-        );
+      } catch {
+        // Automatic browser Canvas edge-connected subject cutout fallback
+        setProgressLabel("Running fast browser cutout fallback...");
+        try {
+          const dataUrl = await readFileAsDataUrl(sourceFile);
+          const img = await loadImageElement(dataUrl);
+          const off = document.createElement("canvas");
+          off.width = img.naturalWidth;
+          off.height = img.naturalHeight;
+          const oCtx = off.getContext("2d");
+          if (!oCtx) throw new Error("Canvas unavailable");
+          oCtx.drawImage(img, 0, 0);
+
+          const imgData = oCtx.getImageData(0, 0, off.width, off.height);
+          const px = imgData.data;
+          const w = off.width;
+          const h = off.height;
+
+          // Sample average background color from the 4 corners
+          const corners = [
+            0,
+            (w - 1) * 4,
+            (h - 1) * w * 4,
+            ((h - 1) * w + (w - 1)) * 4,
+          ];
+          let bgR = 0;
+          let bgG = 0;
+          let bgB = 0;
+          for (const c of corners) {
+            bgR += px[c];
+            bgG += px[c + 1];
+            bgB += px[c + 2];
+          }
+          bgR /= 4;
+          bgG /= 4;
+          bgB /= 4;
+
+          const visited = new Uint8Array(w * h);
+          const queue = new Int32Array(w * h);
+          let head = 0;
+          let tail = 0;
+          const threshold = 48;
+
+          const matchesBg = (idx: number) => {
+            const dr = px[idx] - bgR;
+            const dg = px[idx + 1] - bgG;
+            const db = px[idx + 2] - bgB;
+            return Math.sqrt(dr * dr + dg * dg + db * db) <= threshold;
+          };
+
+          const tryPush = (x: number, y: number) => {
+            if (x < 0 || x >= w || y < 0 || y >= h) return;
+            const pos = y * w + x;
+            if (visited[pos]) return;
+            if (!matchesBg(pos * 4)) return;
+            visited[pos] = 1;
+            queue[tail++] = pos;
+          };
+
+          for (let x = 0; x < w; x++) {
+            tryPush(x, 0);
+            tryPush(x, h - 1);
+          }
+          for (let y = 0; y < h; y++) {
+            tryPush(0, y);
+            tryPush(w - 1, y);
+          }
+
+          while (head < tail) {
+            const pos = queue[head++];
+            px[pos * 4 + 3] = 0;
+            const x = pos % w;
+            const y = (pos - x) / w;
+            tryPush(x + 1, y);
+            tryPush(x - 1, y);
+            tryPush(x, y + 1);
+            tryPush(x, y - 1);
+          }
+
+          oCtx.putImageData(imgData, 0, 0);
+          const fallbackBlob = await new Promise<Blob | null>((resolve) =>
+            off.toBlob(resolve, "image/png", 1)
+          );
+          if (!fallbackBlob) throw new Error("Blob export failed");
+          const nextUrl = URL.createObjectURL(fallbackBlob);
+          setAiBlobUrl((prev) => {
+            if (prev) URL.revokeObjectURL(prev);
+            return nextUrl;
+          });
+          setShowOriginal(false);
+          await drawUrlToCanvas(nextUrl);
+          setError(
+            "AI CDN model could not load on this network — used fast browser edge-cutout fallback. Use the Erase Brush below to refine any remaining edges."
+          );
+        } catch {
+          setError("Could not remove background from this image.");
+        }
       } finally {
         setProcessing(false);
         setProgressLabel("");

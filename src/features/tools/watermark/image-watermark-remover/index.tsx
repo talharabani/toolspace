@@ -95,10 +95,44 @@ export default function ImageWatermarkRemoverModule() {
     }
 
     setError(null);
-    // Multi-pass iterative neighbor diffusion inpainting
-    const passes = 24;
+    // Order masked pixels by Manhattan distance to nearest unmasked boundary (onion-peel)
+    const dist = new Int32Array(w * h).fill(-1);
+    const bfsQueue = new Int32Array(w * h);
+    let qHead = 0;
+    let qTail = 0;
+
+    for (let i = 0; i < w * h; i++) {
+      if (!isMasked[i]) {
+        dist[i] = 0;
+        bfsQueue[qTail++] = i;
+      }
+    }
+
+    while (qHead < qTail) {
+      const idx = bfsQueue[qHead++];
+      const x = idx % w;
+      const y = (idx - x) / w;
+      const dNext = dist[idx] + 1;
+      const neighbors = [
+        x > 0 ? idx - 1 : -1,
+        x + 1 < w ? idx + 1 : -1,
+        y > 0 ? idx - w : -1,
+        y + 1 < h ? idx + w : -1,
+      ];
+      for (const n of neighbors) {
+        if (n >= 0 && dist[n] === -1) {
+          dist[n] = dNext;
+          bfsQueue[qTail++] = n;
+        }
+      }
+    }
+
+    // Sort masked pixels from outside edge inward so clean texture propagates sharply
+    const orderedMask = [...maskedIndices].sort((a, b) => dist[a] - dist[b]);
+
+    const passes = 48;
     for (let pass = 0; pass < passes; pass++) {
-      for (const idx of maskedIndices) {
+      for (const idx of orderedMask) {
         const x = idx % w;
         const y = (idx - x) / w;
 
@@ -107,15 +141,17 @@ export default function ImageWatermarkRemoverModule() {
         let bSum = 0;
         let weightSum = 0;
 
-        for (let dy = -1; dy <= 1; dy++) {
-          for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
             if (dx === 0 && dy === 0) continue;
             const nx = x + dx;
             const ny = y + dy;
             if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
             const nIdx = ny * w + nx;
-            // Prefer unmasked boundary pixels
-            const weight = isMasked[nIdx] ? 0.45 : 2.0;
+            if (pass === 0 && isMasked[nIdx] && dist[nIdx] >= dist[idx]) continue;
+            const distSq = dx * dx + dy * dy;
+            const baseW = isMasked[nIdx] ? 0.6 : 2.5;
+            const weight = baseW / distSq;
             const p = nIdx * 4;
             rSum += pixels[p] * weight;
             gSum += pixels[p + 1] * weight;

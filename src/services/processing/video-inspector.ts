@@ -220,6 +220,20 @@ async function inspectPinterest(url: URL): Promise<DownloaderInspectionResult> {
 }
 
 async function inspectTikTok(url: URL): Promise<DownloaderInspectionResult> {
+  const isShortHost =
+    url.hostname === "vm.tiktok.com" || url.hostname === "vt.tiktok.com";
+  const hasVideoPath = /\/video\/\d+/i.test(url.pathname) || /\/t\/[A-Za-z0-9]+/i.test(url.pathname);
+  if (!isShortHost && !hasVideoPath) {
+    return {
+      status: "error",
+      platform: "tiktok",
+      sourceUrl: url.toString(),
+      formats: [],
+      message:
+        "Invalid TikTok video URL. Paste a real TikTok video link (e.g. https://www.tiktok.com/@user/video/1234567890).",
+    };
+  }
+
   try {
     const oembedUrl = new URL("https://www.tiktok.com/oembed");
     oembedUrl.searchParams.set("url", url.toString());
@@ -231,24 +245,12 @@ async function inspectTikTok(url: URL): Promise<DownloaderInspectionResult> {
 
     if (!response.ok) {
       return {
-        status: "restricted",
+        status: "error",
         platform: "tiktok",
         sourceUrl: url.toString(),
         formats: [],
         message:
-          "TikTok did not return public oEmbed metadata for this link. The video may be private, region-restricted, or require a full canonical TikTok video URL.",
-        authorizedAlternatives: [
-          {
-            title: "Use TikTok's built-in Save Video option",
-            description:
-              "When the creator enables downloads, tap Share → Save video inside the official TikTok app.",
-          },
-          {
-            title: "Export your own TikTok videos",
-            description:
-              "Request your personal archive in TikTok Settings → Account → Download your data.",
-          },
-        ],
+          "TikTok video not found or unavailable (public oEmbed returned an error). Verify the link points to a real public TikTok video.",
       };
     }
 
@@ -294,6 +296,20 @@ async function inspectTikTok(url: URL): Promise<DownloaderInspectionResult> {
 }
 
 async function inspectInstagram(url: URL): Promise<DownloaderInspectionResult> {
+  const isValidMediaPath = /^\/(p|reel|reels|tv)\/[A-Za-z0-9_-]{4,}/i.test(
+    url.pathname
+  );
+  if (!isValidMediaPath) {
+    return {
+      status: "error",
+      platform: "instagram",
+      sourceUrl: url.toString(),
+      formats: [],
+      message:
+        "Invalid Instagram media URL. Paste a real Reel or Post link (e.g. https://www.instagram.com/reel/CODE/).",
+    };
+  }
+
   return {
     status: "restricted",
     platform: "instagram",

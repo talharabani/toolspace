@@ -34,6 +34,31 @@ export interface LescoAnalysisReport {
   notice?: string;
 }
 
+function computeSlabStatus(units: number, language: "en" | "ur"): string {
+  const isUr = language === "ur";
+  if (units <= 100) {
+    return isUr
+      ? "پروٹیکٹڈ سلیب (1–100 یونٹس)"
+      : "Protected Slab (1–100 units)";
+  }
+  if (units <= 200) {
+    return isUr
+      ? "پروٹیکٹڈ سلیب (101–200 یونٹس)"
+      : "Protected Slab (101–200 units)";
+  }
+  if (units <= 300) {
+    return isUr
+      ? "نان پروٹیکٹڈ سلیب (201–300 یونٹس)"
+      : "Unprotected Slab (201–300 units)";
+  }
+  if (units <= 700) {
+    return isUr
+      ? "ہائی سلیب (301–700 یونٹس)"
+      : "High Slab (301–700 units)";
+  }
+  return isUr ? "ٹاپ سلیب (700+ یونٹس)" : "Top Slab (700+ units)";
+}
+
 function buildDeterministicAnalysis(params: {
   units: number;
   previousUnits?: number;
@@ -45,22 +70,7 @@ function buildDeterministicAnalysis(params: {
   const { units, previousUnits, peakUnits, totalAmount, tariff, language } = params;
   const isUr = language === "ur";
 
-  const isProtected = units <= 200;
-  const slabStatus = isProtected
-    ? isUr
-      ? "پروٹیکٹڈ سلیب (200 یونٹس تک)"
-      : "Protected Slab (<= 200 units)"
-    : units <= 300
-      ? isUr
-        ? "نان پروٹیکٹڈ سلیب (201–300 یونٹس)"
-        : "Unprotected Slab (201–300 units)"
-      : units <= 700
-        ? isUr
-          ? "ہائی سلیب (301–700 یونٹس)"
-          : "High Slab (301–700 units)"
-        : isUr
-          ? "ٹاپ سلیب (700+ یونٹس)"
-          : "Top Slab (700+ units)";
+  const slabStatus = computeSlabStatus(units, language);
 
   const whyBillIncreased: string[] = [];
   if (units > 200) {
@@ -287,14 +297,26 @@ Respond ONLY with valid JSON matching this exact schema:
         reductionTips?: string[];
       };
 
+      const effectiveUnits = parsedReport.summary?.unitsConsumed ?? units;
+      const rawSlab = parsedReport.summary?.slabStatus?.trim() ?? "";
+      const resolvedSlab =
+        effectiveUnits !== undefined &&
+        effectiveUnits !== null &&
+        (!rawSlab || /unknown|n\/a|none|unavailable/i.test(rawSlab))
+          ? computeSlabStatus(effectiveUnits, language)
+          : rawSlab ||
+            (effectiveUnits !== undefined && effectiveUnits !== null
+              ? computeSlabStatus(effectiveUnits, language)
+              : "Analyzed");
+
       const report: LescoAnalysisReport = {
         mode: "groq-ai",
         modelUsed: model,
         summary: {
-          unitsConsumed: parsedReport.summary?.unitsConsumed ?? units,
+          unitsConsumed: effectiveUnits,
           previousUnits: parsedReport.summary?.previousUnits ?? previousUnits,
           totalPayablePkr: parsedReport.summary?.totalPayablePkr ?? totalAmount,
-          slabStatus: parsedReport.summary?.slabStatus || "Analyzed",
+          slabStatus: resolvedSlab,
           tariffCategory: parsedReport.summary?.tariffCategory || tariff || "A-1 (Domestic)",
         },
         whyBillIncreased: parsedReport.whyBillIncreased ?? [],
@@ -331,14 +353,26 @@ Respond ONLY with valid JSON matching this exact schema:
         surchargeBreakdown?: string[];
         reductionTips?: string[];
       };
+      const effectiveUnits = parsedReport.summary?.unitsConsumed ?? units;
+      const rawSlab = parsedReport.summary?.slabStatus?.trim() ?? "";
+      const resolvedSlab =
+        effectiveUnits !== undefined &&
+        effectiveUnits !== null &&
+        (!rawSlab || /unknown|n\/a|none|unavailable/i.test(rawSlab))
+          ? computeSlabStatus(effectiveUnits, language)
+          : rawSlab ||
+            (effectiveUnits !== undefined && effectiveUnits !== null
+              ? computeSlabStatus(effectiveUnits, language)
+              : "Analyzed");
+
       const report: LescoAnalysisReport = {
         mode: "groq-ai",
         modelUsed: inferwayRes.model,
         summary: {
-          unitsConsumed: parsedReport.summary?.unitsConsumed ?? units,
+          unitsConsumed: effectiveUnits,
           previousUnits: parsedReport.summary?.previousUnits ?? previousUnits,
           totalPayablePkr: parsedReport.summary?.totalPayablePkr ?? totalAmount,
-          slabStatus: parsedReport.summary?.slabStatus || "Analyzed",
+          slabStatus: resolvedSlab,
           tariffCategory: parsedReport.summary?.tariffCategory || tariff || "A-1 (Domestic)",
         },
         whyBillIncreased: parsedReport.whyBillIncreased ?? [],

@@ -216,15 +216,6 @@ export function humanizeText(input: string, tone: HumanizeTone): string {
     out = out.replace(pattern, (match) => preserveCase(match, map[tone]));
   }
 
-  // Also apply natural word smoothing so everyday drafts improve noticeably
-  const wordMap: ParaphraseMode =
-    tone === "academic" ? "formal" : tone === "concise" ? "concise" : "fluency";
-  for (const [word, variants] of Object.entries(WORD_PARAPHRASES)) {
-    if (["text", "tool", "tools", "online", "free"].includes(word)) continue;
-    const regex = new RegExp(`\\b${word}\\b`, "gi");
-    out = out.replace(regex, (match) => preserveCase(match, variants[wordMap]));
-  }
-
   if (tone === "conversational") {
     out = out
       .replace(/\bdo not\b/gi, "don't")
