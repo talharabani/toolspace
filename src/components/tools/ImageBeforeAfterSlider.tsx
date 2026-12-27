@@ -15,16 +15,84 @@ interface DemoConfig {
   mode:
     | "cutout"
     | "sharpen"
+    | "upscale"
     | "blur"
     | "compress"
     | "crop"
     | "resize"
     | "passport"
+    | "screenshot"
+    | "convert"
+    | "base64"
     | "ocr"
     | "palette";
+  fromFmt?: string;
+  toFmt?: string;
+  beforeBadge?: string;
+  afterBadge?: string;
 }
 
+const FORMAT_CONVERTER_CONFIGS: Record<
+  string,
+  { fromFmt: string; toFmt: string; beforeBadge: string; afterBadge: string }
+> = {
+  "png-to-jpg": {
+    fromFmt: "PNG",
+    toFmt: "JPG",
+    beforeBadge: "Source: photo.png (1.8 MB)",
+    afterBadge: "Converted: photo.jpg (285 KB)",
+  },
+  "jpg-to-png": {
+    fromFmt: "JPG",
+    toFmt: "PNG",
+    beforeBadge: "Source: photo.jpg (Lossy)",
+    afterBadge: "Converted: photo.png (Lossless)",
+  },
+  "webp-to-jpg": {
+    fromFmt: "WEBP",
+    toFmt: "JPG",
+    beforeBadge: "Source: image.webp",
+    afterBadge: "Converted: image.jpg (Universal)",
+  },
+  "jpg-to-webp": {
+    fromFmt: "JPG",
+    toFmt: "WEBP",
+    beforeBadge: "Source: image.jpg (1.9 MB)",
+    afterBadge: "Converted: image.webp (410 KB · -78%)",
+  },
+  "heic-to-jpg": {
+    fromFmt: "HEIC",
+    toFmt: "JPG",
+    beforeBadge: "Source: IMG_4021.HEIC (iPhone)",
+    afterBadge: "Converted: IMG_4021.JPG (Universal)",
+  },
+  "svg-to-png": {
+    fromFmt: "SVG",
+    toFmt: "PNG",
+    beforeBadge: "Source: vector.svg (Vector)",
+    afterBadge: "Rendered: graphic@2x.png (1024 px)",
+  },
+};
+
 function getDemoConfig(slug: string): DemoConfig {
+  if (slug === "image-background-remover") {
+    return {
+      beforeLabel: "Original Background",
+      afterLabel: "Transparent Cutout",
+      caption:
+        "Drag or swipe to compare the original photo with the isolated transparent cutout.",
+      mode: "cutout",
+    };
+  }
+  if (slug === "screenshot-editor") {
+    return {
+      beforeLabel: "Raw Screenshot",
+      afterLabel: "Edited & Redacted",
+      caption:
+        "Drag or swipe to compare the original screenshot with edited text, arrows, and blurred details.",
+      mode: "screenshot",
+    };
+  }
   if (slug === "image-cropper") {
     return {
       beforeLabel: "Uncropped Original",
@@ -52,22 +120,22 @@ function getDemoConfig(slug: string): DemoConfig {
       mode: "passport",
     };
   }
-  if (slug === "image-background-remover") {
-    return {
-      beforeLabel: "Original Background",
-      afterLabel: "Transparent Cutout",
-      caption:
-        "Drag or swipe to compare the original photo with the isolated transparent cutout.",
-      mode: "cutout",
-    };
-  }
-  if (slug === "unblur-image" || slug === "image-upscaler") {
+  if (slug === "unblur-image") {
     return {
       beforeLabel: "Soft / Blurry",
       afterLabel: "Crisp & Clear",
       caption:
         "Drag or swipe to see how edge sharpening and clarity restore soft details.",
       mode: "sharpen",
+    };
+  }
+  if (slug === "image-upscaler") {
+    return {
+      beforeLabel: "Low-Res 480p",
+      afterLabel: "Upscaled 4K HD",
+      caption:
+        "Drag or swipe to compare the low-resolution input with the 4× upscaled crisp output.",
+      mode: "upscale",
     };
   }
   if (slug === "blur-image") {
@@ -77,6 +145,15 @@ function getDemoConfig(slug: string): DemoConfig {
       caption:
         "Drag or swipe to preview smooth Gaussian blur applied to the image.",
       mode: "blur",
+    };
+  }
+  if (slug === "image-to-base64") {
+    return {
+      beforeLabel: "Source Image",
+      afterLabel: "Base64 Data URI",
+      caption:
+        "Drag or swipe to compare the source image with its ready-to-embed Base64 Data URI.",
+      mode: "base64",
     };
   }
   if (slug === "image-to-text") {
@@ -97,28 +174,91 @@ function getDemoConfig(slug: string): DemoConfig {
       mode: "palette",
     };
   }
+  const conv = FORMAT_CONVERTER_CONFIGS[slug];
+  if (conv) {
+    return {
+      beforeLabel: `${conv.fromFmt} Source`,
+      afterLabel: `${conv.toFmt} Output`,
+      caption: `Drag or swipe to compare the original ${conv.fromFmt} input with the converted ${conv.toFmt} file.`,
+      mode: "convert",
+      ...conv,
+    };
+  }
   return {
     beforeLabel: "Original (2.4 MB)",
-    afterLabel: "Optimized (340 KB)",
+    afterLabel: "Compressed (340 KB)",
     caption:
-      "Drag or swipe to compare image quality before and after browser-side optimization.",
+      "Drag or swipe to compare image quality before and after browser-side compression.",
     mode: "compress",
   };
 }
 
 function DemoLayer({
   variant,
-  mode,
+  demo,
 }: {
   variant: "before" | "after";
-  mode: DemoConfig["mode"];
+  demo: DemoConfig;
 }) {
+  const mode = demo.mode;
   const isBefore = variant === "before";
   const isCutoutAfter = (mode === "cutout" || mode === "passport") && !isBefore;
   const isBlurred =
-    (mode === "sharpen" && isBefore) || (mode === "blur" && !isBefore);
+    ((mode === "sharpen" || mode === "upscale") && isBefore) ||
+    (mode === "blur" && !isBefore);
   const isCropBefore = mode === "crop" && isBefore;
   const isResizeAfter = mode === "resize" && !isBefore;
+
+  if (mode === "screenshot") {
+    return (
+      <div
+        className={`relative flex h-full w-full items-center justify-center p-6 ${
+          isBefore ? "bg-[#f3f2ee]" : "bg-[#ffffff]"
+        }`}
+      >
+        <div className="w-full max-w-md rounded-2xl border border-[#dedad2] bg-white p-5 shadow-sm">
+          <div className="flex items-center justify-between border-b border-[#ece9e2] pb-2.5">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#111111]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#111111]/35" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#111111]/15" />
+            </div>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#666666]">
+              {isBefore ? "Original Screenshot" : "Edited Screenshot"}
+            </span>
+          </div>
+          <div className="mt-4 space-y-2.5">
+            <div className="flex items-center gap-2">
+              <span
+                className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${
+                  isBefore
+                    ? "bg-[#ecebe6] text-[#111111]"
+                    : "bg-[#111111] text-white"
+                }`}
+              >
+                {isBefore ? "How are you?" : "Ready to launch!"}
+              </span>
+              {!isBefore && (
+                <span className="text-base font-bold text-[#111111]">&larr;</span>
+              )}
+            </div>
+            <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#f3f2ee] px-3 py-1.5 text-xs text-[#333333]">
+              <span>Email:</span>
+              <span
+                className={
+                  isBefore
+                    ? "font-mono text-[#111111]"
+                    : "rounded bg-[#111111]/25 px-1.5 text-transparent select-none blur-[3px]"
+                }
+              >
+                alex@example.com
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -153,11 +293,42 @@ function DemoLayer({
                 ? "object-cover object-[50%_18%]"
                 : "object-cover object-[50%_22%]"
         } ${isBlurred ? "blur-[5px] scale-[1.02]" : ""} ${
-          (mode === "sharpen" || mode === "crop" || mode === "compress") && !isBefore
+          (mode === "sharpen" || mode === "upscale" || mode === "crop" || mode === "compress" || mode === "convert") && !isBefore
             ? "contrast-105 saturate-105"
             : ""
         }`}
       />
+
+      {mode === "upscale" && (
+        <span
+          className={`absolute bottom-3 px-2.5 py-1 rounded-md text-[11px] font-semibold text-white ${
+            isBefore ? "left-3 bg-[#111111]/85" : "right-3 bg-[#52664D]/95"
+          }`}
+        >
+          {isBefore ? "480p Input" : "4K Upscaled (4× HD)"}
+        </span>
+      )}
+
+      {mode === "base64" && !isBefore && (
+        <div className="absolute bottom-3 left-3 right-3 max-w-md rounded-lg border border-[#111111]/20 bg-[#111111]/92 p-3 text-left text-white shadow-md">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-white/65">
+            Base64 Data URI Output
+          </p>
+          <p className="mt-1 truncate font-mono text-xs text-emerald-300">
+            data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoB...
+          </p>
+        </div>
+      )}
+
+      {mode === "convert" && (
+        <span
+          className={`absolute bottom-3 px-2.5 py-1 rounded-md text-[11px] font-semibold text-white ${
+            isBefore ? "left-3 bg-[#111111]/85" : "right-3 bg-[#52664D]/95"
+          }`}
+        >
+          {isBefore ? demo.beforeBadge : demo.afterBadge}
+        </span>
+      )}
 
       {isCropBefore && (
         <div
@@ -316,7 +487,7 @@ export function ImageBeforeAfterSlider({
       >
         {/* After Layer (Full base) */}
         <div className="absolute inset-0">
-          <DemoLayer variant="after" mode={demo.mode} />
+          <DemoLayer variant="after" demo={demo} />
         </div>
 
         {/* Before Layer (Clipped by slider position) */}
@@ -324,7 +495,7 @@ export function ImageBeforeAfterSlider({
           className="absolute inset-0"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
-          <DemoLayer variant="before" mode={demo.mode} />
+          <DemoLayer variant="before" demo={demo} />
         </div>
 
         {/* Top Corner Badges */}
