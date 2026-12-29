@@ -32,6 +32,44 @@ interface LiveSocialCounterSharedProps {
   accentTitle: string;
 }
 
+function OdometerDigit({ digit }: { digit: string }) {
+  const numeric = Number(digit);
+  if (Number.isNaN(numeric)) {
+    return <span className="inline-block px-[1px]">{digit}</span>;
+  }
+
+  return (
+    <span className="relative inline-block h-[1.12em] w-[0.64em] overflow-hidden align-top">
+      <span
+        className="flex flex-col transition-transform duration-500 ease-out"
+        style={{ transform: `translateY(-${numeric * 10}%)` }}
+      >
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+          <span
+            key={n}
+            className="flex h-[1.12em] items-center justify-center leading-none"
+          >
+            {n}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+function OdometerNumber({ value }: { value: string }) {
+  return (
+    <div
+      aria-live="polite"
+      className="inline-flex items-center justify-center font-mono text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight tabular-nums text-white"
+    >
+      {value.split("").map((ch, idx) => (
+        <OdometerDigit key={`${idx}-${ch === "," ? "sep" : "num"}`} digit={ch} />
+      ))}
+    </div>
+  );
+}
+
 export function LiveSocialCounterShared({
   platform,
   placeholder,
@@ -43,17 +81,25 @@ export function LiveSocialCounterShared({
   const [error, setError] = useState<string | null>(null);
   const [profile, setProfile] = useState<LiveProfileData | null>(null);
   const [baselineCount, setBaselineCount] = useState<number | null>(null);
-  const [autoRefreshSec, setAutoRefreshSec] = useState<number>(30);
+  const [autoRefreshMs, setAutoRefreshMs] = useState<number>(2500);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const activeQueryRef = useRef<string>(examples[0] ?? "");
+  const inFlightRef = useRef(false);
 
   const fetchLive = useCallback(
-    async (targetQuery: string, resetBaseline = false) => {
+    async (
+      targetQuery: string,
+      options: { resetBaseline?: boolean; silent?: boolean } = {}
+    ) => {
       const trimmed = targetQuery.trim();
-      if (!trimmed) return;
-      setLoading(true);
-      setError(null);
+      if (!trimmed || inFlightRef.current) return;
+      inFlightRef.current = true;
+      if (!options.silent) {
+        setLoading(true);
+        setError(null);
+      }
+
       try {
         const res = await fetch("/api/tools/live-followers", {
           method: "POST",
@@ -67,16 +113,22 @@ export function LiveSocialCounterShared({
           throw new Error(data.error || "Unable to fetch live count.");
         }
         setProfile(data);
+        setError(null);
         activeQueryRef.current = trimmed;
-        if (resetBaseline || baselineCount === null) {
+        if (options.resetBaseline || baselineCount === null) {
           setBaselineCount(data.primaryCount);
         }
       } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Failed to fetch live count."
-        );
+        if (!options.silent) {
+          setError(
+            err instanceof Error ? err.message : "Failed to fetch live count."
+          );
+        }
       } finally {
-        setLoading(false);
+        inFlightRef.current = false;
+        if (!options.silent) {
+          setLoading(false);
+        }
       }
     },
     [platform, baselineCount]
@@ -84,18 +136,18 @@ export function LiveSocialCounterShared({
 
   useEffect(() => {
     if (examples[0]) {
-      void fetchLive(examples[0], true);
+      void fetchLive(examples[0], { resetBaseline: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (!autoRefreshSec || !profile) return;
+    if (!autoRefreshMs || !profile) return;
     const id = setInterval(() => {
-      void fetchLive(activeQueryRef.current, false);
-    }, autoRefreshSec * 1000);
+      void fetchLive(activeQueryRef.current, { silent: true });
+    }, autoRefreshMs);
     return () => clearInterval(id);
-  }, [autoRefreshSec, profile, fetchLive]);
+  }, [autoRefreshMs, profile, fetchLive]);
 
   useEffect(() => {
     const onFsChange = () => {
@@ -120,7 +172,7 @@ export function LiveSocialCounterShared({
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setBaselineCount(null);
-    void fetchLive(query, true);
+    void fetchLive(query, { resetBaseline: true });
   }
 
   const delta =
@@ -164,9 +216,9 @@ export function LiveSocialCounterShared({
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               ) : (
-                <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                <Search className="h-4 w-4" aria-hidden="true" />
               )}
-              {loading ? "Checking..." : "Track Live"}
+              {loading ? "Loading..." : "Track Live"}
             </Button>
           </form>
 
@@ -180,7 +232,7 @@ export function LiveSocialCounterShared({
                   onClick={() => {
                     setQuery(ex);
                     setBaselineCount(null);
-                    void fetchLive(ex, true);
+                    void fetchLive(ex, { resetBaseline: true });
                   }}
                   className="rounded-full border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface)] cursor-pointer"
                 >
@@ -190,17 +242,17 @@ export function LiveSocialCounterShared({
             </div>
 
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-[var(--text-secondary)]">Auto-refresh:</span>
+              <span className="text-[var(--text-secondary)]">Live Stream:</span>
               <select
-                aria-label="Auto refresh interval"
-                value={autoRefreshSec}
-                onChange={(e) => setAutoRefreshSec(Number(e.target.value))}
+                aria-label="Live update speed"
+                value={autoRefreshMs}
+                onChange={(e) => setAutoRefreshMs(Number(e.target.value))}
                 className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] focus:outline-none"
               >
-                <option value={15}>Every 15s</option>
-                <option value={30}>Every 30s</option>
-                <option value={60}>Every 60s</option>
-                <option value={0}>Manual only</option>
+                <option value={2500}>Real-time (2.5s)</option>
+                <option value={5000}>Fast (5s)</option>
+                <option value={15000}>Every 15s</option>
+                <option value={0}>Paused</option>
               </select>
             </div>
           </div>
@@ -243,14 +295,16 @@ export function LiveSocialCounterShared({
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold text-emerald-400">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                LIVE
+                {autoRefreshMs > 0 ? "LIVE STREAM" : "PAUSED"}
               </span>
 
               <button
                 type="button"
-                onClick={() => void fetchLive(activeQueryRef.current, false)}
+                onClick={() =>
+                  void fetchLive(activeQueryRef.current, { silent: false })
+                }
                 disabled={loading}
-                aria-label="Refresh count now"
+                aria-label="Sync count now"
                 className="rounded-lg border border-white/15 bg-white/10 p-2 text-white transition-colors hover:bg-white/20 cursor-pointer"
               >
                 <RefreshCw
@@ -274,18 +328,16 @@ export function LiveSocialCounterShared({
             </div>
           </div>
 
-          <div className="py-4 text-center space-y-2">
+          <div className="py-4 text-center space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
               {profile.primaryLabel}
             </p>
-            <p className="font-mono text-5xl sm:text-7xl font-extrabold tracking-tight tabular-nums text-white">
-              {profile.primaryFormatted}
-            </p>
+            <OdometerNumber value={profile.primaryFormatted} />
             {delta !== 0 && (
               <div className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-400">
                 <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
                 {delta > 0 ? `+${delta.toLocaleString()}` : delta.toLocaleString()}{" "}
-                since session start
+                live change
               </div>
             )}
           </div>
@@ -310,7 +362,7 @@ export function LiveSocialCounterShared({
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-white/55">
             <span>
-              Updated{" "}
+              Last synced{" "}
               {new Date(profile.fetchedAt).toLocaleTimeString([], {
                 hour: "2-digit",
                 minute: "2-digit",

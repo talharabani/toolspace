@@ -116,6 +116,69 @@ async function fetchYouTubeLive(query: string): Promise<LiveFollowerProfile> {
   const avatarUrl = html.match(
     /<meta property="og:image" content="([^"]+)"/
   )?.[1];
+  const channelId =
+    (handle.startsWith("UC") ? handle : null) ??
+    html.match(/"externalId":"(UC[a-zA-Z0-9_-]{20,})"/)?.[1] ??
+    html.match(/"channelId":"(UC[a-zA-Z0-9_-]{20,})"/)?.[1] ??
+    html.match(/itemprop="identifier" content="(UC[a-zA-Z0-9_-]{20,})"/)?.[1] ??
+    null;
+
+  // Try exact live-ticking YouTube subscriber count from SocialCounts API
+  let liveSubCount: number | null = null;
+  let liveViewCount: number | null = null;
+  let liveVideoCount: number | null = null;
+
+  if (channelId) {
+    try {
+      const scRes = await safeFetchWithRedirects(
+        new URL(
+          `https://api.socialcounts.org/youtube-live-subscriber-count/${encodeURIComponent(
+            channelId
+          )}`
+        ),
+        ["api.socialcounts.org"],
+        {
+          headers: { Accept: "application/json" },
+          timeoutMs: 6_000,
+        }
+      );
+      if (scRes.ok) {
+        const scData = (await scRes.json()) as {
+          counters?: {
+            estimation?: {
+              subscriberCount?: number;
+              viewCount?: number;
+              videoCount?: number;
+            };
+            api?: {
+              subscriberCount?: number;
+              viewCount?: number;
+              videoCount?: number;
+            };
+          };
+        };
+        const est = scData.counters?.estimation;
+        const api = scData.counters?.api;
+        if (typeof est?.subscriberCount === "number" && est.subscriberCount > 0) {
+          liveSubCount = Math.round(est.subscriberCount);
+        } else if (
+          typeof api?.subscriberCount === "number" &&
+          api.subscriberCount > 0
+        ) {
+          liveSubCount = Math.round(api.subscriberCount);
+        }
+        if (typeof est?.viewCount === "number" && est.viewCount > 0) {
+          liveViewCount = Math.round(est.viewCount);
+        }
+        if (typeof est?.videoCount === "number" && est.videoCount >= 0) {
+          liveVideoCount = Math.round(est.videoCount);
+        }
+      }
+    } catch {
+      // Fall back to YouTube HTML /about count below
+    }
+  }
+
   const subText =
     html.match(/"subscriberCountText":\{"simpleText":"([^"]+)"\}/)?.[1] ??
     html.match(/"subscriberCountText":"([^"]+)"/)?.[1] ??
@@ -127,7 +190,7 @@ async function fetchYouTubeLive(query: string): Promise<LiveFollowerProfile> {
     html.match(/"videoCountText":"([\d.,]+\s*[KMB]?\s*videos?)"/i)?.[1] ??
     html.match(/([\d,]+\s*videos?)/i)?.[1];
 
-  const count = parseCompactCount(subText);
+  const count = liveSubCount ?? parseCompactCount(subText);
   if (count === null) {
     throw new Error(
       "Could not read public subscriber count for this YouTube channel."
@@ -143,8 +206,16 @@ async function fetchYouTubeLive(query: string): Promise<LiveFollowerProfile> {
     primaryCount: count,
     primaryFormatted: formatNumber(count),
     secondaryStats: [
-      ...(videoText ? [{ label: "Videos", value: videoText }] : []),
-      ...(viewText ? [{ label: "Total Views", value: viewText }] : []),
+      ...(liveVideoCount !== null
+        ? [{ label: "Videos", value: formatNumber(liveVideoCount) }]
+        : videoText
+          ? [{ label: "Videos", value: videoText }]
+          : []),
+      ...(liveViewCount !== null
+        ? [{ label: "Total Views", value: formatNumber(liveViewCount) }]
+        : viewText
+          ? [{ label: "Total Views", value: viewText }]
+          : []),
     ],
     profileUrl: `https://www.youtube.com/${handle.startsWith("UC") ? `channel/${handle}` : handle}`,
     fetchedAt: new Date().toISOString(),
@@ -390,7 +461,7 @@ async function fetchInstagramLive(query: string): Promise<LiveFollowerProfile> {
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
-  const rate = checkRateLimit(`live-followers:${ip}`, 30, 60_000);
+  const rate = checkRateLimit(`live-followers:${ip}`, 120, 60_000);
   const rlHeaders = rateLimitHeaders(rate);
 
   if (!rate.allowed) {
