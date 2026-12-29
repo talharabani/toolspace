@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { openCookiePreferences } from "@/lib/privacy/cookie-consent";
 
 interface FooterClientProps {
   siteName: string;
@@ -124,6 +125,15 @@ export function FooterClient({
                   </Link>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="text-white/75 hover:text-white hover:underline underline-offset-4 cursor-pointer"
+                >
+                  Cookie Settings
+                </button>
+              </li>
             </ul>
           </div>
 

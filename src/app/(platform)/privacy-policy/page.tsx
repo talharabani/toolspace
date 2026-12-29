@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrivacyTocSidebar } from "@/components/legal/PrivacyTocSidebar";
+import { CookiePreferencesCard } from "@/components/legal/CookiePreferencesCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 
@@ -237,9 +238,10 @@ export default function PrivacyPolicyPage() {
                 When display advertising (such as Google AdSense) is active,
                 third-party ad partners may place cookies in accordance with
                 your consent preferences, Google&apos;s Publisher Policies, GDPR,
-                and CCPA. You can manage or disable cookies through your browser
-                settings at any time.
+                and CCPA. You can review or update your active consent choices
+                below at any time.
               </p>
+              <CookiePreferencesCard />
             </section>
 
             {/* 6. Third-Party Services & OAuth */}
