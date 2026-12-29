@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Globe2, RefreshCw, Shield } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Globe2, RefreshCw, Shield, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Primitives";
 
 type Region = "All" | "Asia" | "Europe" | "Americas" | "Africa" | "Oceania";
@@ -87,15 +87,51 @@ function pickCountry(region: Region, excludeIso?: string): CountryItem {
 export default function RandomCountryGeneratorModule() {
   const [region, setRegion] = useState<Region>("All");
   const [country, setCountry] = useState<CountryItem>(() => pickCountry("All"));
+  const [spinning, setSpinning] = useState(false);
   const [flagError, setFlagError] = useState(false);
   const [history, setHistory] = useState<CountryItem[]>([]);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   function generate(nextRegion: Region = region) {
-    const next = pickCountry(nextRegion, country.iso2);
+    if (spinning) return;
+    if (timerRef.current) clearTimeout(timerRef.current);
+
     setRegion(nextRegion);
+    setSpinning(true);
     setFlagError(false);
-    setHistory((prev) => [country, ...prev].slice(0, 8));
-    setCountry(next);
+
+    const startCountry = country;
+    const finalCountry = pickCountry(nextRegion, startCountry.iso2);
+
+    // 2.4s decelerating spin schedule (fast start -> smooth slow-down -> land)
+    const stepDelays = [
+      55, 55, 60, 65, 70, 75, 85, 95, 110, 125, 145, 170, 200, 240, 290, 350,
+    ];
+    let step = 0;
+
+    const tick = () => {
+      if (step < stepDelays.length) {
+        const preview = pickCountry(nextRegion);
+        setFlagError(false);
+        setCountry(preview);
+        const delay = stepDelays[step];
+        step += 1;
+        timerRef.current = setTimeout(tick, delay);
+      } else {
+        setFlagError(false);
+        setCountry(finalCountry);
+        setHistory((prev) => [startCountry, ...prev].slice(0, 8));
+        setSpinning(false);
+      }
+    };
+
+    timerRef.current = setTimeout(tick, 50);
   }
 
   return (
@@ -107,8 +143,9 @@ export default function RandomCountryGeneratorModule() {
             <button
               key={r}
               type="button"
+              disabled={spinning}
               onClick={() => generate(r)}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer disabled:opacity-60 ${
                 region === r
                   ? "bg-[#111111] text-white"
                   : "border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -119,28 +156,47 @@ export default function RandomCountryGeneratorModule() {
           ))}
         </div>
 
-        <Button type="button" onClick={() => generate(region)}>
-          <RefreshCw className="h-4 w-4" aria-hidden="true" />
-          Generate Random Country
+        <Button
+          type="button"
+          disabled={spinning}
+          onClick={() => generate(region)}
+        >
+          <RefreshCw
+            className={`h-4 w-4 ${spinning ? "animate-spin" : ""}`}
+            aria-hidden="true"
+          />
+          {spinning ? "Spinning..." : "Spin Random Country"}
         </Button>
       </div>
 
       {/* Country Showcase Card */}
-      <div className="overflow-hidden rounded-2xl border border-[#222222] bg-[#111111] text-white shadow-lg">
+      <div
+        className={`overflow-hidden rounded-2xl border border-[#222222] bg-[#111111] text-white shadow-lg transition-transform duration-150 ${
+          spinning ? "scale-[0.995]" : "scale-100"
+        }`}
+      >
         <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-[260px_1fr] md:items-center">
           {/* Flag + Emblem Logo */}
           <div className="space-y-4">
-            <div className="overflow-hidden rounded-xl border border-white/15 bg-white/5 aspect-[3/2] flex items-center justify-center">
+            <div className="relative overflow-hidden rounded-xl border border-white/15 bg-white/5 aspect-[3/2] flex items-center justify-center">
               {!flagError ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={`https://flagcdn.com/w320/${country.iso2}.png`}
                   alt={`Flag of ${country.name}`}
                   onError={() => setFlagError(true)}
-                  className="h-full w-full object-cover"
+                  className={`h-full w-full object-cover transition-opacity duration-75 ${
+                    spinning ? "opacity-85" : "opacity-100"
+                  }`}
                 />
               ) : (
                 <span className="text-7xl">{country.flagEmoji}</span>
+              )}
+              {spinning && (
+                <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                  <Sparkles className="h-3 w-3 animate-pulse" aria-hidden="true" />
+                  Spinning
+                </span>
               )}
             </div>
 
