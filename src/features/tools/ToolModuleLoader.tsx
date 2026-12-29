@@ -644,6 +644,34 @@ const COMPONENT_MAP: Record<ToolComponentKey, React.ComponentType> = {
     () => import("@/features/tools/educational/english-speaking-score"),
     { loading: () => TOOL_LOADING }
   ),
+  "click-counter": dynamic(
+    () => import("@/features/tools/utilities/click-counter"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "dice-roller": dynamic(
+    () => import("@/features/tools/utilities/dice-roller"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "random-country-generator": dynamic(
+    () => import("@/features/tools/utilities/random-country-generator"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "random-car-generator": dynamic(
+    () => import("@/features/tools/utilities/random-car-generator"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "live-youtube-subscriber-counter": dynamic(
+    () => import("@/features/tools/utilities/live-youtube-subscriber-counter"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "live-instagram-follower-counter": dynamic(
+    () => import("@/features/tools/utilities/live-instagram-follower-counter"),
+    { loading: () => TOOL_LOADING }
+  ),
+  "live-tiktok-follower-counter": dynamic(
+    () => import("@/features/tools/utilities/live-tiktok-follower-counter"),
+    { loading: () => TOOL_LOADING }
+  ),
 };
 
 export function ToolModuleLoader({

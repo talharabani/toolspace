@@ -1851,6 +1851,106 @@ const additionalToolContent: Record<string, ToolContentData> = {
       },
     ],
   },
+  "click-counter": {
+    howToUse: [
+      "Click the large counter number, the +Count button, or press Spacebar to increment.",
+      "Customize your counter label, step size (+1, +2, +5, +10, +100), or optional target goal.",
+      "Click the Fullscreen icon in the top-right corner for a distraction-free full-screen tally board.",
+    ],
+    features: [
+      { title: "Keyboard & Tap Support", description: "Press Spacebar or Up Arrow to increment, Down Arrow to subtract, and R to reset." },
+      { title: "Fullscreen Mode", description: "Expand the counter to fill your screen for events, workouts, or classroom tallies." },
+    ],
+    useCases: ["Workout reps and laps", "Event attendance tracking", "Inventory and scorekeeping"],
+    limitations: ["Progress is saved locally in your browser via localStorage."],
+    complianceNotice: "Runs 100% locally in your browser without sending counter data to any server.",
+    faqs: [{ question: "Does it save my count if I refresh?", answer: "Yes, your count, label, step size, and goal are saved automatically in localStorage." }],
+  },
+  "dice-roller": {
+    howToUse: [
+      "Select a die type (D4, D6, D8, D10, D12, D20, or D100) and how many dice to roll (1–6).",
+      "Click the big number, click Roll Dice, or press Spacebar to roll.",
+      "Click Fullscreen to open a giant tap-anywhere dice board.",
+    ],
+    features: [
+      { title: "Fullscreen Tap-to-Roll", description: "Tap anywhere in fullscreen mode to roll and view the giant result immediately." },
+      { title: "Multi-Die & Polyhedral Support", description: "Supports classic 6-sided pipped dice as well as RPG polyhedral dice up to D100." },
+    ],
+    useCases: ["Board games and tabletop RPGs", "Classroom probability demos", "Quick random decisions"],
+    limitations: ["Uses standard browser pseudo-random number generation (Math.random)."],
+    complianceNotice: "Runs entirely client-side in your browser.",
+    faqs: [{ question: "Can I roll multiple dice at once?", answer: "Yes, choose between 1 and 6 dice from the selector and see both the total and individual faces." }],
+  },
+  "random-country-generator": {
+    howToUse: [
+      "Optionally filter by continent (Asia, Europe, Americas, Africa, Oceania) or leave on All.",
+      "Click Generate Random Country to reveal a new country with its flag, emblem, and facts.",
+    ],
+    features: [
+      { title: "Flags & National Emblems", description: "Displays the country flag, ISO codes, and national emblem description." },
+      { title: "Key Country Facts", description: "Includes capital, population, currency, official languages, and dialing code." },
+    ],
+    useCases: ["Geography quizzes and trivia", "Travel inspiration", "Classroom learning"],
+    limitations: ["Population figures are rounded estimates for quick reference."],
+    complianceNotice: "All country data runs locally in your browser.",
+    faqs: [{ question: "Can I filter by continent?", answer: "Yes, select any continent pill above the card to draw countries only from that region." }],
+  },
+  "random-car-generator": {
+    howToUse: [
+      "Pick a vehicle category (Supercar, Sports, Sedan, SUV, Electric, JDM / Classic) or All.",
+      "Click Generate Random Car to inspect make, model, horsepower, 0–60 mph, and powertrain specs.",
+    ],
+    features: [
+      { title: "6 Vehicle Categories", description: "Curated lineup spanning modern hypercars, EVs, daily sedans, SUVs, and 90s JDM icons." },
+      { title: "Performance Specs", description: "View horsepower, 0–60 mph acceleration, top speed, engine, and drivetrain." },
+    ],
+    useCases: ["Automotive trivia and guessing games", "Car spotting challenges", "Comparing performance specs"],
+    limitations: ["Specs reflect representative factory figures for each trim."],
+    complianceNotice: "Runs 100% locally in your browser.",
+    faqs: [{ question: "Can I revisit cars I rolled earlier?", answer: "Yes, previously generated cars appear below the main card so you can click back anytime." }],
+  },
+  "live-youtube-subscriber-counter": {
+    howToUse: [
+      "Enter any YouTube @handle or channel URL (for example @MrBeast) and click Track Live.",
+      "Choose an auto-refresh interval (15s, 30s, 60s, or manual) and optionally switch to Fullscreen mode.",
+    ],
+    features: [
+      { title: "Real-Time Channel Stats", description: "Shows public subscriber count, total views, video count, and session growth delta." },
+      { title: "Fullscreen Studio Display", description: "Clean dark studio view ideal for livestreams and milestone celebrations." },
+    ],
+    useCases: ["Tracking creator milestones", "Comparing channel growth", "Stream overlay displays"],
+    limitations: ["YouTube abbreviates public subscriber counts for channels over 1,000 subscribers."],
+    complianceNotice: "Fetches only publicly available YouTube channel page metadata.",
+    faqs: [{ question: "How often does the count refresh?", answer: "You can set auto-refresh to every 15s, 30s, 60s, or refresh manually anytime." }],
+  },
+  "live-instagram-follower-counter": {
+    howToUse: [
+      "Enter a public Instagram @username or profile URL and click Track Live.",
+      "Monitor follower count, following, and posts with optional auto-refresh and fullscreen mode.",
+    ],
+    features: [
+      { title: "Public Profile Metrics", description: "Displays follower count, following count, and total posts when publicly accessible." },
+      { title: "Fullscreen Display", description: "Expand the counter card for clean milestone tracking." },
+    ],
+    useCases: ["Tracking public creator growth", "Social media audits", "Campaign monitoring"],
+    limitations: ["Private accounts and rate-limited Instagram requests cannot be fetched without login."],
+    complianceNotice: "Reads only public profile metadata without requiring your Instagram password.",
+    faqs: [{ question: "Why might an Instagram profile show unavailable?", answer: "Instagram occasionally rate-limits automated public lookups or blocks private profiles." }],
+  },
+  "live-tiktok-follower-counter": {
+    howToUse: [
+      "Enter any public TikTok @username or profile URL and click Track Live.",
+      "View live followers, total likes, following, and videos with auto-refresh and fullscreen mode.",
+    ],
+    features: [
+      { title: "Creator Stats Overview", description: "Shows public follower count alongside total heart/like count and video count." },
+      { title: "Fullscreen Studio Mode", description: "Monitor live growth on a distraction-free dark screen." },
+    ],
+    useCases: ["Tracking TikTok milestones", "Livestream follower goals", "Creator benchmarking"],
+    limitations: ["Only works for public TikTok profiles."],
+    complianceNotice: "Fetches only publicly visible TikTok profile metadata.",
+    faqs: [{ question: "Does it show total likes too?", answer: "Yes, when exposed by the public profile, total likes, following, and video counts appear below the main counter." }],
+  },
 };
 
 export function getToolContent(contentKey: string): ToolContentData {

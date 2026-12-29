@@ -232,7 +232,14 @@ export type ToolComponentKey =
   | "youtube-channel-analyzer"
   | "reel-analyzer-auto-dm"
   | "promptcraft"
-  | "english-speaking-score";
+  | "english-speaking-score"
+  | "click-counter"
+  | "dice-roller"
+  | "random-country-generator"
+  | "random-car-generator"
+  | "live-youtube-subscriber-counter"
+  | "live-instagram-follower-counter"
+  | "live-tiktok-follower-counter";
 
 export interface CategoryDefinition {
   id: CategoryId;
